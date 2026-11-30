@@ -5,6 +5,7 @@ import { eventTimeZone } from '@/lib/events';
 import { formatDateTime } from '@/lib/time';
 import AcceptInvite from './AcceptInvite';
 import SignInButton from '@/app/components/SignInButton';
+import { button, errorText, muted } from '@/lib/ui';
 
 export const metadata = { title: 'Invite · PartyHub' };
 
@@ -21,10 +22,10 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
 
   if (!valid || !inviter || (invite.kind === 'event' && !event)) {
     return (
-      <main className="narrow">
+      <main className="mx-auto max-w-[720px] px-4 pt-8 pb-16 md:px-6">
         <h1>Invite not found</h1>
-        <p className="muted">This invite link has expired or no longer exists.</p>
-        <Link href="/" className="button">
+        <p className={muted}>This invite link has expired or no longer exists.</p>
+        <Link href="/" className={button()}>
           Go to the calendar
         </Link>
       </main>
@@ -35,7 +36,7 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
   const firstDate = event?.date?.toISOString() ?? event?.instances?.find((i) => i.date)?.date;
 
   return (
-    <main className="narrow invite-card">
+    <main className="mx-auto max-w-[720px] px-4 pt-8 pb-16 text-center md:px-6 [&>*+*]:mt-3 [&>img]:mx-auto">
       <img src="/disco-ball.svg" alt="" width={72} height={72} />
       {invite.kind === 'friend' ? (
         <h1>{inviter.name} wants to be friends on PartyHub</h1>
@@ -43,25 +44,25 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
         <>
           <h1>{inviter.name} invited you to {event!.title}</h1>
           {firstDate && !Number.isNaN(Date.parse(firstDate)) && (
-            <p className="event-when">{formatDateTime(new Date(firstDate).toISOString(), !!event!.allDay, eventTimeZone(event!))}{event!.instances?.length ? ' and more dates' : ''}</p>
+            <p className="font-medium text-warning">{formatDateTime(new Date(firstDate).toISOString(), !!event!.allDay, eventTimeZone(event!))}{event!.instances?.length ? ' and more dates' : ''}</p>
           )}
           {(event!.location || event!.city) && <p>📍 {[event!.location, event!.city].filter(Boolean).join(', ')}</p>}
         </>
       )}
-      {invite.note && <blockquote className="note">“{invite.note}”</blockquote>}
+      {invite.note && <blockquote className="text-lg text-white/65 italic">“{invite.note}”</blockquote>}
 
       {used ? (
-        <p className="error">This personal invite has already been used.</p>
+        <p className={errorText}>This personal invite has already been used.</p>
       ) : user ? (
         user._id === invite.from && invite.kind === 'friend' ? (
-          <p className="muted">This is your own invite link. Send it to a friend!</p>
+          <p className={muted}>This is your own invite link. Send it to a friend!</p>
         ) : (
           <AcceptInvite token={token} label={invite.kind === 'friend' ? `Add ${inviter.name} as a friend` : 'Open the event'} />
         )
       ) : (
         <>
-          <p className="muted">Sign in or create an account with a passkey to accept.</p>
-          <SignInButton className="button primary" label="Sign in to accept" />
+          <p className={muted}>Sign in or create an account with a passkey to accept.</p>
+          <SignInButton className={button('primary')} label="Sign in to accept" />
         </>
       )}
     </main>

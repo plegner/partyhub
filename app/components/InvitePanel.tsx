@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState, useTransition } from 'react';
 import { createEventInviteLink, getInviteTargets, inviteFriends, type InviteTargets } from '@/app/actions/social';
 import CopyField from './CopyField';
+import { button, checkboxLabel, chip, chips, cx, errorText, friendPicker, inlineForm, muted, successText } from '@/lib/ui';
 
 export default function InvitePanel({ eventId, isPrivate }: { eventId: string; isPrivate: boolean }) {
   const [targets, setTargets] = useState<InviteTargets | null>(null);
@@ -33,19 +34,19 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
   }
 
   return (
-    <div className="invite-panel">
+    <div className="[&>*+*]:mt-2.5">
       <h3>Invite friends</h3>
-      {!targets && !error && <p className="muted">Loading…</p>}
+      {!targets && !error && <p className={muted}>Loading…</p>}
       {targets && targets.friends.length === 0 && (
-        <p className="muted">
+        <p className={muted}>
           You haven&apos;t added any friends yet. <Link href="/friends">Invite some friends</Link> first, or share a link below.
         </p>
       )}
       {targets && targets.groups.length > 0 && (
-        <div className="chips">
-          <span className="muted small">Groups:</span>
+        <div className={chips}>
+          <span className={cx(muted, 'text-sm')}>Groups:</span>
           {targets.groups.map((g) => (
-            <button key={g.id} type="button" className="chip" onClick={() => addGroup(g.members)}>
+            <button key={g.id} type="button" className={chip()} onClick={() => addGroup(g.members)}>
               + {g.name} ({g.members.length})
             </button>
           ))}
@@ -53,24 +54,24 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
       )}
       {targets && targets.friends.length > 0 && (
         <>
-          <ul className="friend-picker">
+          <ul className={friendPicker}>
             {targets.friends.map((f) => (
               <li key={f.id}>
-                <label className="checkbox">
+                <label className={checkboxLabel}>
                   <input
                     type="checkbox"
                     disabled={f.invited}
                     checked={f.invited || selected.has(f.id)}
                     onChange={() => toggle(f.id)}
                   />
-                  {f.name} {f.invited && <span className="muted small">(invited)</span>}
+                  {f.name} {f.invited && <span className={cx(muted, 'text-sm')}>(invited)</span>}
                 </label>
               </li>
             ))}
           </ul>
           <button
             type="button"
-            className="button primary"
+            className={button('primary')}
             disabled={pending || selected.size === 0}
             onClick={() =>
               startTransition(async () => {
@@ -89,7 +90,7 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
       )}
 
       <h3>Share an invite link</h3>
-      <p className="muted small">
+      <p className={cx(muted, 'text-sm')}>
         {isPrivate
           ? 'Anyone who opens this link can see and join this private event.'
           : 'Send this to anyone, even if they are not on PartyHub yet.'}
@@ -97,11 +98,11 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
       {link ? (
         <CopyField value={link} label="Event invite link" />
       ) : (
-        <div className="inline-form">
+        <div className={inlineForm}>
           <input type="text" placeholder="Personal note (optional)" value={note} maxLength={280} onChange={(e) => setNote(e.target.value)} />
           <button
             type="button"
-            className="button"
+            className={button()}
             disabled={pending}
             onClick={() =>
               startTransition(async () => {
@@ -116,8 +117,8 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
           </button>
         </div>
       )}
-      {message && <p className="success">{message}</p>}
-      {error && <p className="error">{error}</p>}
+      {message && <p className={successText}>{message}</p>}
+      {error && <p className={errorText}>{error}</p>}
     </div>
   );
 }

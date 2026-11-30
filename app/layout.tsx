@@ -25,8 +25,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en-GB">
       <body className={ubuntu.variable}>
-        <header className="site-header">
-          <Link href="/" className="brand">
+        <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-2.5 md:px-6 md:py-3">
+          <Link href="/" className="flex items-center gap-2.5 text-xl font-bold no-underline">
             <img src="/disco-ball.svg" alt="" width={36} height={36} />
             <span>PartyHub</span>
           </Link>

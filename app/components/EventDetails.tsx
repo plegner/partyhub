@@ -7,6 +7,7 @@ import type { Occurrence, RsvpStatus } from '@/lib/types';
 import Modal from './Modal';
 import InvitePanel from './InvitePanel';
 import SignInButton from './SignInButton';
+import { button, checkboxLabel, chip, chips, cx, errorText, linkButton, muted, panel, warningText } from '@/lib/ui';
 
 const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
 
@@ -53,8 +54,8 @@ export default function EventDetails({
 
   return (
     <Modal title={o.title} onClose={onClose} wide>
-      <div className="event-details">
-        <p className="event-when">{when(o)}</p>
+      <div className="[&>*+*]:mt-2.5">
+        <p className="font-medium text-warning">{when(o)}</p>
         {(o.location || o.city) && (
           <p>
             📍{' '}
@@ -71,36 +72,38 @@ export default function EventDetails({
             {o.city}
           </p>
         )}
-        <div className="chips">
+        <div className={chips}>
           {o.vibes.map((v) => (
-            <span key={v} className={`chip static vibe-${v}`}>
+            <span key={v} className={chip({ vibe: v, interactive: false })}>
               #{v}
             </span>
           ))}
-          {o.featured && <span className="chip static">★ Featured</span>}
-          {o.private && <span className="chip static">🔒 Private</span>}
-          {o.ticketed && <span className="chip static">🎟️ Ticketed</span>}
-          {o.recurring && <span className="chip static">🔁 Recurring</span>}
+          {o.featured && <span className={chip({ interactive: false })}>★ Featured</span>}
+          {o.private && <span className={chip({ interactive: false })}>🔒 Private</span>}
+          {o.ticketed && <span className={chip({ interactive: false })}>🎟️ Ticketed</span>}
+          {o.recurring && <span className={chip({ interactive: false })}>🔁 Recurring</span>}
         </div>
-        {o.creatorName && <p className="muted small">Added by {o.isOwner ? 'you' : o.creatorName}</p>}
+        {o.creatorName && <p className={cx(muted, 'text-sm')}>Added by {o.isOwner ? 'you' : o.creatorName}</p>}
         {o.link && (
           <p>
-            <a className="button" href={o.link} target="_blank" rel="noopener noreferrer">
+            <a className={button()} href={o.link} target="_blank" rel="noopener noreferrer">
               {o.ticketed ? 'Tickets & info ↗' : 'More info ↗'}
             </a>
           </p>
         )}
-        {o.descriptionHtml && <div className="description" dangerouslySetInnerHTML={{ __html: o.descriptionHtml }} />}
+        {o.descriptionHtml && <div
+            className="rounded-lg bg-black/15 p-3 wrap-anywhere [&_a]:underline [&_img]:max-w-full [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&>*+*]:mt-2"
+            dangerouslySetInnerHTML={{ __html: o.descriptionHtml }} />}
 
         {signedIn ? (
-          <section className="panel">
+          <section className={panel}>
             <h3>Are you going?</h3>
-            <div className="segmented" role="group" aria-label="Your response">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Your response">
               {(Object.keys(STATUS_LABELS) as RsvpStatus[]).map((s) => (
                 <button
                   key={s}
                   type="button"
-                  className={`button${o.status === s ? ' selected' : ''}`}
+                  className={button(o.status === s ? 'selected' : 'default')}
                   aria-pressed={o.status === s}
                   disabled={pending}
                   onClick={() =>
@@ -113,18 +116,18 @@ export default function EventDetails({
                 </button>
               ))}
             </div>
-            {o.invited && o.status === null && <p className="muted small">You were invited to this event.</p>}
+            {o.invited && o.status === null && <p className={cx(muted, 'mt-2 text-sm')}>You were invited to this event.</p>}
 
             {attending && (
               <form
-                className="ticket-form"
+                className="mt-3 flex flex-col gap-2"
                 onSubmit={(e) => {
                   e.preventDefault();
                   run(() => respond(o.eventId, o.occurrence, o.status!, { has: hasTicket, info: ticketInfo }));
                 }}
               >
                 {needsTicketText(o)}
-                <label className="checkbox">
+                <label className={checkboxLabel}>
                   <input type="checkbox" checked={hasTicket} onChange={(e) => setHasTicket(e.target.checked)} />I have a
                   ticket
                 </label>
@@ -135,24 +138,24 @@ export default function EventDetails({
                   maxLength={1000}
                   onChange={(e) => setTicketInfo(e.target.value)}
                 />
-                <button type="submit" className="button" disabled={pending || !ticketDirty}>
+                <button type="submit" className={cx(button(), 'self-start')} disabled={pending || !ticketDirty}>
                   Save ticket info
                 </button>
               </form>
             )}
           </section>
         ) : (
-          <p className="panel">
-            <SignInButton className="link-button" label="Sign in" /> to respond to this event.
+          <p className={panel}>
+            <SignInButton className={linkButton} label="Sign in" /> to respond to this event.
           </p>
         )}
 
         {o.canInvite && (
-          <section className="panel">
+          <section className={panel}>
             {showInvite ? (
               <InvitePanel eventId={o.eventId} isPrivate={o.private} />
             ) : (
-              <button type="button" className="button" onClick={() => setShowInvite(true)}>
+              <button type="button" className={button()} onClick={() => setShowInvite(true)}>
                 ✉️ Invite people
               </button>
             )}
@@ -160,31 +163,31 @@ export default function EventDetails({
         )}
 
         {o.isOwner && (
-          <div className="owner-actions">
+          <div className="flex flex-wrap items-center gap-2">
             {!o.recurring && (
-              <button type="button" className="button" onClick={onEdit}>
+              <button type="button" className={button()} onClick={onEdit}>
                 Edit event
               </button>
             )}
             {confirmDelete ? (
               <>
                 <span>Delete this event for everyone?</span>
-                <button type="button" className="button danger" disabled={pending} onClick={() => run(() => deleteEvent(o.eventId), onClose)}>
+                <button type="button" className={button('danger')} disabled={pending} onClick={() => run(() => deleteEvent(o.eventId), onClose)}>
                   Yes, delete
                 </button>
-                <button type="button" className="button subtle" onClick={() => setConfirmDelete(false)}>
+                <button type="button" className={button('subtle')} onClick={() => setConfirmDelete(false)}>
                   Cancel
                 </button>
               </>
             ) : (
-              <button type="button" className="button subtle danger-text" onClick={() => setConfirmDelete(true)}>
+              <button type="button" className={cx(button('subtle'), 'text-danger')} onClick={() => setConfirmDelete(true)}>
                 Delete
               </button>
             )}
           </div>
         )}
 
-        {error && <p className="error">{error}</p>}
+        {error && <p className={errorText}>{error}</p>}
       </div>
     </Modal>
   );
@@ -192,5 +195,5 @@ export default function EventDetails({
 
 function needsTicketText(o: Occurrence) {
   if (!o.ticketed || o.ticket?.has) return null;
-  return <p className="warning">⚠️ This event is ticketed and you don&apos;t have a ticket yet.</p>;
+  return <p className={warningText}>⚠️ This event is ticketed and you don&apos;t have a ticket yet.</p>;
 }

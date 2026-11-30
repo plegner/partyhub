@@ -9,6 +9,7 @@ import EventDetails from './EventDetails';
 import EventForm, { type EventFormState } from './EventForm';
 import { ADD_EVENT } from './bus';
 import SignInButton from './SignInButton';
+import { VIBE_COLOR, button, cx, linkButton, muted } from '@/lib/ui';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const PREFS_KEY = 'partyhub.calendar.prefs.v2';
@@ -26,13 +27,27 @@ interface Prefs {
   cities: City[];
 }
 
+const BADGE = 'ml-1.5 inline-block rounded-full bg-accent px-[7px] text-xs font-bold text-ink';
+const ICON = 'hidden text-[0.8rem] md:inline';
+
+function chipClass(o: Occurrence, signedIn: boolean) {
+  const status = signedIn ? (o.status ?? 'none') : 'public';
+  return cx(
+    'flex w-full cursor-pointer items-center gap-1 overflow-hidden rounded-[5px] border border-(--chip) px-[3px] py-px text-left text-[0.68rem] text-white hover:brightness-115 md:px-[5px] md:py-0.5 md:text-[0.8rem]',
+    status === 'maybe' && 'bg-[repeating-linear-gradient(135deg,var(--chip)_0_6px,color-mix(in_srgb,var(--chip)_70%,black)_6px_12px)]',
+    (status === 'none' || status === 'not_going') && 'border-dashed bg-transparent text-white/65',
+    (status === 'going' || status === 'public') && 'bg-(--chip)',
+    o.featured && 'shadow-[0_0_0_1px_var(--color-warning)]',
+  );
+}
+
 export function needsTicket(o: Occurrence) {
   return o.ticketed && (o.status === 'going' || o.status === 'maybe') && !o.ticket?.has;
 }
 
 export function TicketIcon({ o }: { o: Occurrence }) {
-  if (o.ticket?.has) return <span className="icon ticket-ok" title="You have a ticket">🎟️</span>;
-  if (needsTicket(o)) return <span className="icon ticket-needed" title="You still need a ticket">⚠️</span>;
+  if (o.ticket?.has) return <span className="text-[0.8rem]" title="You have a ticket">🎟️</span>;
+  if (needsTicket(o)) return <span className="text-[0.8rem]" title="You still need a ticket">⚠️</span>;
   return null;
 }
 
@@ -130,27 +145,27 @@ export default function CalendarApp({
   const view = VIEWS.find((v) => v.value === prefs.view)!;
 
   return (
-    <div className="calendar-app">
-      <div className="toolbar">
-        <div className="month-nav">
-          <Link className="button" href={`/?m=${addMonths(month, -1)}`} aria-label="Previous month">
+    <div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Link className={button()} href={`/?m=${addMonths(month, -1)}`} aria-label="Previous month">
             ‹
           </Link>
-          <h1 className="month-title">{formatMonth(month)}</h1>
-          <Link className="button" href={`/?m=${addMonths(month, 1)}`} aria-label="Next month">
+          <h1 className="mx-2 mb-0 min-w-[9ch] text-center text-[1.3rem] md:text-[1.8rem]">{formatMonth(month)}</h1>
+          <Link className={button()} href={`/?m=${addMonths(month, 1)}`} aria-label="Next month">
             ›
           </Link>
           {!isCurrent && (
-            <Link className="button subtle" href="/">
+            <Link className={button('subtle')} href="/">
               Today
             </Link>
           )}
         </div>
 
-        <div className="filters">
+        <div className="flex flex-1 flex-wrap items-center justify-start gap-2 md:justify-end">
           <input
             type="search"
-            className="search"
+            className="md:w-60!"
             placeholder="Search title, description, tag…"
             aria-label="Search events"
             value={query}
@@ -170,7 +185,7 @@ export default function CalendarApp({
                 <>
                   {view.label}
                   {pendingInvites > 0 && (
-                    <span className="badge" title="Invitations you haven't answered">
+                    <span className={BADGE} title="Invitations you haven't answered">
                       {pendingInvites}
                     </span>
                   )}
@@ -178,7 +193,7 @@ export default function CalendarApp({
               }
             >
               {VIEWS.map((v) => (
-                <label key={v.value} className="radio">
+                <label key={v.value} className="flex cursor-pointer items-start gap-2 [&>input]:mt-1">
                   <input
                     type="radio"
                     name="calendar-view"
@@ -187,8 +202,8 @@ export default function CalendarApp({
                   />
                   <span>
                     {v.label}
-                    {v.value === 'declined' && pendingInvites > 0 && <span className="badge">{pendingInvites}</span>}
-                    <span className="small muted block">{v.hint}</span>
+                    {v.value === 'declined' && pendingInvites > 0 && <span className={BADGE}>{pendingInvites}</span>}
+                    <span className={cx(muted, 'block text-sm')}>{v.hint}</span>
                   </span>
                 </label>
               ))}
@@ -197,9 +212,9 @@ export default function CalendarApp({
         </div>
       </div>
 
-      <div className="month-grid" role="grid" aria-label={formatMonth(month)}>
+      <div className="grid grid-cols-7 border-t border-l border-line" role="grid" aria-label={formatMonth(month)}>
         {WEEKDAYS.map((d) => (
-          <div key={d} className="weekday" role="columnheader">
+          <div key={d} className="border-r border-b border-line bg-black/15 px-1 py-1.5 text-center text-xs font-medium md:text-base" role="columnheader">
             {d}
           </div>
         ))}
@@ -210,25 +225,38 @@ export default function CalendarApp({
             <div
               key={day}
               role="gridcell"
-              className={`day${outside ? ' outside' : ''}${day === today ? ' today' : ''}`}
+              className={cx(
+                'min-h-[84px] min-w-0 border-r border-b border-line p-0.5 md:min-h-[140px] md:p-1',
+                outside && 'bg-black/12',
+                day === today && 'bg-today',
+              )}
               onDoubleClick={signedIn ? () => setForm({ mode: 'create', date: day }) : undefined}
             >
-              <div className="day-number">{Number(day.slice(8))}</div>
-              <ul className="day-events">
+              <div
+                className={cx(
+                  'mb-1 inline-block px-1 text-sm',
+                  outside && 'opacity-40',
+                  day === today && 'min-w-[1.7em] rounded-full bg-warning text-center text-ink',
+                )}
+              >
+                {Number(day.slice(8))}
+              </div>
+              <ul className="flex list-none flex-col gap-[3px]">
                 {items.map((o) => (
                   <li key={o.key}>
                     <button
                       type="button"
-                      className={`event-chip vibe-${o.vibes[0] ?? 'none'} status-${signedIn ? (o.status ?? 'none') : 'public'}${o.featured ? ' featured' : ''}`}
+                      className={chipClass(o, signedIn)}
+                      style={{ '--chip': VIBE_COLOR[o.vibes[0] ?? 'none'] } as React.CSSProperties}
                       onClick={() => setSelectedKey(o.key)}
                       title={[o.title, o.city].filter(Boolean).join(' · ')}
                     >
-                      {!o.allDay && <span className="event-time">{formatTime(o.start, o.timeZone)}</span>}
-                      <span className="event-title">{o.title}</span>
-                      <span className="event-icons">
-                        {o.featured && <span className="icon" title="Featured">★</span>}
-                        {o.private && <span className="icon" title="Private">🔒</span>}
-                        {o.status === 'maybe' && <span className="icon" title="Maybe">?</span>}
+                      {!o.allDay && <span className="hidden shrink-0 font-bold md:inline">{formatTime(o.start, o.timeZone)}</span>}
+                      <span className={cx('flex-1 truncate', o.status === 'not_going' && signedIn && 'line-through')}>{o.title}</span>
+                      <span className="flex shrink-0 gap-0.5">
+                        {o.featured && <span className={ICON} title="Featured">★</span>}
+                        {o.private && <span className={ICON} title="Private">🔒</span>}
+                        {o.status === 'maybe' && <span className={ICON} title="Maybe">?</span>}
                         {signedIn && <TicketIcon o={o} />}
                       </span>
                     </button>
@@ -240,7 +268,7 @@ export default function CalendarApp({
         })}
       </div>
 
-      <p className="legend muted">
+      <p className={cx(muted, 'mt-3 flex flex-wrap gap-x-[18px] gap-y-1.5 text-sm')}>
         {signedIn ? (
           <>
             <span>🎟️ got a ticket</span>
@@ -255,7 +283,7 @@ export default function CalendarApp({
             <span>★ featured</span>
             <span>Times are local to each event&apos;s city.</span>
             <span>
-              <SignInButton className="link-button" label="Sign in" /> to RSVP and see events your friends invite you to.
+              <SignInButton className={linkButton} label="Sign in" /> to RSVP and see events your friends invite you to.
             </span>
           </>
         )}

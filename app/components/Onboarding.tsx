@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { completeSignUp, signOut } from '@/app/actions/auth';
 import Modal from './Modal';
+import { button, checkboxLabel, errorText, field, stack } from '@/lib/ui';
 
 /** Shown after creating a passkey (or for older accounts without accepted terms) until name and terms are set. */
 export default function Onboarding({ name: initialName }: { name: string }) {
@@ -16,7 +17,7 @@ export default function Onboarding({ name: initialName }: { name: string }) {
   return (
     <Modal title="Almost there!" onClose={() => {}} dismissable={false}>
       <form
-        className="stack"
+        className={stack}
         onSubmit={(e) => {
           e.preventDefault();
           setError('');
@@ -38,11 +39,11 @@ export default function Onboarding({ name: initialName }: { name: string }) {
         }}
       >
         <p>Your passkey is set up. What should your friends see as your name?</p>
-        <label>
+        <label className={field}>
           Your name
           <input required autoFocus maxLength={60} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
-        <label className="checkbox">
+        <label className={checkboxLabel}>
           <input type="checkbox" required checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
           <span>
             I accept the{' '}
@@ -51,13 +52,13 @@ export default function Onboarding({ name: initialName }: { name: string }) {
             </a>
           </span>
         </label>
-        {error && <p className="error">{error}</p>}
-        <button type="submit" className="button primary" disabled={pending || !name.trim() || !accepted}>
+        {error && <p className={errorText}>{error}</p>}
+        <button type="submit" className={button('primary')} disabled={pending || !name.trim() || !accepted}>
           Continue
         </button>
         <button
           type="button"
-          className="button subtle small"
+          className={button('subtle', 'sm')}
           disabled={pending}
           onClick={() =>
             startTransition(async () => {

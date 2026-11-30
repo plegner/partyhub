@@ -3,9 +3,9 @@ export const metadata = { title: 'Terms and conditions · PartyHub' };
 // TODO: replace with the real terms before launch.
 export default function TermsPage() {
   return (
-    <main className="narrow prose">
+    <main className="mx-auto max-w-[720px] px-4 pt-8 pb-16 md:px-6 [&>*+*]:mt-3">
       <h1>Terms and conditions</h1>
-      <p className="muted">Placeholder: these terms have not been written yet.</p>
+      <p className="text-white/65">Placeholder: these terms have not been written yet.</p>
       <h2>Using PartyHub</h2>
       <p>
         PartyHub is a calendar for finding parties and planning them with friends. Be respectful: only add events you have

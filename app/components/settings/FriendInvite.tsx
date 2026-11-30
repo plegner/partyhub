@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { createFriendInvite } from '@/app/actions/social';
 import CopyField from '@/app/components/CopyField';
+import { button, cx, errorText, inlineForm, muted, stack } from '@/lib/ui';
 
 export default function FriendInvite() {
   const [note, setNote] = useState('');
@@ -11,9 +12,9 @@ export default function FriendInvite() {
   const [pending, startTransition] = useTransition();
 
   return (
-    <div className="stack">
+    <div className={stack}>
       <form
-        className="inline-form"
+        className={inlineForm}
         onSubmit={(e) => {
           e.preventDefault();
           setError('');
@@ -32,17 +33,17 @@ export default function FriendInvite() {
           maxLength={280}
           onChange={(e) => setNote(e.target.value)}
         />
-        <button type="submit" className="button primary" disabled={pending}>
+        <button type="submit" className={button('primary')} disabled={pending}>
           Create invite link
         </button>
       </form>
       {links.map((l) => (
         <div key={l.url}>
-          {l.note && <p className="small muted">“{l.note}”</p>}
+          {l.note && <p className={cx(muted, 'text-sm')}>“{l.note}”</p>}
           <CopyField value={l.url} label="Friend invite link" />
         </div>
       ))}
-      {error && <p className="error">{error}</p>}
+      {error && <p className={errorText}>{error}</p>}
     </div>
   );
 }

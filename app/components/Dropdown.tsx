@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { button, checkboxLabel, cx } from '@/lib/ui';
 
 /** A button that opens a small panel of checkboxes or radio buttons. Closes on outside click or Escape. */
 export default function Dropdown({
@@ -34,16 +35,25 @@ export default function Dropdown({
   }, [open]);
 
   return (
-    <div className="dropdown" ref={ref}>
+    <div className="relative" ref={ref}>
       <button
         type="button"
-        className={`button dropdown-toggle${active ? ' active' : ''}`}
+        className={cx(button(), active && 'border-accent!')}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
       >
         {label} <span aria-hidden>▾</span>
       </button>
-      {open && <div className={`dropdown-panel ${align}`}>{children}</div>}
+      {open && (
+        <div
+          className={cx(
+            'absolute top-[calc(100%+6px)] z-20 flex min-w-[220px] flex-col gap-2.5 rounded-[10px] border border-line bg-surface p-3 shadow-[0_10px_30px_rgb(0_0_0/0.4)] [&>button]:self-start',
+            align === 'right' ? 'left-0 md:right-0 md:left-auto' : 'left-0',
+          )}
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 }
@@ -66,7 +76,7 @@ export function MultiSelect<T extends string>({
   return (
     <Dropdown label={label} active={selected.length > 0}>
       {options.map((o) => (
-        <label key={o} className="checkbox">
+        <label key={o} className={checkboxLabel}>
           <input
             type="checkbox"
             checked={selected.includes(o)}
@@ -76,7 +86,7 @@ export function MultiSelect<T extends string>({
         </label>
       ))}
       {selected.length > 0 && (
-        <button type="button" className="button subtle small" onClick={() => onChange([])}>
+        <button type="button" className={button('subtle', 'sm')} onClick={() => onChange([])}>
           Clear
         </button>
       )}

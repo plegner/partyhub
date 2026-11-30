@@ -3,15 +3,16 @@
 import { useState, useTransition } from 'react';
 import { removeFriend } from '@/app/actions/social';
 import type { PublicUser } from '@/lib/types';
+import { button, list, muted } from '@/lib/ui';
 
 export default function FriendList({ friends, onChange }: { friends: PublicUser[]; onChange: () => void }) {
   const [confirm, setConfirm] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  if (!friends.length) return <p className="muted">No friends yet. Create an invite link above and send it to someone.</p>;
+  if (!friends.length) return <p className={muted}>No friends yet. Create an invite link above and send it to someone.</p>;
 
   return (
-    <ul className="list">
+    <ul className={list}>
       {friends.map((f) => (
         <li key={f.id}>
           <strong>{f.name}</strong>
@@ -19,7 +20,7 @@ export default function FriendList({ friends, onChange }: { friends: PublicUser[
             <span>
               <button
                 type="button"
-                className="button danger small"
+                className={button('danger', 'sm')}
                 disabled={pending}
                 onClick={() =>
                   startTransition(async () => {
@@ -31,12 +32,12 @@ export default function FriendList({ friends, onChange }: { friends: PublicUser[
               >
                 Remove
               </button>
-              <button type="button" className="button subtle small" onClick={() => setConfirm(null)}>
+              <button type="button" className={button('subtle', 'sm')} onClick={() => setConfirm(null)}>
                 Cancel
               </button>
             </span>
           ) : (
-            <button type="button" className="button subtle small" onClick={() => setConfirm(f.id)}>
+            <button type="button" className={button('subtle', 'sm')} onClick={() => setConfirm(f.id)}>
               Remove
             </button>
           )}

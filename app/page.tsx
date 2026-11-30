@@ -19,12 +19,12 @@ export default async function Home({ searchParams }: PageProps<'/'>) {
   );
 
   return (
-    <main className="home">
+    <main className="mx-auto max-w-[1600px] px-4 pt-4 pb-12 md:px-6">
       {!user && (
-        <section className="intro">
+        <section className="mt-2 mb-6 text-center [&_p]:mb-1">
           <h1>PartyHub</h1>
           <p>Calendar of LGBTQ+ friendly and techno events in London, Manchester, Berlin and Sydney.</p>
-          <p className="muted">Sign in with a passkey to RSVP, track tickets, add your own events and invite friends.</p>
+          <p className="text-white/65">Sign in with a passkey to RSVP, track tickets, add your own events and invite friends.</p>
         </section>
       )}
       <CalendarApp

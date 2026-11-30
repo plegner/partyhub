@@ -10,6 +10,13 @@ import Modal from '../Modal';
 import FriendInvite from './FriendInvite';
 import FriendList from './FriendList';
 import Groups from './Groups';
+import { button, cx, errorText, inlineForm, list, muted, panel } from '@/lib/ui';
+
+const tabClass = (active: boolean) =>
+  cx(
+    'cursor-pointer border-0 border-b-2 bg-transparent px-2 pt-0.5 pb-1.5 text-[1.1rem] font-bold',
+    active ? 'border-accent text-white' : 'border-transparent text-white/65',
+  );
 
 export type SettingsTab = 'friends' | 'account';
 
@@ -28,18 +35,18 @@ export default function SettingsModal({ tab: initialTab, onClose }: { tab: Setti
       wide
       onClose={onClose}
       title={
-        <span className="tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={tab === 'friends'} className={tab === 'friends' ? 'active' : ''} onClick={() => setTab('friends')}>
+        <span className="flex gap-1" role="tablist">
+          <button type="button" role="tab" aria-selected={tab === 'friends'} className={tabClass(tab === 'friends')} onClick={() => setTab('friends')}>
             Friends &amp; groups
           </button>
-          <button type="button" role="tab" aria-selected={tab === 'account'} className={tab === 'account' ? 'active' : ''} onClick={() => setTab('account')}>
+          <button type="button" role="tab" aria-selected={tab === 'account'} className={tabClass(tab === 'account')} onClick={() => setTab('account')}>
             Account
           </button>
         </span>
       }
     >
-      {error && <p className="error">{error}</p>}
-      {!data && !error && <p className="muted">Loading…</p>}
+      {error && <p className={errorText}>{error}</p>}
+      {!data && !error && <p className={muted}>Loading…</p>}
       {data && tab === 'friends' && <FriendsTab data={data} reload={reload} />}
       {data && tab === 'account' && <AccountTab data={data} reload={reload} onClose={onClose} />}
     </Modal>
@@ -48,22 +55,22 @@ export default function SettingsModal({ tab: initialTab, onClose }: { tab: Setti
 
 function FriendsTab({ data, reload }: { data: SettingsData; reload: () => void }) {
   return (
-    <div className="settings">
-      <section className="panel">
+    <div className="[&_section]:my-3">
+      <section className={panel}>
         <h3>Invite a friend</h3>
-        <p className="muted small">
+        <p className={cx(muted, 'text-sm')}>
           Create a personal invite link and send it to one friend. When they open it and sign in, you become friends. Each
           link works once and expires after 30 days.
         </p>
         <FriendInvite />
       </section>
-      <section className="panel">
+      <section className={panel}>
         <h3>Your friends ({data.friends.length})</h3>
         <FriendList friends={data.friends} onChange={reload} />
       </section>
-      <section className="panel">
+      <section className={panel}>
         <h3>Groups</h3>
-        <p className="muted small">Put friends into groups so you can invite them all to an event in one go.</p>
+        <p className={cx(muted, 'text-sm')}>Put friends into groups so you can invite them all to an event in one go.</p>
         <Groups friends={data.friends} groups={data.groups} onChange={reload} />
       </section>
     </div>
@@ -90,12 +97,12 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
     });
 
   return (
-    <div className="settings">
-      <section className="panel">
+    <div className="[&_section]:my-3">
+      <section className={panel}>
         <h3>Your name</h3>
-        <p className="muted small">This is the name your friends see.</p>
+        <p className={cx(muted, 'text-sm')}>This is the name your friends see.</p>
         <form
-          className="inline-form"
+          className={inlineForm}
           onSubmit={(e) => {
             e.preventDefault();
             run(() => updateName(name), () => {
@@ -105,63 +112,63 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
           }}
         >
           <input aria-label="Your name" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-          <button type="submit" className="button" disabled={pending || name === data.name}>
+          <button type="submit" className={button()} disabled={pending || name === data.name}>
             Save
           </button>
         </form>
       </section>
 
-      <section className="panel">
+      <section className={panel}>
         <h3>Subscribe in Google Calendar</h3>
-        <p className="muted small">
+        <p className={cx(muted, 'text-sm')}>
           Everything you&apos;re going to (or might go to) shows up in your own calendar and stays in sync. Google refreshes
           subscribed calendars every few hours.
         </p>
-        <p className="button-row">
-          <a className="button primary" href={data.googleUrl} target="_blank" rel="noopener noreferrer">
+        <p className="my-2.5 flex flex-wrap gap-2">
+          <a className={button('primary')} href={data.googleUrl} target="_blank" rel="noopener noreferrer">
             Add to Google Calendar ↗
           </a>
-          <a className="button" href={data.webcalUrl}>
+          <a className={button()} href={data.webcalUrl}>
             Apple Calendar / Outlook
           </a>
         </p>
-        <p className="muted small">Or paste this private address into any calendar app. Keep it secret.</p>
+        <p className={cx(muted, 'text-sm')}>Or paste this private address into any calendar app. Keep it secret.</p>
         <CopyField value={data.feedUrl} label="Calendar feed address" />
         {confirmReset ? (
-          <p className="small">
+          <p className="text-sm">
             Existing subscriptions will stop updating.{' '}
-            <button type="button" className="button danger small" disabled={pending} onClick={() => run(resetCalendarToken, () => { setConfirmReset(false); reload(); })}>
+            <button type="button" className={button('danger', 'sm')} disabled={pending} onClick={() => run(resetCalendarToken, () => { setConfirmReset(false); reload(); })}>
               Reset
             </button>{' '}
-            <button type="button" className="button subtle small" onClick={() => setConfirmReset(false)}>
+            <button type="button" className={button('subtle', 'sm')} onClick={() => setConfirmReset(false)}>
               Cancel
             </button>
           </p>
         ) : (
-          <button type="button" className="button subtle small" onClick={() => setConfirmReset(true)}>
+          <button type="button" className={button('subtle', 'sm')} onClick={() => setConfirmReset(true)}>
             Reset address…
           </button>
         )}
       </section>
 
-      <section className="panel">
+      <section className={panel}>
         <h3>Passkeys</h3>
-        <p className="muted small">
+        <p className={cx(muted, 'text-sm')}>
           Passkeys are the only way into your account. Add one on a second device so you can&apos;t get locked out.
         </p>
-        <ul className="list">
+        <ul className={list}>
           {data.passkeys.map((k) => (
             <li key={k.id}>
               <span>
                 🔑 {k.label}
-                <span className="small muted">
+                <span className={cx(muted, 'text-sm')}>
                   {' '}
                   · added {k.created}
                   {k.lastUsed ? ` · last used ${k.lastUsed}` : ''}
                 </span>
               </span>
               {data.passkeys.length > 1 && (
-                <button type="button" className="button subtle small danger-text" disabled={pending} onClick={() => run(() => deletePasskey(k.id), reload)}>
+                <button type="button" className={cx(button('subtle', 'sm'), 'text-danger')} disabled={pending} onClick={() => run(() => deletePasskey(k.id), reload)}>
                   Remove
                 </button>
               )}
@@ -170,7 +177,7 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
         </ul>
         <button
           type="button"
-          className="button"
+          className={button()}
           disabled={pending}
           onClick={() =>
             run(async () => {
@@ -184,10 +191,10 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
         </button>
       </section>
 
-      {msg && <p className="error">{msg}</p>}
+      {msg && <p className={errorText}>{msg}</p>}
       <button
         type="button"
-        className="button subtle"
+        className={button('subtle')}
         disabled={pending}
         onClick={() =>
           run(signOut, () => {

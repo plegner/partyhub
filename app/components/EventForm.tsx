@@ -6,6 +6,11 @@ import { createEvent, updateEvent, type EventInput } from '@/app/actions/events'
 import { dayKey, timeKey } from '@/lib/time';
 import { CITIES, CITY_NAMES, VIBES, type Occurrence } from '@/lib/types';
 import Modal from './Modal';
+import { button, chip, chips, cx, errorText, muted } from '@/lib/ui';
+
+const ROW = 'flex flex-wrap items-end gap-3 [&>label]:min-w-[140px] [&>label]:flex-1';
+const CHECK = 'flex-none! flex-row! items-center gap-2! pb-2 cursor-pointer';
+const HINT = cx(muted, 'text-sm');
 
 export type EventFormState = { mode: 'create'; date: string } | { mode: 'edit'; occurrence: Occurrence };
 
@@ -58,7 +63,7 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
   return (
     <Modal title={state.mode === 'create' ? 'Add an event' : 'Edit event'} onClose={onClose} wide>
       <form
-        className="event-form"
+        className="flex flex-col gap-3 [&_label]:flex [&_label]:flex-col [&_label]:gap-1"
         onSubmit={(e) => {
           e.preventDefault();
           setError('');
@@ -78,7 +83,7 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
           <input required maxLength={200} value={values.title} onChange={(e) => set('title', e.target.value)} />
         </label>
 
-        <div className="row">
+        <div className={ROW}>
           <label>
             City
             <select required value={values.city} onChange={(e) => set('city', e.target.value)}>
@@ -89,14 +94,14 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
               ))}
             </select>
           </label>
-          <label className="grow">
+          <label className="flex-2!">
             Location
             <input maxLength={300} placeholder="Venue or address" value={values.location} onChange={(e) => set('location', e.target.value)} />
           </label>
         </div>
-        <p className="muted small">Times are local to {values.city} ({CITIES[values.city as keyof typeof CITIES] ?? ''}).</p>
+        <p className={HINT}>Times are local to {values.city} ({CITIES[values.city as keyof typeof CITIES] ?? ''}).</p>
 
-        <div className="row">
+        <div className={ROW}>
           <label>
             Date
             <input type="date" required value={values.date} onChange={(e) => set('date', e.target.value)} />
@@ -107,20 +112,20 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
               <input type="time" required value={values.time} onChange={(e) => set('time', e.target.value)} />
             </label>
           )}
-          <label className="checkbox inline">
+          <label className={CHECK}>
             <input type="checkbox" checked={values.allDay} onChange={(e) => set('allDay', e.target.checked)} />
             All day
           </label>
         </div>
 
-        <div className="row">
+        <div className={ROW}>
           <label>
-            End date <span className="muted small">(optional)</span>
+            End date <span className={HINT}>(optional)</span>
             <input type="date" min={values.date} value={values.endDate} onChange={(e) => set('endDate', e.target.value)} />
           </label>
           {!values.allDay && (
             <label>
-              End time <span className="muted small">(optional)</span>
+              End time <span className={HINT}>(optional)</span>
               <input type="time" value={values.endTime} onChange={(e) => set('endTime', e.target.value)} />
             </label>
           )}
@@ -132,14 +137,14 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
           <input type="url" placeholder="https://" value={values.link} onChange={(e) => set('link', e.target.value)} />
         </label>
 
-        <fieldset>
-          <legend>Vibes</legend>
-          <div className="chips">
+        <fieldset className="border-0">
+          <legend className="mb-1">Vibes</legend>
+          <div className={chips}>
             {VIBES.map((v) => (
-              <label key={v} className={`chip vibe-${v}${values.vibes.includes(v) ? ' active' : ''}`}>
+              <label key={v} className={cx(chip({ vibe: v, active: values.vibes.includes(v) }), 'flex-row!')}>
                 <input
                   type="checkbox"
-                  className="visually-hidden"
+                  className="sr-only"
                   checked={values.vibes.includes(v)}
                   onChange={(e) => set('vibes', e.target.checked ? [...values.vibes, v] : values.vibes.filter((x) => x !== v))}
                 />
@@ -150,27 +155,27 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
         </fieldset>
 
         <label>
-          Description <span className="muted small">(Markdown or HTML)</span>
+          Description <span className={HINT}>(Markdown or HTML)</span>
           <textarea rows={6} maxLength={20000} value={values.description} onChange={(e) => set('description', e.target.value)} />
         </label>
 
-        <div className="row">
-          <label className="checkbox inline">
+        <div className={ROW}>
+          <label className={CHECK}>
             <input type="checkbox" checked={values.ticketed} onChange={(e) => set('ticketed', e.target.checked)} />
             Needs a ticket
           </label>
-          <label className="checkbox inline">
+          <label className={CHECK}>
             <input type="checkbox" checked={values.private} onChange={(e) => set('private', e.target.checked)} />
             Private (only people you invite can see it)
           </label>
         </div>
 
-        {error && <p className="error">{error}</p>}
-        <div className="form-actions">
-          <button type="button" className="button subtle" onClick={onClose}>
+        {error && <p className={errorText}>{error}</p>}
+        <div className="flex justify-end gap-2">
+          <button type="button" className={button('subtle')} onClick={onClose}>
             Cancel
           </button>
-          <button type="submit" className="button primary" disabled={pending}>
+          <button type="submit" className={button('primary')} disabled={pending}>
             {pending ? 'Saving…' : state.mode === 'create' ? 'Add event' : 'Save changes'}
           </button>
         </div>

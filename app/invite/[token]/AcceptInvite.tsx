@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { acceptInvite } from '@/app/actions/social';
+import { button, errorText } from '@/lib/ui';
 
 export default function AcceptInvite({ token, label }: { token: string; label: string }) {
   const router = useRouter();
@@ -12,7 +13,7 @@ export default function AcceptInvite({ token, label }: { token: string; label: s
     <>
       <button
         type="button"
-        className="button primary"
+        className={button('primary')}
         disabled={pending}
         onClick={() =>
           startTransition(async () => {
@@ -24,7 +25,7 @@ export default function AcceptInvite({ token, label }: { token: string; label: s
       >
         {label}
       </button>
-      {error && <p className="error">{error}</p>}
+      {error && <p className={errorText}>{error}</p>}
     </>
   );
 }

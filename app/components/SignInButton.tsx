@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 import { WebAuthnError, browserSupportsWebAuthn, startAuthentication, startRegistration } from '@simplewebauthn/browser';
 import { beginLogin, beginRegistration, finishLogin, finishRegistration } from '@/app/actions/auth';
 import Modal from './Modal';
+import { button, errorText, stack } from '@/lib/ui';
 
 function cancelled(err: unknown) {
   return (
@@ -18,7 +19,7 @@ function cancelled(err: unknown) {
  * used (the user has none, or dismissed the prompt), it offers to create a new account with a new passkey. Browsers
  * can't do both in one prompt, and Safari needs a fresh click before the second one.
  */
-export default function SignInButton({ className = 'button primary small', label = 'Sign in' }: { className?: string; label?: string }) {
+export default function SignInButton({ className = button('primary', 'sm'), label = 'Sign in' }: { className?: string; label?: string }) {
   const router = useRouter();
   const [offer, setOffer] = useState(false);
   const [error, setError] = useState('');
@@ -73,16 +74,16 @@ export default function SignInButton({ className = 'button primary small', label
       </button>
       {offer && (
         <Modal title="Welcome to PartyHub" onClose={() => setOffer(false)}>
-          <div className="stack">
+          <div className={stack}>
             <p>
               No PartyHub passkey was used. If you&apos;re new here, create an account: your device will save a passkey, and you
               unlock it with your fingerprint, face or screen lock. No email or password needed.
             </p>
-            {error && <p className="error">{error}</p>}
-            <button type="button" className="button primary" disabled={pending} onClick={signUp}>
+            {error && <p className={errorText}>{error}</p>}
+            <button type="button" className={button('primary')} disabled={pending} onClick={signUp}>
               {pending ? 'Waiting for your passkey…' : 'Create a new account'}
             </button>
-            <button type="button" className="button" disabled={pending} onClick={signIn}>
+            <button type="button" className={button()} disabled={pending} onClick={signIn}>
               I already have an account, try again
             </button>
           </div>

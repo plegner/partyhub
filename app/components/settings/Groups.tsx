@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { createGroup, deleteGroup, updateGroup } from '@/app/actions/social';
 import type { PublicUser } from '@/lib/types';
+import { button, checkboxLabel, cx, errorText, friendPicker, muted, stack } from '@/lib/ui';
 
 interface Group {
   id: string;
@@ -26,7 +27,7 @@ function GroupEditor({
 
   return (
     <form
-      className="group-editor stack"
+      className={cx(stack, 'rounded-lg border border-line p-3')}
       onSubmit={(e) => {
         e.preventDefault();
         setError('');
@@ -42,10 +43,10 @@ function GroupEditor({
         <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Techno crew" />
       </label>
       {friends.length ? (
-        <ul className="friend-picker">
+        <ul className={friendPicker}>
           {friends.map((f) => (
             <li key={f.id}>
-              <label className="checkbox">
+              <label className={checkboxLabel}>
                 <input
                   type="checkbox"
                   checked={members.has(f.id)}
@@ -62,14 +63,14 @@ function GroupEditor({
           ))}
         </ul>
       ) : (
-        <p className="muted small">Add some friends first, then put them into groups.</p>
+        <p className={cx(muted, 'text-sm')}>Add some friends first, then put them into groups.</p>
       )}
-      {error && <p className="error">{error}</p>}
-      <div className="form-actions">
-        <button type="button" className="button subtle" onClick={() => onDone(false)}>
+      {error && <p className={errorText}>{error}</p>}
+      <div className="flex justify-end gap-2">
+        <button type="button" className={button('subtle')} onClick={() => onDone(false)}>
           Cancel
         </button>
-        <button type="submit" className="button primary" disabled={pending}>
+        <button type="submit" className={button('primary')} disabled={pending}>
           {group ? 'Save group' : 'Create group'}
         </button>
       </div>
@@ -91,7 +92,7 @@ export default function Groups({
   const nameOf = new Map(friends.map((f) => [f.id, f.name]));
 
   return (
-    <div className="stack">
+    <div className={stack}>
       {groups.map((g) =>
         editing === g.id ? (
           <GroupEditor key={g.id} friends={friends} group={g} onDone={(changed) => {
@@ -99,20 +100,20 @@ export default function Groups({
             if (changed) onChange();
           }} />
         ) : (
-          <div key={g.id} className="group-card">
+          <div key={g.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 px-3 py-2.5">
             <div>
               <strong>{g.name}</strong>
-              <p className="small muted">
+              <p className={cx(muted, 'text-sm')}>
                 {g.members.length ? g.members.map((m) => nameOf.get(m) ?? 'Unknown').join(', ') : 'No members yet'}
               </p>
             </div>
             <div>
-              <button type="button" className="button subtle small" onClick={() => setEditing(g.id)}>
+              <button type="button" className={button('subtle', 'sm')} onClick={() => setEditing(g.id)}>
                 Edit
               </button>
               <button
                 type="button"
-                className="button subtle small danger-text"
+                className={cx(button('subtle', 'sm'), 'text-danger')}
                 disabled={pending}
                 onClick={() =>
                   startTransition(async () => {
@@ -133,7 +134,7 @@ export default function Groups({
             if (changed) onChange();
           }} />
       ) : (
-        <button type="button" className="button" onClick={() => setEditing('new')}>
+        <button type="button" className={button()} onClick={() => setEditing('new')}>
           + New group
         </button>
       )}
