@@ -1,6 +1,6 @@
 import 'server-only';
 import { getDb } from './db';
-import type { PublicUser } from './types';
+import type { GroupDoc, PublicUser } from './types';
 
 export function pairKey(a: string, b: string) {
   return [a, b].sort().join('|');
@@ -26,4 +26,30 @@ export async function publicUsers(ids: string[]): Promise<PublicUser[]> {
 
 export async function friendsOf(userId: string) {
   return publicUsers(await friendIds(userId));
+}
+
+export interface GroupView {
+  id: string;
+  name: string;
+  isOwner: boolean;
+  owner: PublicUser;
+  members: PublicUser[]; // not including the owner
+}
+
+/** Every group the user created or was added to, with names resolved. Own groups first. */
+export async function groupsOf(userId: string): Promise<GroupView[]> {
+  const { groups } = await getDb();
+  const rows: GroupDoc[] = await groups.find({ $or: [{ owner: userId }, { members: userId }] }).toArray();
+  const people = await publicUsers([...new Set(rows.flatMap((g) => [g.owner, ...g.members]))]);
+  const byId = new Map(people.map((p) => [p.id, p]));
+  const person = (id: string) => byId.get(id) ?? { id, name: 'Unknown' };
+  return rows
+    .map((g) => ({
+      id: String(g._id),
+      name: g.name,
+      isOwner: g.owner === userId,
+      owner: person(g.owner),
+      members: g.members.map(person).sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+    .sort((a, b) => Number(b.isOwner) - Number(a.isOwner) || a.name.localeCompare(b.name));
 }

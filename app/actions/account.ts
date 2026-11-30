@@ -4,7 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { getCurrentUser, getOrigin } from '@/lib/auth';
 import { getDb } from '@/lib/db';
-import { friendsOf } from '@/lib/social';
+import { friendsOf, groupsOf, type GroupView } from '@/lib/social';
 import type { PublicUser } from '@/lib/types';
 
 type Result<T = null> = { ok: true; data: T } | { ok: false; error: string };
@@ -45,7 +45,7 @@ export async function deletePasskey(id: string): Promise<Result> {
 export interface SettingsData {
   name: string;
   friends: PublicUser[];
-  groups: Array<{ id: string; name: string; members: string[] }>;
+  groups: GroupView[];
   passkeys: Array<{ id: string; label: string; created: string; lastUsed?: string }>;
   feedUrl: string;
   webcalUrl: string;
@@ -56,10 +56,10 @@ export interface SettingsData {
 export async function getSettings(): Promise<Result<SettingsData>> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: 'Please sign in first.' };
-  const { groups, passkeys } = await getDb();
+  const { passkeys } = await getDb();
   const [friends, myGroups, keys, origin] = await Promise.all([
     friendsOf(user._id),
-    groups.find({ owner: user._id }).sort({ name: 1 }).toArray(),
+    groupsOf(user._id),
     passkeys.find({ userId: user._id }).sort({ createdAt: 1 }).toArray(),
     getOrigin(),
   ]);
@@ -70,7 +70,7 @@ export async function getSettings(): Promise<Result<SettingsData>> {
     data: {
       name: user.name,
       friends,
-      groups: myGroups.map((g) => ({ id: String(g._id), name: g.name, members: g.members })),
+      groups: myGroups,
       passkeys: keys.map((k) => ({
         id: k._id,
         label: `${k.backedUp ? 'Synced passkey' : 'Device passkey'}${k.transports?.length ? ` (${k.transports.join(', ')})` : ''}`,

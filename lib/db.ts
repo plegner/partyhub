@@ -41,6 +41,7 @@ async function ensureIndexes(db: Db) {
     db.collection('friendships').createIndex({ pair: 1 }, { unique: true }),
     db.collection('friendships').createIndex({ users: 1 }),
     db.collection('groups').createIndex({ owner: 1 }),
+    db.collection('groups').createIndex({ members: 1 }),
     db.collection('invites').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
   ]);
 }

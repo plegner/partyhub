@@ -30,7 +30,6 @@ function initialValues(state: EventFormState): EventInput {
       allDay: false,
       ticketed: false,
       ticketPrice: '',
-      private: false,
     };
   }
   const o = state.occurrence;
@@ -51,7 +50,6 @@ function initialValues(state: EventFormState): EventInput {
     allDay: o.allDay,
     ticketed: o.ticketed,
     ticketPrice: o.ticketPrice === undefined ? '' : String(o.ticketPrice),
-    private: o.private,
   };
 }
 
@@ -167,11 +165,10 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
             <Checkbox isSelected={values.ticketed} onChange={(v) => set('ticketed', v)}>
               Needs a ticket
             </Checkbox>
-            <Checkbox isSelected={values.private} onChange={(v) => set('private', v)}>
-              Private (only people you invite can see it)
-            </Checkbox>
           </div>
         </div>
+
+        <p className={HINT}>🔒 Only you and the people you invite can see this event.</p>
 
         {error && <p className={errorText}>{error}</p>}
         <div className="flex justify-end gap-2">

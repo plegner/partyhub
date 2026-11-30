@@ -6,13 +6,12 @@ import { revalidatePath } from 'next/cache';
 import { getCurrentUser, getOrigin } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { canInviteTo, getVisibleEvent } from '@/lib/events';
-import { friendIds, friendsOf, pairKey } from '@/lib/social';
+import { friendIds, friendsOf, groupsOf, pairKey, publicUsers } from '@/lib/social';
 import { dayKey } from '@/lib/time';
 import type { PublicUser } from '@/lib/types';
 
 type Result<T = null> = { ok: true; data: T } | { ok: false; error: string };
 
-const FRIEND_INVITE_DAYS = 30;
 
 function token() {
   return randomBytes(18).toString('base64url');
@@ -20,22 +19,31 @@ function token() {
 
 // ---------- friends ----------
 
-/** Creates a single-use, personalised link that makes whoever opens it your friend. */
-export async function createFriendInvite(note: string): Promise<Result<{ url: string }>> {
+/** Your one reusable friend link: anyone who opens it and signs in becomes your friend. Created on first use. */
+export async function getFriendInviteLink(): Promise<Result<{ url: string }>> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: 'Please sign in first.' };
   const { invites } = await getDb();
-  const id = token();
-  const cleanNote = String(note ?? '').trim().slice(0, 280);
-  await invites.insertOne({
-    _id: id,
-    kind: 'friend',
-    from: user._id,
-    ...(cleanNote ? { note: cleanNote } : {}),
-    createdAt: new Date(),
-    expiresAt: new Date(Date.now() + FRIEND_INVITE_DAYS * 24 * 3600 * 1000),
-  });
+  const existing = await invites.findOne({ kind: 'friend', from: user._id, expiresAt: { $exists: false } });
+  const id = existing?._id ?? (await newFriendInvite(user._id));
   return { ok: true, data: { url: `${await getOrigin()}/invite/${id}` } };
+}
+
+/** Replaces your friend link with a new one; the old link stops working. */
+export async function resetFriendInviteLink(): Promise<Result<{ url: string }>> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Please sign in first.' };
+  const { invites } = await getDb();
+  await invites.deleteMany({ kind: 'friend', from: user._id });
+  const id = await newFriendInvite(user._id);
+  return { ok: true, data: { url: `${await getOrigin()}/invite/${id}` } };
+}
+
+async function newFriendInvite(userId: string) {
+  const { invites } = await getDb();
+  const id = token();
+  await invites.insertOne({ _id: id, kind: 'friend', from: userId, createdAt: new Date() });
+  return id;
 }
 
 export async function removeFriend(friendId: string): Promise<Result> {
@@ -79,11 +87,13 @@ export async function updateGroup(groupId: string, name: string, memberIds: stri
   const clean = String(name ?? '').trim().slice(0, 80);
   if (!clean) return { ok: false, error: 'Give the group a name.' };
   const { groups } = await getDb();
-  const res = await groups.updateOne(
-    { _id: new ObjectId(groupId), owner: user._id },
-    { $set: { name: clean, members: await onlyFriends(user._id, memberIds) } },
-  );
-  if (!res.matchedCount) return { ok: false, error: 'Group not found.' };
+  const group = await groups.findOne({ _id: new ObjectId(groupId), owner: user._id });
+  if (!group) return { ok: false, error: 'Only the group\'s admin can change it.' };
+  // New members must be your friends; people already in the group can stay even if they aren't.
+  const picked = new Set((memberIds ?? []).map(String));
+  const kept = group.members.filter((m) => picked.has(m));
+  const members = [...new Set([...kept, ...(await onlyFriends(user._id, [...picked]))])];
+  await groups.updateOne({ _id: group._id }, { $set: { name: clean, members } });
   revalidatePath('/');
   return { ok: true, data: null };
 }
@@ -94,6 +104,17 @@ export async function deleteGroup(groupId: string): Promise<Result> {
   if (!ObjectId.isValid(groupId)) return { ok: false, error: 'Group not found.' };
   const { groups } = await getDb();
   await groups.deleteOne({ _id: new ObjectId(groupId), owner: user._id });
+  revalidatePath('/');
+  return { ok: true, data: null };
+}
+
+/** Takes you out of a group someone else made. */
+export async function leaveGroup(groupId: string): Promise<Result> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Please sign in first.' };
+  if (!ObjectId.isValid(groupId)) return { ok: false, error: 'Group not found.' };
+  const { groups } = await getDb();
+  await groups.updateOne({ _id: new ObjectId(groupId) }, { $pull: { members: user._id } });
   revalidatePath('/');
   return { ok: true, data: null };
 }
@@ -114,7 +135,7 @@ export async function getInviteTargets(eventId: string): Promise<Result<InviteTa
   const { groups, eventInvites } = await getDb();
   const [friends, myGroups, invited] = await Promise.all([
     friendsOf(user._id),
-    groups.find({ owner: user._id }).sort({ name: 1 }).toArray(),
+    groupsOf(user._id),
     eventInvites.find({ eventId: event._id }).project<{ userId: string }>({ userId: 1 }).toArray(),
   ]);
   const invitedSet = new Set(invited.map((i) => i.userId));
@@ -122,8 +143,48 @@ export async function getInviteTargets(eventId: string): Promise<Result<InviteTa
     ok: true,
     data: {
       friends: friends.map((f) => ({ ...f, invited: invitedSet.has(f.id) || f.id === event.creator })),
-      groups: myGroups.map((g) => ({ id: String(g._id), name: g.name, members: g.members })),
+      groups: myGroups.map((g) => ({
+        id: g.id,
+        name: g.name,
+        members: [g.owner, ...g.members].map((m) => m.id).filter((id) => id !== user._id),
+      })),
     },
+  };
+}
+
+export interface EventFriend extends PublicUser {
+  status: 'going' | 'maybe' | 'declined';
+}
+
+/**
+ * Friends who are going to (or might go to) one occurrence of an event, plus friends you invited who said no.
+ * Going first, then maybe, then declined, each alphabetical.
+ */
+export async function getEventFriends(eventId: string, occurrence: string): Promise<Result<EventFriend[]>> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Please sign in first.' };
+  const event = await getVisibleEvent(eventId, user._id);
+  if (!event) return { ok: false, error: 'Event not found.' };
+  const ids = await friendIds(user._id);
+  if (!ids.length) return { ok: true, data: [] };
+  const { rsvps, eventInvites } = await getDb();
+  const [responses, myInvites] = await Promise.all([
+    rsvps.find({ eventId: event._id, occurrence: String(occurrence ?? ''), userId: { $in: ids } }).toArray(),
+    eventInvites.find({ eventId: event._id, invitedBy: user._id }).project<{ userId: string }>({ userId: 1 }).toArray(),
+  ]);
+  const invitedByMe = new Set(myInvites.map((i) => i.userId));
+  const statusOf = new Map<string, EventFriend['status']>();
+  for (const r of responses) {
+    if (r.status === 'going' || r.status === 'maybe') statusOf.set(r.userId, r.status);
+    else if (invitedByMe.has(r.userId)) statusOf.set(r.userId, 'declined');
+  }
+  const order = { going: 0, maybe: 1, declined: 2 };
+  const people = await publicUsers([...statusOf.keys()]);
+  return {
+    ok: true,
+    data: people
+      .map((p) => ({ ...p, status: statusOf.get(p.id)! }))
+      .sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name)),
   };
 }
 
@@ -151,20 +212,18 @@ export async function inviteFriends(eventId: string, userIds: string[]): Promise
 }
 
 /** A shareable link that gives anyone who opens it access to the event (needed for private events). */
-export async function createEventInviteLink(eventId: string, note: string): Promise<Result<{ url: string }>> {
+export async function createEventInviteLink(eventId: string): Promise<Result<{ url: string }>> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: 'Please sign in first.' };
   const event = await getVisibleEvent(eventId, user._id);
   if (!event || !canInviteTo(event, user._id)) return { ok: false, error: 'You cannot invite people to this event.' };
   const { invites } = await getDb();
   const id = token();
-  const cleanNote = String(note ?? '').trim().slice(0, 280);
   await invites.insertOne({
     _id: id,
     kind: 'event',
     from: user._id,
     eventId: event._id,
-    ...(cleanNote ? { note: cleanNote } : {}),
     createdAt: new Date(),
   });
   return { ok: true, data: { url: `${await getOrigin()}/invite/${id}` } };
@@ -183,12 +242,6 @@ export async function acceptInvite(inviteId: string): Promise<Result<{ redirect:
 
   if (invite.kind === 'friend') {
     if (invite.from === user._id) return { ok: false, error: 'This is your own invite. Send it to a friend!' };
-    if (invite.usedBy && invite.usedBy !== user._id) return { ok: false, error: 'This invite has already been used.' };
-    const claimed = await invites.updateOne(
-      { _id: invite._id, $or: [{ usedBy: { $exists: false } }, { usedBy: user._id }] },
-      { $set: { usedBy: user._id } },
-    );
-    if (!claimed.matchedCount) return { ok: false, error: 'This invite has already been used.' };
     await friendships.updateOne(
       { pair: pairKey(invite.from, user._id) },
       { $setOnInsert: { pair: pairKey(invite.from, user._id), users: [invite.from, user._id], createdAt: new Date() } },

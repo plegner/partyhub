@@ -46,8 +46,8 @@ function FriendsTab({ data, reload }: { data: SettingsData; reload: () => void }
       <section className={panel}>
         <h3>Invite a friend</h3>
         <p className={cx(muted, 'text-sm')}>
-          Create a personal invite link and send it to one friend. When they open it and sign in, you become friends. Each
-          link works once and expires after 30 days.
+          Send your link to friends. When they open it and sign in, you become friends. Reset it to stop the old link
+          from working.
         </p>
         <FriendInvite />
       </section>
@@ -57,7 +57,7 @@ function FriendsTab({ data, reload }: { data: SettingsData; reload: () => void }
       </section>
       <section className={panel}>
         <h3>Groups</h3>
-        <p className={cx(muted, 'text-sm')}>Put friends into groups so you can invite them all to an event in one go.</p>
+        <p className={cx(muted, 'text-sm')}>Put friends into groups so you can invite them all to an event in one go. Groups others added you to show here too; only a group&apos;s admin can add people.</p>
         <Groups friends={data.friends} groups={data.groups} onChange={reload} />
       </section>
     </div>

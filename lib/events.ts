@@ -21,13 +21,23 @@ function parseInstanceDate(date: string, tz: string): { start: Date; allDay?: bo
   return Number.isNaN(t) ? null : { start: new Date(t) };
 }
 
+/**
+ * Public events are the seeded ones (no creator, not marked private). Anything a user created is private, also
+ * older events created before that rule, so they only reach their owner and the people they invite.
+ */
+const PUBLIC: Filter<EventDoc> = { private: { $ne: true }, creator: { $exists: false } };
+
+export function isPublic(event: Pick<EventDoc, 'private' | 'creator'>) {
+  return !event.private && !event.creator;
+}
+
 /** Mongo filter for events a user may see: public ones, their own, and those they were invited to. */
 export async function visibilityFilter(userId: string | null): Promise<Filter<EventDoc>> {
-  if (!userId) return { private: { $ne: true } };
+  if (!userId) return PUBLIC;
   const { eventInvites } = await getDb();
   const invited = await eventInvites.find({ userId }, { projection: { eventId: 1 } }).toArray();
   return {
-    $or: [{ private: { $ne: true } }, { creator: userId }, { _id: { $in: invited.map((i) => i.eventId) } }],
+    $or: [PUBLIC, { creator: userId }, { _id: { $in: invited.map((i) => i.eventId) } }],
   };
 }
 
@@ -44,7 +54,7 @@ export async function isInvited(eventId: ObjectId, userId: string) {
 
 /** Public events can be shared by anyone; private ones only by their owner. */
 export function canInviteTo(event: EventDoc, userId: string) {
-  return !event.private || event.creator === userId;
+  return isPublic(event) || event.creator === userId;
 }
 
 interface ExpandOptions {
@@ -165,7 +175,7 @@ export async function loadOccurrences(user: UserDoc | null, from: Date, to: Date
         ticketed: !!event.ticketed,
         ...(typeof event.ticketPrice === 'number' ? { ticketPrice: event.ticketPrice } : {}),
         featured: !!event.featured,
-        private: !!event.private,
+        private: !isPublic(event),
         recurring,
         isOwner,
         creatorName: event.creator ? creatorName.get(event.creator) : undefined,

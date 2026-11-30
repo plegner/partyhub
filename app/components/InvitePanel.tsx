@@ -3,13 +3,12 @@
 import { useEffect, useState, useTransition } from 'react';
 import { createEventInviteLink, getInviteTargets, inviteFriends, type InviteTargets } from '@/app/actions/social';
 import CopyField from './CopyField';
-import { Button, Checkbox, CheckboxGroup, Link, TextField } from './ui';
+import { Button, Checkbox, CheckboxGroup, Link } from './ui';
 import { chip, chips, cx, errorText, friendPicker, inlineForm, muted, successText } from '@/lib/ui';
 
 export default function InvitePanel({ eventId, isPrivate }: { eventId: string; isPrivate: boolean }) {
   const [targets, setTargets] = useState<InviteTargets | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
-  const [note, setNote] = useState('');
   const [link, setLink] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -90,13 +89,12 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
         <CopyField value={link} label="Event invite link" />
       ) : (
         <div className={inlineForm}>
-          <TextField aria-label="Personal note" className="flex-1" placeholder="Personal note (optional)" value={note} maxLength={280} onChange={setNote} />
           <Button
             isDisabled={pending}
             onPress={() =>
               startTransition(async () => {
                 setError('');
-                const res = await createEventInviteLink(eventId, note);
+                const res = await createEventInviteLink(eventId);
                 if (res.ok) setLink(res.data.url);
                 else setError(res.error);
               })

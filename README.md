@@ -14,13 +14,15 @@ address, username or password is stored. New users just pick a display name.
 - **Tickets**: events can have an optional ticket price, shown in the city's currency (£, € or A$). When you respond
   you can record ticket details. The calendar shows 🎟️ when you have a ticket and ⚠️ when a ticketed event still
   needs one.
-- **Events**: add one-off events in a popup (separate date and time fields, optional end, all-day, ticketed,
-  private). Owners can edit or delete their events, and can mark themselves "not going" to their own events.
+- **Events**: add one-off events in a popup (separate date and time fields, optional end, all-day, ticketed).
+  Events added in the app are always private: only the owner and the people they invite see them. The only public
+  events are the ones from the seed script. Owners can edit or delete their events, and can mark themselves
+  "not going" to their own events.
 - **RSVP**: going / maybe / not going, per occurrence for recurring events.
-- **Friends**: personalised, single-use invite links (with an optional message) that make the recipient your friend.
-- **Groups**: put friends into groups and invite a whole group to an event in one go.
-- **Event invites**: invite friends directly or share a link. Anyone can invite people to public events; only the
-  owner can invite people to private events.
+- **Friends**: one reusable invite link per person (with a reset button) that makes whoever opens it your friend.
+- **Groups**: put friends into groups and invite a whole group to an event in one go. Members see every group they are in and can leave it; only the group's admin (its creator) can add people.
+- **Event invites**: invite friends directly or share a link. Anyone can invite people to public (seeded) events;
+  only the owner can invite people to their own events.
 - **Calendar subscription**: each user has a private iCalendar feed with one-click "Add to Google Calendar".
 
 ## Accounts and passkeys

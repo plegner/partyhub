@@ -24,7 +24,6 @@ export interface EventInput {
   allDay: boolean;
   ticketed: boolean;
   ticketPrice: string; // optional, in the city's currency
-  private: boolean;
 }
 
 function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' | 'instances'>> {
@@ -97,7 +96,7 @@ function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' 
       ticketPrice,
       allDay,
       ticketed: !!input?.ticketed,
-      private: !!input?.private,
+      private: true, // events created in the app are always private; public ones come from the seed script
     },
   };
 }

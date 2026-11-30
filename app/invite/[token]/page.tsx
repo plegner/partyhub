@@ -5,7 +5,7 @@ import { eventTimeZone } from '@/lib/events';
 import { formatDateTime } from '@/lib/time';
 import AcceptInvite from './AcceptInvite';
 import SignInButton from '@/app/components/SignInButton';
-import { button, errorText, muted } from '@/lib/ui';
+import { button, muted } from '@/lib/ui';
 
 export const metadata = { title: 'Invite · PartyHub' };
 
@@ -32,14 +32,13 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
     );
   }
 
-  const used = invite.kind === 'friend' && invite.usedBy && invite.usedBy !== user?._id;
   const firstDate = event?.date?.toISOString() ?? event?.instances?.find((i) => i.date)?.date;
 
   return (
     <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 text-center md:px-6 [&>*+*]:mt-3 [&>img]:mx-auto">
       <img src="/disco-ball.svg" alt="" width={72} height={72} />
       {invite.kind === 'friend' ? (
-        <h1>{inviter.name} wants to be friends on PartyHub</h1>
+        <h1>{inviter.name} invited you to be a friend</h1>
       ) : (
         <>
           <h1>{inviter.name} invited you to {event!.title}</h1>
@@ -49,11 +48,8 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
           {(event!.location || event!.city) && <p>📍 {[event!.location, event!.city].filter(Boolean).join(', ')}</p>}
         </>
       )}
-      {invite.note && <blockquote className="text-lg text-white/65 italic">“{invite.note}”</blockquote>}
 
-      {used ? (
-        <p className={errorText}>This personal invite has already been used.</p>
-      ) : user ? (
+      {user ? (
         user._id === invite.from && invite.kind === 'friend' ? (
           <p className={muted}>This is your own invite link. Send it to a friend!</p>
         ) : (

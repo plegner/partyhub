@@ -131,11 +131,9 @@ export interface InviteDoc {
   _id: string; // random token used in the link
   kind: InviteKind;
   from: string;
-  note?: string; // personalised message, e.g. "Hey Sam!"
   eventId?: ObjectId;
   createdAt: Date;
-  expiresAt?: Date;
-  usedBy?: string; // friend invites are single use
+  expiresAt?: Date; // only on friend links created before they became permanent
 }
 
 export interface EventInviteDoc {
