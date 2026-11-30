@@ -29,7 +29,7 @@ export const linkButton = 'cursor-pointer border-0 bg-transparent p-0 text-inher
 export const panel = 'my-4 rounded-xl border border-white/5 bg-surface p-4';
 export const muted = 'text-white/65';
 export const small = 'text-sm';
-export const errorText = 'mt-2 text-danger';
+export const errorText = 'text-sm mt-2 text-danger';
 export const successText = 'mt-2 text-success';
 export const warningText = 'text-warning';
 

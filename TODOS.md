@@ -1,20 +1,12 @@
 # TODO List
 
-Styling:
+* [ ] Separate Sign up/ Sign in buttons
+* [ ] Write T&Cs.
 * [ ] Colour scheme, Logo and Favicon
 * [ ] Clean up modal/form styles
 * [ ] Make it work on mobile
-
-Functionality:
-* [ ] Only let users create "private" events.
-* [ ] Don't expire/add usage limits for friend invite links, but allow users to reset it.
-* [ ] Fix how group works: allow all users to see what group they are in, and leave. Only the creator/admin of a group can add new people.
-* [ ] Remove the save button for ticket info – save automatically.
-* [ ] Write T&Cs.
-
-Deployment:
-* [ ] List of seed invites
-* [ ] Setup mongo and deploy to vercel
+* [ ] Use small circular avatars for friend lists
+* [ ] Special styling for events you've been invited to (rather than public ones)
 
 Advanced features:
 * [ ] Automatic event importing

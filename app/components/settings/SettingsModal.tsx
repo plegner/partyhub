@@ -28,8 +28,8 @@ export default function SettingsModal({ tab: initialTab, onClose }: { tab: Setti
     <Modal wide onClose={onClose} label="Settings">
       <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(k as SettingsTab)}>
         <TabList aria-label="Settings" className="mb-3 flex-wrap pr-10">
-          <Tab id="friends">Friends &amp; groups</Tab>
-          <Tab id="account">Account</Tab>
+          <Tab id="account">Settings</Tab>
+          <Tab id="friends">Friends &amp; Groups</Tab>
         </TabList>
         {error && <p className={errorText}>{error}</p>}
         {!data && !error && <p className={muted}>Loading…</p>}
@@ -42,22 +42,17 @@ export default function SettingsModal({ tab: initialTab, onClose }: { tab: Setti
 
 function FriendsTab({ data, reload }: { data: SettingsData; reload: () => void }) {
   return (
-    <div className="[&_section]:my-3">
-      <section className={panel}>
-        <h3>Invite a friend</h3>
-        <p className={cx(muted, 'text-sm')}>
-          Send your link to friends. When they open it and sign in, you become friends. Reset it to stop the old link
-          from working.
-        </p>
+    <div className="[&_section]:mt-6">
+      <section>
+        <h2 className={'text-accent'}>Invite a friend</h2>
         <FriendInvite />
       </section>
-      <section className={panel}>
-        <h3>Your friends ({data.friends.length})</h3>
+      <section>
+        <h2 className={'text-accent'}>Friends ({data.friends.length})</h2>
         <FriendList friends={data.friends} onChange={reload} />
       </section>
-      <section className={panel}>
-        <h3>Groups</h3>
-        <p className={cx(muted, 'text-sm')}>Put friends into groups so you can invite them all to an event in one go. Groups others added you to show here too; only a group&apos;s admin can add people.</p>
+      <section>
+        <h2 className={'text-accent'}>Groups ({data.friends.length})</h2>
         <Groups friends={data.friends} groups={data.groups} onChange={reload} />
       </section>
     </div>
@@ -84,10 +79,9 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
     });
 
   return (
-    <div className="[&_section]:my-3">
-      <section className={panel}>
-        <h3>Your name</h3>
-        <p className={cx(muted, 'text-sm')}>This is the name your friends see.</p>
+    <div className="[&_section]:mt-6">
+      <section>
+        <h2 className={'text-accent'}>Your name</h2>
         <form
           className={inlineForm}
           onSubmit={(e) => {
@@ -104,16 +98,11 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
           </Button>
         </form>
       </section>
-
-      <section className={panel}>
-        <h3>Subscribe in Google Calendar</h3>
-        <p className={cx(muted, 'text-sm')}>
-          Everything you&apos;re going to (or might go to) shows up in your own calendar and stays in sync. Google refreshes
-          subscribed calendars every few hours.
-        </p>
+      <section>
+        <h2 className={'text-accent'}>Subscribe in External Calendar</h2>
         <p className="my-2.5 flex flex-wrap gap-2">
-          <Link variant="primary" href={data.googleUrl} target="_blank" rel="noopener noreferrer">
-            Add to Google Calendar ↗
+          <Link variant="default" href={data.googleUrl} target="_blank" rel="noopener noreferrer">
+            Google Calendar
           </Link>
           <Link variant="default" href={data.webcalUrl}>
             Apple Calendar / Outlook
@@ -136,10 +125,14 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
             Reset address…
           </Button>
         )}
+        <p className={cx(muted, 'text-sm')}>
+          All your events appear in your own calendar and stays in sync. Google refreshes
+          subscribed calendars every few hours.
+        </p>
       </section>
 
-      <section className={panel}>
-        <h3>Passkeys</h3>
+      <section>
+        <h2 className={'text-accent'}>Passkeys</h2>
         <p className={cx(muted, 'text-sm')}>
           Passkeys are the only way into your account. Add one on a second device so you can&apos;t get locked out.
         </p>
@@ -175,21 +168,22 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
           + Add a passkey on another device
         </Button>
       </section>
-
       {msg && <p className={errorText}>{msg}</p>}
-      <Button
-        variant="subtle"
-        isDisabled={pending}
-        onPress={() =>
-          run(signOut, () => {
-            onClose();
-            router.push('/');
-            router.refresh();
-          })
-        }
-      >
-        Sign out
-      </Button>
+      <section>
+        <Button
+          variant="primary"
+          isDisabled={pending}
+          onPress={() =>
+            run(signOut, () => {
+              onClose();
+              router.push('/');
+              router.refresh();
+            })
+          }
+        >
+          Sign out
+        </Button>
+      </section>
     </div>
   );
 }
