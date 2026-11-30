@@ -1,14 +1,16 @@
 # TODO List
 
 Styling:
-* [ ] Colour scheme + vibes
-* [ ] Clean up all styles and make forms look nice
-* [ ] Logo and Favicon
+* [ ] Colour scheme, Logo and Favicon
+* [ ] Clean up modal/form styles
+* [ ] Make it work on mobile
 
 Functionality:
-* [ ] Make it work on mobile
+* [ ] Only let users create "private" events.
+* [ ] Don't expire/add usage limits for friend invite links, but allow users to reset it.
 * [ ] Fix how group works: allow all users to see what group they are in, and leave. Only the creator/admin of a group can add new people.
-* [ ] Let friend invite links work multiple times
+* [ ] Remove the save button for ticket info – save automatically.
+* [ ] Write T&Cs.
 
 Deployment:
 * [ ] List of seed invites
