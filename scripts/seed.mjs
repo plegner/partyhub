@@ -1,0 +1,72 @@
+// Inserts a few example events so a fresh database has something to show.
+// Usage: npm run seed   (reads MONGODB_URI / MONGODB_DB from .env.local)
+import { MongoClient } from 'mongodb';
+
+const uri = process.env.MONGODB_URI;
+if (!uri) {
+  console.error('MONGODB_URI is not set');
+  process.exit(1);
+}
+
+const client = new MongoClient(uri);
+await client.connect();
+const events = client.db(process.env.MONGODB_DB || 'partyhub').collection('events');
+
+const now = new Date();
+const y = now.getUTCFullYear();
+const m = now.getUTCMonth();
+const at = (day, hour = 22, minute = 0) => new Date(Date.UTC(y, m, day, hour, minute));
+const ymd = (day) => at(day, 0).toISOString().slice(0, 10);
+
+const docs = [
+  {
+    title: 'Warehouse Techno Night',
+    description: '**Six hours** of hard techno in a Hackney warehouse.\n\n- Line-up TBA\n- Cloakroom available',
+    location: 'Hackney Wick, London',
+    link: 'https://example.com/warehouse',
+    vibes: ['techno', 'mixed'],
+    date: at(6, 22),
+    endDate: at(7, 6),
+    ticketed: true,
+    featured: true,
+  },
+  {
+    title: 'Queer Disco Social',
+    description: '<p>Disco classics, glitter and good people. <em>Free entry before 11pm.</em></p>',
+    location: 'Soho, London',
+    link: 'https://example.com/disco',
+    vibes: ['gay'],
+    date: at(13, 21),
+    endDate: at(14, 3),
+  },
+  {
+    title: 'Summer Sound Festival',
+    description: 'Three days, four stages.',
+    location: 'Victoria Park, London',
+    link: 'https://example.com/festival',
+    vibes: ['festival', 'mixed'],
+    date: at(19, 0),
+    endDate: at(21, 0),
+    allDay: true,
+    ticketed: true,
+    featured: true,
+  },
+  {
+    title: 'Monthly Techno Sunday',
+    description: 'Day party, every month.',
+    location: 'Bethnal Green, London',
+    link: 'https://example.com/sunday',
+    vibes: ['techno', 'gay'],
+    allDay: false,
+    ticketed: true,
+    instances: [
+      { date: at(1, 14).toISOString() },
+      { date: at(15, 14).toISOString(), title: 'Monthly Techno Sunday – Special Edition' },
+      { date: ymd(28), location: 'Dalston, London' },
+    ],
+  },
+];
+
+const res = await events.insertMany(docs.map((d) => ({ ...d, createdAt: now })));
+console.log(`Inserted ${res.insertedCount} events.`);
+await client.close();

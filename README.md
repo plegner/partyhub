@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PartyHub
 
-## Getting Started
+A large month-view calendar for parties and events, with friends, groups, invites, RSVPs and ticket tracking.
+Built with Next.js 16 (App Router, server actions) and MongoDB. Sign-in uses email + passkeys (WebAuthn); no
+passwords are stored.
 
-First, run the development server:
+## Features
+
+- **Calendar**: month view of everything you're going to or might go to. Toggles reveal invitations you're not going
+  to (with a badge for unanswered ones) and other public events. Filter by text (title, description, tags) or by vibe.
+- **Tickets**: when you respond you can record ticket details. The calendar shows 🎟️ when you have a ticket and ⚠️
+  when a ticketed event still needs one.
+- **Events**: add one-off events in a popup (separate date and time fields, optional end, all-day, ticketed,
+  private). Owners can edit or delete their events, and can mark themselves "not going" to their own events.
+- **RSVP**: going / maybe / not going, per occurrence for recurring events.
+- **Friends**: personalised, single-use invite links (with an optional message) that make the recipient your friend.
+- **Groups**: put friends into groups and invite a whole group to an event in one go.
+- **Event invites**: invite friends directly or share a link. Anyone can invite people to public events; only the
+  owner can invite people to private events.
+- **Calendar subscription**: each user has a private iCalendar feed with one-click "Add to Google Calendar".
+
+## Getting started
 
 ```bash
+cp .env.example .env.local   # then fill in MONGODB_URI and AUTH_SECRET
+npm install
+npm run seed                 # optional: adds a few example events
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Passkeys work on `localhost` without HTTPS; anywhere else the app must be served over
+HTTPS, and `APP_URL` should be set to its public URL (passkeys are bound to that domain).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable               | Description                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `MONGODB_URI`          | MongoDB connection string                                                      |
+| `MONGODB_DB`           | Database name (default `partyhub`)                                             |
+| `AUTH_SECRET`          | Random string of 32+ characters used to sign session cookies                  |
+| `APP_URL`              | Public URL, used for passkeys, invite links and the calendar feed             |
+| `WEBAUTHN_RP_ID`       | Optional passkey relying-party id (defaults to the `APP_URL` hostname)         |
+| `NEXT_PUBLIC_TIMEZONE` | Timezone in which event times are shown and entered (default `Europe/London`) |
 
-## Learn More
+## Data model
 
-To learn more about Next.js, take a look at the following resources:
+Events live in the `events` collection:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```ts
+type Vibe = 'gay' | 'mixed' | 'festival' | 'techno';
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+interface Event {
+  title: string;
+  description: string; // markdown or html (sanitised before display)
+  location: string;
+  link: string;
+  vibes: Vibe[];
+  date?: Date; // empty when using instances
+  endDate?: Date; // for all-day events: the last day (inclusive)
+  allDay?: boolean;
+  ticketed?: boolean;
+  creator?: string; // user uuid
+  private?: boolean;
+  featured?: boolean;
+  instances?: Array<{ title?: string; description?: string; location?: string; link?: string; date?: string }>;
+}
+```
 
-## Deploy on Vercel
+Recurring parties use `instances`: each instance only overrides the properties that differ from the main event. An
+instance `date` of the form `YYYY-MM-DD` is an all-day occurrence; any other value is parsed as a timestamp. If the
+main event has both `date` and `endDate`, their difference is used as each instance's duration. Recurring and
+featured events are managed directly in the database; the app only creates one-off, non-featured events.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Other collections: `users`, `passkeys`, `rsvps` (one per user and occurrence, with optional ticket info),
+`friendships`, `groups`, `invites` (friend and event invite links) and `eventInvites` (who was invited to which
+event). Indexes are created automatically on first connection.

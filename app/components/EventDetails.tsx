@@ -1,0 +1,185 @@
+'use client';
+
+import { useState, useTransition } from 'react';
+import Link from 'next/link';
+import { clearResponse, deleteEvent, respond } from '@/app/actions/events';
+import { formatDateTime, formatTime, dayKey } from '@/lib/time';
+import type { Occurrence, RsvpStatus } from '@/lib/types';
+import Modal from './Modal';
+import InvitePanel from './InvitePanel';
+
+const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
+
+function when(o: Occurrence) {
+  const start = formatDateTime(o.start, o.allDay);
+  if (!o.end) return start;
+  if (o.allDay) return dayKey(new Date(o.end)) === dayKey(new Date(o.start)) ? start : `${start} – ${formatDateTime(o.end, true)}`;
+  const sameNight = new Date(o.end).getTime() - new Date(o.start).getTime() < 24 * 3600 * 1000;
+  return `${start} – ${sameNight ? formatTime(o.end) : formatDateTime(o.end, false)}`;
+}
+
+export default function EventDetails({
+  occurrence: o,
+  signedIn,
+  onClose,
+  onEdit,
+}: {
+  occurrence: Occurrence;
+  signedIn: boolean;
+  onClose: () => void;
+  onEdit: () => void;
+}) {
+  const [pending, startTransition] = useTransition();
+  const [error, setError] = useState('');
+  const [hasTicket, setHasTicket] = useState(!!o.ticket?.has);
+  const [ticketInfo, setTicketInfo] = useState(o.ticket?.info ?? '');
+  const [showInvite, setShowInvite] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  function run(action: () => Promise<{ ok: boolean; error?: string }>, after?: () => void) {
+    setError('');
+    startTransition(async () => {
+      const res = await action();
+      if (!res.ok) setError(res.error ?? 'Something went wrong.');
+      else after?.();
+    });
+  }
+
+  const ticketDirty = hasTicket !== !!o.ticket?.has || ticketInfo !== (o.ticket?.info ?? '');
+  const attending = o.status === 'going' || o.status === 'maybe';
+
+  return (
+    <Modal title={o.title} onClose={onClose} wide>
+      <div className="event-details">
+        <p className="event-when">{when(o)}</p>
+        {o.location && (
+          <p>
+            📍{' '}
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.location)}`} target="_blank" rel="noopener noreferrer">
+              {o.location}
+            </a>
+          </p>
+        )}
+        <div className="chips">
+          {o.vibes.map((v) => (
+            <span key={v} className={`chip static vibe-${v}`}>
+              #{v}
+            </span>
+          ))}
+          {o.featured && <span className="chip static">★ Featured</span>}
+          {o.private && <span className="chip static">🔒 Private</span>}
+          {o.ticketed && <span className="chip static">🎟️ Ticketed</span>}
+          {o.recurring && <span className="chip static">🔁 Recurring</span>}
+        </div>
+        {o.creatorName && <p className="muted small">Added by {o.isOwner ? 'you' : o.creatorName}</p>}
+        {o.link && (
+          <p>
+            <a className="button" href={o.link} target="_blank" rel="noopener noreferrer">
+              {o.ticketed ? 'Tickets & info ↗' : 'More info ↗'}
+            </a>
+          </p>
+        )}
+        {o.descriptionHtml && <div className="description" dangerouslySetInnerHTML={{ __html: o.descriptionHtml }} />}
+
+        {signedIn ? (
+          <section className="panel">
+            <h3>Are you going?</h3>
+            <div className="segmented" role="group" aria-label="Your response">
+              {(Object.keys(STATUS_LABELS) as RsvpStatus[]).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  className={`button${o.status === s ? ' selected' : ''}`}
+                  aria-pressed={o.status === s}
+                  disabled={pending}
+                  onClick={() =>
+                    o.status === s
+                      ? run(() => clearResponse(o.eventId, o.occurrence))
+                      : run(() => respond(o.eventId, o.occurrence, s, s === 'not_going' ? undefined : o.ticket))
+                  }
+                >
+                  {STATUS_LABELS[s]}
+                </button>
+              ))}
+            </div>
+            {o.invited && o.status === null && <p className="muted small">You were invited to this event.</p>}
+
+            {attending && (
+              <form
+                className="ticket-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  run(() => respond(o.eventId, o.occurrence, o.status!, { has: hasTicket, info: ticketInfo }));
+                }}
+              >
+                {needsTicketText(o)}
+                <label className="checkbox">
+                  <input type="checkbox" checked={hasTicket} onChange={(e) => setHasTicket(e.target.checked)} />I have a
+                  ticket
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ticket details (order number, guest list, who has it…)"
+                  value={ticketInfo}
+                  maxLength={1000}
+                  onChange={(e) => setTicketInfo(e.target.value)}
+                />
+                <button type="submit" className="button" disabled={pending || !ticketDirty}>
+                  Save ticket info
+                </button>
+              </form>
+            )}
+          </section>
+        ) : (
+          <p className="panel">
+            <Link href="/login">Sign in</Link> to respond to this event.
+          </p>
+        )}
+
+        {o.canInvite && (
+          <section className="panel">
+            {showInvite ? (
+              <InvitePanel eventId={o.eventId} isPrivate={o.private} />
+            ) : (
+              <button type="button" className="button" onClick={() => setShowInvite(true)}>
+                ✉️ Invite people
+              </button>
+            )}
+          </section>
+        )}
+
+        {o.isOwner && (
+          <div className="owner-actions">
+            {!o.recurring && (
+              <button type="button" className="button" onClick={onEdit}>
+                Edit event
+              </button>
+            )}
+            {confirmDelete ? (
+              <>
+                <span>Delete this event for everyone?</span>
+                <button type="button" className="button danger" disabled={pending} onClick={() => run(() => deleteEvent(o.eventId), onClose)}>
+                  Yes, delete
+                </button>
+                <button type="button" className="button subtle" onClick={() => setConfirmDelete(false)}>
+                  Cancel
+                </button>
+              </>
+            ) : (
+              <button type="button" className="button subtle danger-text" onClick={() => setConfirmDelete(true)}>
+                Delete
+              </button>
+            )}
+          </div>
+        )}
+
+        {error && <p className="error">{error}</p>}
+      </div>
+    </Modal>
+  );
+}
+
+function needsTicketText(o: Occurrence) {
+  if (!o.ticketed || o.ticket?.has) return null;
+  return <p className="warning">⚠️ This event is ticketed and you don&apos;t have a ticket yet.</p>;
+}
