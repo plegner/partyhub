@@ -23,6 +23,7 @@ export interface EventInput {
   endTime: string; // optional
   allDay: boolean;
   ticketed: boolean;
+  ticketPrice: string; // optional, in the city's currency
   private: boolean;
 }
 
@@ -49,6 +50,16 @@ function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' 
   const city = input.city;
   const tz = CITIES[city];
   const vibes = [...new Set((input?.vibes ?? []).filter((v): v is Vibe => VIBES.includes(v as Vibe)))];
+
+  let ticketPrice: number | undefined;
+  const priceText = String(input?.ticketPrice ?? '').trim().replace(',', '.');
+  if (priceText) {
+    const n = Number(priceText);
+    if (!/^\d+(\.\d{1,2})?$/.test(priceText) || !Number.isFinite(n) || n > 100000) {
+      return { ok: false, error: 'The ticket price must be a number, like 15 or 12.50.' };
+    }
+    ticketPrice = n;
+  }
 
   if (!isDateString(String(input?.date ?? ''))) return { ok: false, error: 'Pick a date.' };
   if (!allDay && !isTimeString(String(input?.time ?? ''))) return { ok: false, error: 'Pick a start time.' };
@@ -83,6 +94,7 @@ function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' 
       vibes,
       date,
       endDate,
+      ticketPrice,
       allDay,
       ticketed: !!input?.ticketed,
       private: !!input?.private,
@@ -103,11 +115,12 @@ export async function createEvent(input: EventInput): Promise<Result<{ id: strin
   if (!parsed.ok) return parsed;
   const { events, rsvps } = await getDb();
   const now = new Date();
-  const { endDate, ...rest } = parsed.data;
+  const { endDate, ticketPrice, ...rest } = parsed.data;
   // Only single, non-featured events can be created from the app.
   const doc: Event & { createdAt: Date; updatedAt: Date } = {
     ...rest,
     ...(endDate ? { endDate } : {}),
+    ...(ticketPrice !== undefined ? { ticketPrice } : {}),
     featured: false,
     creator: user._id,
     createdAt: now,
@@ -126,10 +139,16 @@ export async function updateEvent(eventId: string, input: EventInput): Promise<R
   const parsed = validate(input);
   if (!parsed.ok) return parsed;
   const { events } = await getDb();
-  const { endDate, ...rest } = parsed.data;
+  const { endDate, ticketPrice, ...rest } = parsed.data;
+  const unset: Record<string, ''> = {};
+  if (!endDate) unset.endDate = '';
+  if (ticketPrice === undefined) unset.ticketPrice = '';
   const res = await events.updateOne(
     { _id: new ObjectId(eventId), creator: user._id, 'instances.0': { $exists: false } },
-    { $set: { ...rest, updatedAt: new Date(), ...(endDate ? { endDate } : {}) }, ...(endDate ? {} : { $unset: { endDate: '' } }) },
+    {
+      $set: { ...rest, updatedAt: new Date(), ...(endDate ? { endDate } : {}), ...(ticketPrice !== undefined ? { ticketPrice } : {}) },
+      ...(Object.keys(unset).length ? { $unset: unset } : {}),
+    },
   );
   if (!res.matchedCount) return { ok: false, error: 'You can only edit your own one-off events.' };
   revalidatePath('/');

@@ -15,6 +15,27 @@ export const CITY_NAMES = Object.keys(CITIES) as City[];
 export const isCity = (c: unknown): c is City => typeof c === 'string' && c in CITIES;
 export const cityTimeZone = (c: string | undefined, fallback: string) => (isCity(c) ? CITIES[c] : fallback);
 
+/** Currency that ticket prices are entered and shown in, per city. */
+export const CITY_CURRENCIES: Record<City, string> = {
+  London: 'GBP',
+  Manchester: 'GBP',
+  Berlin: 'EUR',
+  Sydney: 'AUD',
+};
+export const cityCurrency = (c: string | undefined) => (isCity(c) ? CITY_CURRENCIES[c] : 'GBP');
+
+/** Formats a ticket price in the city's currency, e.g. "£15", "12,50 €", "Free". */
+export function formatPrice(amount: number, city: string | undefined) {
+  if (amount === 0) return 'Free';
+  const currency = cityCurrency(city);
+  const locale = currency === 'EUR' ? 'de-DE' : 'en-GB'; // en-GB writes AUD as "A$"
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount);
+}
+
 export interface EventInstance {
   title?: string;
   description?: string;
@@ -35,6 +56,7 @@ export interface Event {
   endDate?: Date;
   allDay?: boolean;
   ticketed?: boolean;
+  ticketPrice?: number; // in the city's currency (GBP, EUR or AUD); 0 means free
   creator?: string; // user uuid
   private?: boolean;
   featured?: boolean;
@@ -138,6 +160,7 @@ export interface Occurrence {
   end?: string; // ISO
   allDay: boolean;
   ticketed: boolean;
+  ticketPrice?: number; // in the city's currency
   featured: boolean;
   private: boolean;
   recurring: boolean;

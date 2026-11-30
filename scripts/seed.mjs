@@ -29,6 +29,7 @@ const docs = [
     date: at(6, 22),
     endDate: at(7, 6),
     ticketed: true,
+    ticketPrice: 25,
     featured: true,
   },
   {
@@ -89,6 +90,7 @@ const docs = [
     date: at(10, 4),
     endDate: at(10, 10),
     ticketed: true,
+    ticketPrice: 49.5,
   },
   {
     title: 'Canal Street Social',

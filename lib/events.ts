@@ -163,6 +163,7 @@ export async function loadOccurrences(user: UserDoc | null, from: Date, to: Date
         end: occ.end?.toISOString(),
         allDay: occ.allDay,
         ticketed: !!event.ticketed,
+        ...(typeof event.ticketPrice === 'number' ? { ticketPrice: event.ticketPrice } : {}),
         featured: !!event.featured,
         private: !!event.private,
         recurring,

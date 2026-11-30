@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { createEvent, updateEvent, type EventInput } from '@/app/actions/events';
 import { dayKey, timeKey } from '@/lib/time';
-import { CITIES, CITY_NAMES, VIBES, type Occurrence } from '@/lib/types';
+import { CITIES, CITY_NAMES, VIBES, cityCurrency, type Occurrence } from '@/lib/types';
 import Modal from './Modal';
 import { button, chip, chips, cx, errorText, muted } from '@/lib/ui';
 
@@ -29,6 +29,7 @@ function initialValues(state: EventFormState): EventInput {
       endTime: '',
       allDay: false,
       ticketed: false,
+      ticketPrice: '',
       private: false,
     };
   }
@@ -49,6 +50,7 @@ function initialValues(state: EventFormState): EventInput {
     endTime: end && !o.allDay ? timeKey(end, tz) : '',
     allDay: o.allDay,
     ticketed: o.ticketed,
+    ticketPrice: o.ticketPrice === undefined ? '' : String(o.ticketPrice),
     private: o.private,
   };
 }
@@ -160,6 +162,19 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
         </label>
 
         <div className={ROW}>
+          <label className="max-w-[220px]">
+            Ticket price <span className={HINT}>(optional, {cityCurrency(values.city)})</span>
+            <input
+              type="text"
+              inputMode="decimal"
+              placeholder="e.g. 15 or 12.50, 0 if free"
+              pattern="\d+([.,]\d{1,2})?"
+              title="A number, like 15 or 12.50"
+              maxLength={9}
+              value={values.ticketPrice}
+              onChange={(e) => set('ticketPrice', e.target.value)}
+            />
+          </label>
           <label className={CHECK}>
             <input type="checkbox" checked={values.ticketed} onChange={(e) => set('ticketed', e.target.checked)} />
             Needs a ticket

@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import { clearResponse, deleteEvent, respond } from '@/app/actions/events';
 import { formatDateTime, formatTime, dayKey } from '@/lib/time';
-import type { Occurrence, RsvpStatus } from '@/lib/types';
+import { formatPrice, type Occurrence, type RsvpStatus } from '@/lib/types';
 import Modal from './Modal';
 import InvitePanel from './InvitePanel';
 import SignInButton from './SignInButton';
@@ -81,6 +81,11 @@ export default function EventDetails({
           {o.featured && <span className={chip({ interactive: false })}>★ Featured</span>}
           {o.private && <span className={chip({ interactive: false })}>🔒 Private</span>}
           {o.ticketed && <span className={chip({ interactive: false })}>🎟️ Ticketed</span>}
+          {o.ticketPrice !== undefined && (
+            <span className={chip({ interactive: false })} title="Ticket price">
+              🏷️ {formatPrice(o.ticketPrice, o.city)}
+            </span>
+          )}
           {o.recurring && <span className={chip({ interactive: false })}>🔁 Recurring</span>}
         </div>
         {o.creatorName && <p className={cx(muted, 'text-sm')}>Added by {o.isOwner ? 'you' : o.creatorName}</p>}

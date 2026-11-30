@@ -11,8 +11,9 @@ address, username or password is stored. New users just pick a display name.
   for unanswered invitations) and "All public events". Filter by text (title, description, tags), city and vibe.
 - **Cities**: every event has a city (London, Manchester, Berlin, Sydney). Times are entered and shown in the city's
   own timezone, so a 22:00 party in Sydney shows as 22:00.
-- **Tickets**: when you respond you can record ticket details. The calendar shows 🎟️ when you have a ticket and ⚠️
-  when a ticketed event still needs one.
+- **Tickets**: events can have an optional ticket price, shown in the city's currency (£, € or A$). When you respond
+  you can record ticket details. The calendar shows 🎟️ when you have a ticket and ⚠️ when a ticketed event still
+  needs one.
 - **Events**: add one-off events in a popup (separate date and time fields, optional end, all-day, ticketed,
   private). Owners can edit or delete their events, and can mark themselves "not going" to their own events.
 - **RSVP**: going / maybe / not going, per occurrence for recurring events.
@@ -74,6 +75,7 @@ interface Event {
   endDate?: Date; // for all-day events: the last day (inclusive)
   allDay?: boolean;
   ticketed?: boolean;
+  ticketPrice?: number; // optional, in the city's currency (GBP, EUR or AUD); 0 means free
   creator?: string; // user uuid
   private?: boolean;
   featured?: boolean;

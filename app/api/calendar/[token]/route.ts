@@ -1,7 +1,7 @@
 import { getDb } from '@/lib/db';
 import { eventTimeZone, expandEvent, safeLink, visibilityFilter } from '@/lib/events';
 import { addDays, dayKey } from '@/lib/time';
-import type { RsvpStatus } from '@/lib/types';
+import { formatPrice, type RsvpStatus } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -76,7 +76,8 @@ export async function GET(_req: Request, ctx: RouteContext<'/api/calendar/[token
           ? `🎟 Ticket: ${rsvp.ticket.info || 'yes'}`
           : '⚠️ You still need a ticket'
         : '';
-      const description = [ticketLine, text, link].filter(Boolean).join('\n\n');
+      const priceLine = typeof event.ticketPrice === 'number' ? `Price: ${formatPrice(event.ticketPrice, event.city)}` : '';
+      const description = [ticketLine, priceLine, text, link].filter(Boolean).join('\n\n');
 
       lines.push('BEGIN:VEVENT');
       lines.push(`UID:${event._id}-${occ.occurrence.replace(/[^\w-]/g, '') || 'single'}@partyhub`);
