@@ -6,11 +6,11 @@
 }
 
 @theme {
-  --color-bg: #322424;
-  --color-surface: #3e2e2e;
-  --color-surface-2: #4a3838;
-  --color-surface-hover: #5a4646;
-  --color-line: #6b5656;
+  --color-bg: #151520;
+  --color-surface: #1e1e2e;
+  --color-surface-2: #28283e;
+  --color-surface-hover: #32324e;
+  --color-line: #3d3d5c;
   --color-ink: #1a0f12;
   --color-accent: #fd5e95;
   --color-accent-strong: #ff3f82;
