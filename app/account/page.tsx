@@ -20,7 +20,7 @@ export default async function AccountPage() {
 
       <section className="panel">
         <h2>Profile</h2>
-        <p className="muted small">Signed in as {user.email}</p>
+        <p className="muted small">This is the name your friends see.</p>
         <AccountForms name={user.name} />
       </section>
 
@@ -45,6 +45,9 @@ export default async function AccountPage() {
 
       <section className="panel">
         <h2>Passkeys</h2>
+        <p className="muted small">
+          Passkeys are the only way into your account. Add one on a second device so you can&apos;t get locked out.
+        </p>
         <ul className="list">
           {keys.map((k) => (
             <PasskeyRow

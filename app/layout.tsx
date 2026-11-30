@@ -31,7 +31,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <>
                 <Link href="/">Calendar</Link>
                 <Link href="/friends">Friends</Link>
-                <Link href="/account" title={user.email}>
+                <Link href="/account">
                   {user.name}
                 </Link>
               </>

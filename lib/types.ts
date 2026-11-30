@@ -55,7 +55,6 @@ export interface RsvpDoc {
 
 export interface UserDoc {
   _id: string; // uuid
-  email: string;
   name: string;
   calendarToken: string;
   createdAt: Date;
@@ -140,5 +139,4 @@ export interface Occurrence {
 export interface PublicUser {
   id: string;
   name: string;
-  email: string;
 }

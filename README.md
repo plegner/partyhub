@@ -1,8 +1,8 @@
 # PartyHub
 
 A large month-view calendar for parties and events, with friends, groups, invites, RSVPs and ticket tracking.
-Built with Next.js 16 (App Router, server actions) and MongoDB. Sign-in uses email + passkeys (WebAuthn); no
-passwords are stored.
+Built with Next.js 16 (App Router, server actions) and MongoDB. Sign-in uses passkeys (WebAuthn) only: no email
+address, username or password is stored. New users just pick a display name.
 
 ## Features
 
@@ -18,6 +18,14 @@ passwords are stored.
 - **Event invites**: invite friends directly or share a link. Anyone can invite people to public events; only the
   owner can invite people to private events.
 - **Calendar subscription**: each user has a private iCalendar feed with one-click "Add to Google Calendar".
+
+## Accounts and passkeys
+
+Signing up asks only for a name, then the browser creates a discoverable passkey. Signing in is a single "Sign in
+with your passkey" button: the device shows the PartyHub passkeys it has and the chosen one identifies the account.
+Synced passkeys (iCloud Keychain, Google Password Manager, 1Password…) follow the user to their other devices, and
+extra devices can be added from the Account page. With no email there is no account recovery: losing every passkey
+means losing the account.
 
 ## Getting started
 

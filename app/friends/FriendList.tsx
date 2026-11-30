@@ -14,9 +14,7 @@ export default function FriendList({ friends }: { friends: PublicUser[] }) {
     <ul className="list">
       {friends.map((f) => (
         <li key={f.id}>
-          <span>
-            <strong>{f.name}</strong> <span className="muted small">{f.email}</span>
-          </span>
+          <strong>{f.name}</strong>
           {confirm === f.id ? (
             <span>
               <button

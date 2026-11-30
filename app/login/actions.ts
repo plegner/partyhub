@@ -1,7 +1,7 @@
 'use server';
 
 import { randomUUID, randomBytes } from 'node:crypto';
-import { Binary, MongoServerError } from 'mongodb';
+import { Binary } from 'mongodb';
 import {
   generateAuthenticationOptions,
   generateRegistrationOptions,
@@ -17,8 +17,6 @@ import {
   clearSession,
   getCurrentUser,
   getRelyingParty,
-  isValidEmail,
-  normaliseEmail,
   setChallenge,
   setSession,
   takeChallenge,
@@ -26,31 +24,11 @@ import {
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
-const AUTH_SELECTION = { residentKey: 'preferred', userVerification: 'preferred' } as const;
+// Passkeys must be discoverable, since sign-in doesn't ask for a username.
+const AUTH_SELECTION = { residentKey: 'required', requireResidentKey: true, userVerification: 'preferred' } as const;
 
-/** Step 1: the user typed their email. Tells the client whether to sign in or create an account. */
-export async function beginEmail(
-  rawEmail: string,
-): Promise<Result<{ mode: 'login'; options: PublicKeyCredentialRequestOptionsJSON } | { mode: 'register' }>> {
-  const email = normaliseEmail(String(rawEmail ?? ''));
-  if (!isValidEmail(email)) return { ok: false, error: 'Please enter a valid email address.' };
-  const { users, passkeys } = await getDb();
-  const user = await users.findOne({ email });
-  const keys = user ? await passkeys.find({ userId: user._id }).toArray() : [];
-  if (!user || keys.length === 0) return { ok: true, data: { mode: 'register' } };
-
-  const rp = await getRelyingParty();
-  const options = await generateAuthenticationOptions({
-    rpID: rp.rpID,
-    userVerification: 'preferred',
-    allowCredentials: keys.map((k) => ({ id: k._id, transports: k.transports })),
-  });
-  await setChallenge({ challenge: options.challenge, mode: 'login', userId: user._id });
-  return { ok: true, data: { mode: 'login', options } };
-}
-
-/** Sign in with any passkey saved on this device, without typing an email. */
-export async function beginDiscoverableLogin(): Promise<Result<PublicKeyCredentialRequestOptionsJSON>> {
+/** Sign in with any passkey saved on this device or synced to the user's account (no username needed). */
+export async function beginLogin(): Promise<Result<PublicKeyCredentialRequestOptionsJSON>> {
   const rp = await getRelyingParty();
   const options = await generateAuthenticationOptions({ rpID: rp.rpID, userVerification: 'preferred' });
   await setChallenge({ challenge: options.challenge, mode: 'login' });
@@ -63,6 +41,11 @@ export async function finishLogin(response: AuthenticationResponseJSON): Promise
   const { passkeys } = await getDb();
   const key = await passkeys.findOne({ _id: String(response?.id ?? '') });
   if (!key || (state.userId && key.userId !== state.userId)) {
+    return { ok: false, error: 'This passkey is not registered with PartyHub.' };
+  }
+  // A discoverable passkey reports the account it belongs to; it must match the stored credential.
+  const userHandle = response.response?.userHandle;
+  if (userHandle && userHandle !== Buffer.from(key.userId).toString('base64url')) {
     return { ok: false, error: 'This passkey is not registered with PartyHub.' };
   }
   const rp = await getRelyingParty();
@@ -86,32 +69,22 @@ export async function finishLogin(response: AuthenticationResponseJSON): Promise
   return { ok: true, data: null };
 }
 
-/** Step 2 for new accounts: create a passkey for a new user. */
-export async function beginRegistration(
-  rawEmail: string,
-  rawName: string,
-): Promise<Result<PublicKeyCredentialCreationOptionsJSON>> {
-  const email = normaliseEmail(String(rawEmail ?? ''));
+/** Creates a new account: the user only picks a display name, and their device creates a passkey. */
+export async function beginRegistration(rawName: string): Promise<Result<PublicKeyCredentialCreationOptionsJSON>> {
   const name = String(rawName ?? '').trim().slice(0, 60);
-  if (!isValidEmail(email)) return { ok: false, error: 'Please enter a valid email address.' };
   if (!name) return { ok: false, error: 'Please tell us your name.' };
-  const { users, passkeys } = await getDb();
-  const existing = await users.findOne({ email });
-  if (existing && (await passkeys.countDocuments({ userId: existing._id })) > 0) {
-    return { ok: false, error: 'An account with this email already exists. Sign in with your passkey instead.' };
-  }
-  const userId = existing?._id ?? randomUUID();
+  const userId = randomUUID();
   const rp = await getRelyingParty();
   const options = await generateRegistrationOptions({
     rpName: rp.rpName,
     rpID: rp.rpID,
-    userName: email,
+    userName: name,
     userDisplayName: name,
     userID: new TextEncoder().encode(userId),
     attestationType: 'none',
     authenticatorSelection: AUTH_SELECTION,
   });
-  await setChallenge({ challenge: options.challenge, mode: 'register', userId, email, name });
+  await setChallenge({ challenge: options.challenge, mode: 'register', userId, name });
   return { ok: true, data: options };
 }
 
@@ -125,7 +98,7 @@ export async function beginAddPasskey(): Promise<Result<PublicKeyCredentialCreat
   const options = await generateRegistrationOptions({
     rpName: rp.rpName,
     rpID: rp.rpID,
-    userName: user.email,
+    userName: user.name,
     userDisplayName: user.name,
     userID: new TextEncoder().encode(user._id),
     attestationType: 'none',
@@ -162,29 +135,12 @@ export async function finishRegistration(response: RegistrationResponseJSON): Pr
 
   const { users, passkeys } = await getDb();
   if (state.mode === 'register') {
-    try {
-      await users.updateOne(
-        { _id: state.userId },
-        {
-          $setOnInsert: {
-            email: state.email!,
-            name: state.name!,
-            calendarToken: randomBytes(24).toString('base64url'),
-            createdAt: new Date(),
-          },
-        },
-        { upsert: true },
-      );
-    } catch (err) {
-      if (err instanceof MongoServerError && err.code === 11000) {
-        return { ok: false, error: 'An account with this email already exists. Sign in with your passkey instead.' };
-      }
-      throw err;
-    }
-    // Someone else may have finished registering this email first.
-    if ((await passkeys.countDocuments({ userId: state.userId })) > 0) {
-      return { ok: false, error: 'An account with this email already exists. Sign in with your passkey instead.' };
-    }
+    await users.insertOne({
+      _id: state.userId,
+      name: state.name!,
+      calendarToken: randomBytes(24).toString('base64url'),
+      createdAt: new Date(),
+    });
   }
 
   await passkeys.insertOne({

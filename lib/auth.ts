@@ -64,7 +64,6 @@ export interface ChallengeState extends JWTPayload {
   challenge: string;
   mode: 'register' | 'login' | 'add';
   userId?: string;
-  email?: string;
   name?: string;
 }
 
@@ -94,14 +93,6 @@ export async function getOrigin(): Promise<string> {
 export async function getRelyingParty() {
   const origin = await getOrigin();
   return { origin, rpID: process.env.WEBAUTHN_RP_ID || new URL(origin).hostname, rpName: 'PartyHub' };
-}
-
-export function normaliseEmail(email: string) {
-  return email.trim().toLowerCase();
-}
-
-export function isValidEmail(email: string) {
-  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 export function safeNext(next: string | undefined | null) {

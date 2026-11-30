@@ -30,7 +30,6 @@ function getClient(): Promise<MongoClient> {
 
 async function ensureIndexes(db: Db) {
   await Promise.all([
-    db.collection('users').createIndex({ email: 1 }, { unique: true }),
     db.collection('users').createIndex({ calendarToken: 1 }, { unique: true }),
     db.collection('passkeys').createIndex({ userId: 1 }),
     db.collection('events').createIndex({ date: 1 }),

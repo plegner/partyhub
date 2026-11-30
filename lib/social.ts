@@ -20,8 +20,8 @@ export async function areFriends(a: string, b: string) {
 export async function publicUsers(ids: string[]): Promise<PublicUser[]> {
   if (!ids.length) return [];
   const { users } = await getDb();
-  const rows = await users.find({ _id: { $in: ids } }).project<{ _id: string; name: string; email: string }>({ name: 1, email: 1 }).toArray();
-  return rows.map((u) => ({ id: u._id, name: u.name, email: u.email })).sort((a, b) => a.name.localeCompare(b.name));
+  const rows = await users.find({ _id: { $in: ids } }).project<{ _id: string; name: string }>({ name: 1 }).toArray();
+  return rows.map((u) => ({ id: u._id, name: u.name })).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export async function friendsOf(userId: string) {
