@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Rubik } from 'next/font/google';
+import { Analytics } from "@vercel/analytics/next"
 import { getSessionUser, isOnboarded } from '@/lib/auth';
 import HeaderNav from './components/HeaderNav';
 import Onboarding from './components/Onboarding';
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en-GB">
       <body className={rubik.variable}>
+        <Analytics/>
         <Providers>
         <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-2.5 md:px-6 md:py-3">
           <Link href="/" className="flex items-center gap-2.5 text-xl font-bold no-underline!">
