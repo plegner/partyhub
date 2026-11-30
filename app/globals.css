@@ -19,11 +19,16 @@
   --color-warning: #ffd166;
   --color-today: rgb(255 220 40 / 0.18);
 
-  --color-vibe-gay: #d14d7b;
-  --color-vibe-mixed: #8e6bd8;
-  --color-vibe-festival: #e08a2e;
-  --color-vibe-techno: #3b82c4;
-  --color-vibe-none: #6f7a85;
+  /* Vibe colours: distinct hues, each dark enough for white text (4.5:1 or more). */
+  --color-vibe-mixed: #7a5ccc;
+  --color-vibe-queer: #b042b8;
+  --color-vibe-gay: #d23a73;
+  --color-vibe-festival: #b5600f;
+  --color-vibe-techno: #2f6fb8;
+  --color-vibe-trance: #13808e;
+  --color-vibe-social: #24804b;
+  --color-vibe-kinky: #ad2236;
+  --color-vibe-none: #626c78;
 }
 
 @layer base {

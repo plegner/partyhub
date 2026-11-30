@@ -51,18 +51,26 @@ export function chip({ vibe, active, interactive = true }: { vibe?: Vibe; active
 
 /** Background + border colour per vibe (listed in full so Tailwind can see the class names). */
 export const VIBE_FILL: Record<Vibe | 'none', string> = {
-  gay: 'border-vibe-gay bg-vibe-gay',
   mixed: 'border-vibe-mixed bg-vibe-mixed',
+  queer: 'border-vibe-queer bg-vibe-queer',
+  gay: 'border-vibe-gay bg-vibe-gay',
   festival: 'border-vibe-festival bg-vibe-festival',
   techno: 'border-vibe-techno bg-vibe-techno',
+  trance: 'border-vibe-trance bg-vibe-trance',
+  social: 'border-vibe-social bg-vibe-social',
+  kinky: 'border-vibe-kinky bg-vibe-kinky',
   none: 'border-vibe-none bg-vibe-none',
 };
 
 /** CSS colour value per vibe, for the calendar chips' striped "maybe" pattern. */
 export const VIBE_COLOR: Record<Vibe | 'none', string> = {
-  gay: 'var(--color-vibe-gay)',
   mixed: 'var(--color-vibe-mixed)',
+  queer: 'var(--color-vibe-queer)',
+  gay: 'var(--color-vibe-gay)',
   festival: 'var(--color-vibe-festival)',
   techno: 'var(--color-vibe-techno)',
+  trance: 'var(--color-vibe-trance)',
+  social: 'var(--color-vibe-social)',
+  kinky: 'var(--color-vibe-kinky)',
   none: 'var(--color-vibe-none)',
 };
