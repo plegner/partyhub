@@ -38,7 +38,7 @@ means losing the account.
 ```bash
 cp .env.example .env.local   # then fill in MONGODB_URI and AUTH_SECRET
 npm install
-npm run seed                 # optional: adds a few example events
+npm run seed                 # optional: loads the party events in scripts/seed-events.json
 npm run dev
 ```
 

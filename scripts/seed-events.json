@@ -1,0 +1,3262 @@
+[
+  {
+    "title": "ROAST",
+    "description": "London’s beefiest men-only club night: five floors and seven rooms of house, techno and pop at Electrowerkz, every two weeks (mostly).",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://dice.fm/promoters/roast-p9ky",
+    "vibes": [
+      "gay"
+    ],
+    "ticketed": true,
+    "ticketPrice": 20,
+    "date": "2026-09-12T22:00:00+01:00",
+    "endDate": "2026-09-13T06:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-12T22:00:00+01:00",
+        "link": "https://dice.fm/event/6a949819ea5f220001739341"
+      },
+      {
+        "date": "2026-09-26T22:00:00+01:00",
+        "link": "https://dice.fm/event/6aa7139c24dabd00019130ba"
+      },
+      {
+        "date": "2026-10-10T22:00:00+01:00",
+        "link": "https://dice.fm/event/6ab93d17ad076e00013358cd"
+      },
+      {
+        "date": "2026-10-24T22:00:00+01:00",
+        "title": "ROAST Halloween",
+        "link": "https://dice.fm/event/6acb6ceb21d6680001375948"
+      },
+      {
+        "date": "2026-11-14T22:00:00+00:00",
+        "link": "https://dice.fm/event/6ade49a3e6d03200010aec60"
+      },
+      {
+        "date": "2026-11-28T22:00:00+00:00",
+        "description": "ROAST with special guest Haskell, the daddy of tech house. Five floors, seven rooms, men only.",
+        "link": "https://dice.fm/event/6afa143d5e983f000167c2cb"
+      },
+      {
+        "date": "2026-12-12T22:00:00+00:00",
+        "title": "Christmas ROAST",
+        "link": "https://dice.fm/event/6b0cb14eab27080001e4cd20"
+      },
+      {
+        "date": "2026-12-31T21:00:00+00:00",
+        "title": "ROAST NYE",
+        "link": "https://dice.fm/event/6acceaea582076000136cadc"
+      }
+    ]
+  },
+  {
+    "title": "BASH",
+    "description": "High-energy, queer-led club night inspired by late-70s New York nightlife, with house and disco across Electrowerkz. No dress code.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://www.instagram.com/bashclubldn/",
+    "vibes": [
+      "queer",
+      "mixed"
+    ],
+    "ticketed": true,
+    "date": "2026-09-05T21:00:00+01:00",
+    "endDate": "2026-09-06T06:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-05T21:00:00+01:00",
+        "description": "BASH headlined by Milk & Sugar: queer-led house and disco inspired by late-70s New York.",
+        "link": "https://ra.co/events/2485809"
+      },
+      {
+        "date": "2026-10-31T21:00:00+00:00",
+        "title": "BASH Halloween",
+        "description": "BASH Halloween headlined by The Shapeshifters: queer-led house and disco, costumes encouraged.",
+        "link": "https://ra.co/events/2516565"
+      },
+      {
+        "date": "2026-12-05T21:00:00+00:00",
+        "title": "BASH Christmas",
+        "description": "The last BASH of 2026, headlined by Fedde Le Grand: festive house and disco, no strict rules.",
+        "link": "https://ra.co/events/2561484"
+      }
+    ]
+  },
+  {
+    "title": "Torture Garden",
+    "description": "Long-running fetish club night with a strict fetish dress code, performance and play spaces.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://www.instagram.com/torturegardenclub/",
+    "vibes": [
+      "kinky",
+      "mixed"
+    ],
+    "ticketed": true,
+    "date": "2026-12-04T21:00:00+00:00",
+    "endDate": "2026-12-05T06:00:00+00:00"
+  },
+  {
+    "title": "Adonis NYD",
+    "description": "Adonis’ 24-hour New Year’s Day techno marathon at The Cause, from 8am on 1 January to 8am the next morning.",
+    "location": "The Cause, 60 Dock Rd, London E16 1YZ",
+    "city": "London",
+    "link": "https://adonis.eventcube.io/events/98301/nyd",
+    "vibes": [
+      "gay",
+      "techno"
+    ],
+    "ticketed": true,
+    "ticketPrice": 25,
+    "date": "2027-01-01T08:00:00+00:00",
+    "endDate": "2027-01-02T08:00:00+00:00"
+  },
+  {
+    "title": "HOWL",
+    "description": "Queer rave collective HOWL: sweaty, sex-positive techno parties with door selection and a no-discrimination policy.",
+    "location": "Colour Factory, 8 Queen’s Yard, London E9 5EN",
+    "city": "London",
+    "link": "https://howlworldwide.com/collections/tickets",
+    "vibes": [
+      "queer",
+      "kinky",
+      "techno"
+    ],
+    "ticketed": true,
+    "ticketPrice": 15,
+    "date": "2026-12-12T23:00:00+00:00",
+    "endDate": "2026-12-13T06:00:00+00:00",
+    "instances": [
+      {
+        "date": "2026-12-12T23:00:00+00:00",
+        "title": "HOWL x PRNCPTL",
+        "description": "HOWL teams up with Pornceptual for a night of debauchery at Colour Factory, with Chippy Nonstop, LOVECAT, MAXUCA and more.",
+        "link": "https://howlworldwide.com/products/pornceptual-december"
+      },
+      {
+        "date": "2027-07-03",
+        "title": "HOWL Pride 2027",
+        "description": "HOWL’s Pride party. Venue and line-up to be announced.",
+        "location": "London (venue TBA)",
+        "link": "https://howlworldwide.com/products/howl-pride-2027"
+      }
+    ]
+  },
+  {
+    "title": "Recon London",
+    "description": "Recon’s big fetish party for men: dress code enforced, with dancefloor, play areas and maze.",
+    "location": "Colour Factory, 8 Queen’s Yard, London E9 5EN",
+    "city": "London",
+    "link": "https://dice.fm/promoters/recon-xevre",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketed": true,
+    "ticketPrice": 27.04,
+    "date": "2026-10-09T22:00:00+01:00",
+    "endDate": "2026-10-10T04:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-10-09T22:00:00+01:00",
+        "location": "Fire, 39 Parry St, London SW8 1RT",
+        "link": "https://dice.fm/event/6a74b45446202a0001acf5a4"
+      },
+      {
+        "date": "2027-01-08T22:00:00+00:00",
+        "link": "https://dice.fm/event/6af72bbecf06d60001e75dcf"
+      }
+    ]
+  },
+  {
+    "title": "Recon Fetish Cabaret",
+    "description": "A social night of fetish, filth and queer cabaret from Recon at the Royal Vauxhall Tavern.",
+    "location": "Royal Vauxhall Tavern, 372 Kennington Ln, London SE11 5HY",
+    "city": "London",
+    "link": "https://dice.fm/event/6a8ece2988af1d0001b71976",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "ticketed": true,
+    "ticketPrice": 16.48,
+    "date": "2026-10-29T19:00:00+00:00",
+    "endDate": "2026-10-29T23:00:00+00:00"
+  },
+  {
+    "title": "KINYXX Fetish Edition",
+    "description": "KINYXX opening party at Fire: techno and house with a mandatory fetish dress code.",
+    "location": "Fire, 39 Parry St, London SW8 1RT",
+    "city": "London",
+    "link": "https://ra.co/events/2512710",
+    "vibes": [
+      "kinky",
+      "techno"
+    ],
+    "ticketed": true,
+    "date": "2026-11-13T23:00:00+00:00",
+    "endDate": "2026-11-14T05:00:00+00:00"
+  },
+  {
+    "title": "FEEL IT",
+    "description": "London’s hottest queer Friday at XOYO: house in the Basement and Nancy’s, 10:30pm till 5am, last entry 3am, pay on the door only.",
+    "location": "XOYO, 32-37 Cowper St, London EC2A 4AP",
+    "city": "London",
+    "link": "https://www.instagram.com/feelitparty/",
+    "vibes": [
+      "queer",
+      "mixed"
+    ],
+    "date": "2026-09-04T22:30:00+01:00",
+    "endDate": "2026-09-05T05:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-04T22:30:00+01:00"
+      },
+      {
+        "date": "2026-09-11T22:30:00+01:00"
+      },
+      {
+        "date": "2026-09-18T22:30:00+01:00"
+      },
+      {
+        "date": "2026-09-25T22:30:00+01:00"
+      },
+      {
+        "date": "2026-10-02T22:30:00+01:00"
+      },
+      {
+        "date": "2026-10-09T22:30:00+01:00"
+      },
+      {
+        "date": "2026-10-16T22:30:00+01:00"
+      },
+      {
+        "date": "2026-10-23T22:30:00+01:00"
+      },
+      {
+        "date": "2026-10-30T22:30:00+00:00"
+      },
+      {
+        "date": "2026-11-06T22:30:00+00:00"
+      },
+      {
+        "date": "2026-11-13T22:30:00+00:00"
+      },
+      {
+        "date": "2026-11-20T22:30:00+00:00"
+      },
+      {
+        "date": "2026-11-27T22:30:00+00:00"
+      },
+      {
+        "date": "2026-12-04T22:30:00+00:00"
+      },
+      {
+        "date": "2026-12-11T22:30:00+00:00"
+      },
+      {
+        "date": "2026-12-18T22:30:00+00:00"
+      },
+      {
+        "date": "2027-01-08T22:30:00+00:00"
+      },
+      {
+        "date": "2027-01-15T22:30:00+00:00"
+      },
+      {
+        "date": "2027-01-22T22:30:00+00:00"
+      },
+      {
+        "date": "2027-01-29T22:30:00+00:00"
+      },
+      {
+        "date": "2027-02-05T22:30:00+00:00"
+      },
+      {
+        "date": "2027-02-12T22:30:00+00:00"
+      },
+      {
+        "date": "2027-02-19T22:30:00+00:00"
+      },
+      {
+        "date": "2027-02-26T22:30:00+00:00"
+      },
+      {
+        "date": "2027-03-05T22:30:00+00:00"
+      },
+      {
+        "date": "2027-03-12T22:30:00+00:00"
+      },
+      {
+        "date": "2027-03-19T22:30:00+00:00"
+      },
+      {
+        "date": "2027-03-26T22:30:00+00:00"
+      },
+      {
+        "date": "2027-04-02T22:30:00+01:00"
+      },
+      {
+        "date": "2027-04-09T22:30:00+01:00"
+      },
+      {
+        "date": "2027-04-16T22:30:00+01:00"
+      },
+      {
+        "date": "2027-04-23T22:30:00+01:00"
+      },
+      {
+        "date": "2027-04-30T22:30:00+01:00"
+      },
+      {
+        "date": "2027-05-07T22:30:00+01:00"
+      },
+      {
+        "date": "2027-05-14T22:30:00+01:00"
+      },
+      {
+        "date": "2027-05-21T22:30:00+01:00"
+      },
+      {
+        "date": "2027-05-28T22:30:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "DILF London",
+    "description": "DILF’s members club for queer men (membership is free): Friday dance parties at Rae’s railway arches.",
+    "location": "Rae’s, 6 O’Meara St, London SE1 1TE",
+    "city": "London",
+    "link": "https://dilf.uk/cities/london",
+    "vibes": [
+      "gay"
+    ],
+    "ticketed": true,
+    "ticketPrice": 22,
+    "date": "2026-11-20T22:30:00+00:00",
+    "endDate": "2026-11-21T05:00:00+00:00",
+    "instances": [
+      {
+        "date": "2026-11-20T22:30:00+00:00"
+      },
+      {
+        "date": "2026-12-11T22:30:00+00:00",
+        "link": "https://dilf.uk/events/dilf-london--ev_9260886"
+      },
+      {
+        "date": "2026-12-18T22:30:00+00:00",
+        "title": "DILF London Christmas Party",
+        "description": "DILF’s Christmas party and the last one ever at Rae’s before the venue closes.",
+        "link": "https://dilf.uk/events/dilf-london--ev_9260887"
+      }
+    ]
+  },
+  {
+    "title": "Mighty Hoopla",
+    "description": "Pop festival in Brockwell Park with pop legends, drag and queer club stages over two days.",
+    "location": "Brockwell Park, London SE24",
+    "city": "London",
+    "link": "https://www.mightyhoopla.com",
+    "vibes": [
+      "festival",
+      "queer"
+    ],
+    "ticketed": true,
+    "date": "2027-06-05T00:00:00+01:00",
+    "endDate": "2027-06-06T00:00:00+01:00",
+    "allDay": true
+  },
+  {
+    "title": "Body Movements",
+    "description": "Queer dance music festival in Southwark Park. Tickets go to the mailing list first from 1 December.",
+    "location": "Southwark Park, London SE16",
+    "city": "London",
+    "link": "https://bodymovements.co.uk",
+    "vibes": [
+      "festival",
+      "queer"
+    ],
+    "ticketed": true,
+    "date": "2027-08-29T00:00:00+01:00",
+    "allDay": true
+  },
+  {
+    "title": "Maiden Voyage Festival 2027",
+    "description": "Queer day festival in London, 12pm to 10pm. Venue and line-up to be announced.",
+    "location": "London (venue TBA)",
+    "city": "London",
+    "link": "https://ra.co/events/2507660",
+    "vibes": [
+      "festival",
+      "queer"
+    ],
+    "ticketed": true,
+    "date": "2027-07-31T12:00:00+01:00",
+    "endDate": "2027-07-31T22:00:00+01:00"
+  },
+  {
+    "title": "Gaymers iNC. Monthly Meet-Up",
+    "description": "Monthly LGBTQ+ gaming meet-up taking over the whole venue with consoles, a retro zone and a big-screen game.",
+    "location": "The Old School Yard, 111 Long Ln, London SE1 4PH",
+    "city": "London",
+    "link": "https://gaymersinc.com/events/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketed": true,
+    "ticketPrice": 4.5,
+    "date": "2026-09-16T18:00:00+01:00",
+    "endDate": "2026-09-16T23:30:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-16T18:00:00+01:00",
+        "title": "Gaymers iNC. Meet-Up: Marvel Tōkon",
+        "link": "https://gaymersinc.com/event/gaymers-inc-september-meet-up-with-marvel-tokon/"
+      },
+      {
+        "date": "2026-10-21T18:00:00+01:00",
+        "title": "Gaymers iNC. Meet-Up: Just Dance Decades",
+        "link": "https://gaymersinc.com/event/gaymers-inc-october-meet-up-celebrating-just-dance-decades/"
+      },
+      {
+        "date": "2026-10-30T18:00:00+00:00",
+        "title": "Gaymers iNC. Halloween Spooktacular",
+        "link": "https://gaymersinc.com/event/gaymers-inc-halloween-spooktacular-2026/"
+      },
+      {
+        "date": "2026-11-18T18:00:00+00:00",
+        "title": "Gaymers iNC. Meet-Up: Sonic & Pico Park",
+        "link": "https://gaymersinc.com/event/gaymers-inc-november-meet-up-with-sonic-pico-park/"
+      }
+    ]
+  },
+  {
+    "title": "Gaymers Do BGR",
+    "description": "Free monthly board game gathering for LGBTQ+ gamers and allies at The Ministry.",
+    "location": "The Ministry, 79 Borough Rd, London SE1 1DN",
+    "city": "London",
+    "link": "https://gaymersinc.com/events/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketPrice": 0,
+    "date": "2026-09-06T13:00:00+01:00",
+    "endDate": "2026-09-06T20:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-06T13:00:00+01:00",
+        "link": "https://gaymersinc.com/event/gaymers-do-bgr-september-edition-at-the-ministry/"
+      },
+      {
+        "date": "2026-10-04T13:00:00+01:00",
+        "link": "https://gaymersinc.com/event/gaymers-do-bgr-october-edition-at-the-ministry/"
+      },
+      {
+        "date": "2026-11-01T13:00:00+00:00",
+        "link": "https://gaymersinc.com/event/gaymers-do-bgr-november-edition-at-the-ministry/"
+      }
+    ]
+  },
+  {
+    "title": "Gaymers iNC. x RPG Tavern: D&D",
+    "description": "An evening of Dungeons & Dragons with Gaymers iNC. at the RPG Tavern.",
+    "location": "The RPG Tavern, London",
+    "city": "London",
+    "link": "https://gaymersinc.com/events/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketed": true,
+    "ticketPrice": 16.5,
+    "date": "2026-09-08T18:00:00+01:00",
+    "endDate": "2026-09-08T23:30:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-08T18:00:00+01:00",
+        "link": "https://gaymersinc.com/event/gaymers-inc-x-rpg-tavern-dd/"
+      },
+      {
+        "date": "2026-11-10T18:00:00+00:00",
+        "link": "https://gaymersinc.com/event/gaymers-inc-x-rpg-tavern-dd-2/"
+      }
+    ]
+  },
+  {
+    "title": "Gaymers iNC. Cutscenes",
+    "description": "Gaymers iNC. group cinema trip to watch the latest video game movie together.",
+    "location": "Vue West End, Leicester Square, London WC2H 7AL",
+    "city": "London",
+    "link": "https://gaymersinc.com/events/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketed": true,
+    "ticketPrice": 9.99,
+    "date": "2026-09-18T20:15:00+01:00",
+    "endDate": "2026-09-18T22:45:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-18T20:15:00+01:00",
+        "title": "Gaymers iNC Cutscenes: Resident Evil",
+        "link": "https://gaymersinc.com/event/gaymers-inc-cutscenes-resident-evil/"
+      },
+      {
+        "date": "2026-10-16T19:30:00+01:00",
+        "title": "Gaymers iNC Cutscenes: Street Fighter",
+        "link": "https://gaymersinc.com/event/gaymers-inc-cutscenes-street-fighter/"
+      }
+    ]
+  },
+  {
+    "title": "Ultimate Geek Quiz",
+    "description": "London’s geekiest pub quiz for nerds and allies: gifs, music and games, different every time.",
+    "location": "The Roebuck, 50 Great Dover St, London SE1 4YG",
+    "city": "London",
+    "link": "https://gaymersinc.com/events/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketed": true,
+    "ticketPrice": 3,
+    "date": "2026-10-08T18:30:00+01:00",
+    "endDate": "2026-10-08T22:30:00+01:00",
+    "instances": [
+      {
+        "date": "2026-10-08T18:30:00+01:00",
+        "title": "Ghoultimate Geek Quiz",
+        "link": "https://gaymersinc.com/event/ghoultimate-geek-quiz-2026-edition/"
+      },
+      {
+        "date": "2026-12-14T18:30:00+00:00",
+        "title": "Ultimate Geek Quiz: Festive Edition",
+        "link": "https://gaymersinc.com/event/ultimate-geek-quiz-festive-edition-4/"
+      }
+    ]
+  },
+  {
+    "title": "Q3: Queer, Quest, Quench",
+    "description": "Mini gaming social mixer with Gaymers iNC. in a Vauxhall beer garden.",
+    "location": "Vauxhall Food & Beer Garden, 6a S Lambeth Pl, London SW8 1SP",
+    "city": "London",
+    "link": "https://gaymersinc.com/event/q3-queer-quest-quench-mini-gaming-social-mixer/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketPrice": 0,
+    "date": "2026-09-04T18:00:00+01:00",
+    "endDate": "2026-09-04T22:00:00+01:00"
+  },
+  {
+    "title": "Gaymers iNC. Walk n Talk",
+    "description": "David Yan memorial hike along the coast with Gaymers iNC., meeting at Victoria Station.",
+    "location": "London Victoria Station",
+    "city": "London",
+    "link": "https://gaymersinc.com/event/ici-walk-n-talk-with-gaymers-inc-thanet-coastal-path/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketPrice": 0,
+    "date": "2026-09-05T09:30:00+01:00",
+    "endDate": "2026-09-05T18:00:00+01:00"
+  },
+  {
+    "title": "Gaymers iNC. 11th Anniversary",
+    "description": "Gaymers iNC. turns 11: tournaments, board games, cocktails and prizes across The Ministry from 4pm until late.",
+    "location": "The Ministry, 79 Borough Rd, London SE1 1DN",
+    "city": "London",
+    "link": "https://gaymersinc.com/event/gaymers-inc-11th-anniversary-celebration/",
+    "vibes": [
+      "social",
+      "queer"
+    ],
+    "ticketed": true,
+    "ticketPrice": 5,
+    "date": "2026-12-05T16:00:00+00:00",
+    "endDate": "2026-12-06T00:00:00+00:00"
+  },
+  {
+    "title": "DILF Manchester",
+    "description": "DILF’s monthly party for bears, cubs, dads, lads, leathermen and rubbermen at The Eagle.",
+    "location": "The Eagle, 15 Bloom St, Manchester M1 3HZ",
+    "city": "Manchester",
+    "link": "https://dilf.uk/events",
+    "vibes": [
+      "gay"
+    ],
+    "ticketed": true,
+    "ticketPrice": 12,
+    "date": "2026-12-04T23:00:00+00:00",
+    "endDate": "2026-12-05T05:00:00+00:00",
+    "instances": [
+      {
+        "date": "2026-12-04T23:00:00+00:00",
+        "link": "https://dilf.uk/events/dilf-manchester--ev_8437445"
+      },
+      {
+        "date": "2027-01-01T23:00:00+00:00",
+        "title": "DILF Manchester: New Year’s Day Banger",
+        "link": "https://dilf.uk/events/dilf-manchester-new-years-day-banger--ev_9459026"
+      },
+      {
+        "date": "2027-01-02T22:00:00+00:00",
+        "title": "DILF at Amber’s: New Year Blow Out",
+        "location": "Amber’s, 1 Circle Square, Manchester",
+        "description": "DILF members event at Amber’s: membership plus ticket gets you in.",
+        "link": "https://dilf.uk/events/dilf-at-ambers-manchester-new-year-blow-out--ev_9551101"
+      }
+    ]
+  },
+  {
+    "title": "Sunday Service",
+    "description": "Recon and TUFF take over the historic Metropol for the official closing party of Folsom Europe 2026.",
+    "location": "Metropol, Nollendorfplatz 5, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://dice.fm/event/6a2159be0becf70001d00872",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketed": true,
+    "ticketPrice": 27.04,
+    "date": "2026-09-13T21:00:00+02:00",
+    "endDate": "2026-09-14T03:00:00+02:00"
+  },
+  {
+    "title": "Lab.oratory: Naked Sex Party",
+    "description": "Weekly men-only naked night at Lab.oratory under Berghain. Strict dress code: fully naked, shoes only. Doors 9 to 11pm.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/naked-sex-party",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-03T21:00:00+01:00"
+      },
+      {
+        "date": "2026-12-10T21:00:00+01:00"
+      },
+      {
+        "date": "2026-12-17T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-07T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-14T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-21T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-28T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-04T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-11T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-18T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-25T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-04T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-11T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-18T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-25T21:00:00+01:00",
+        "title": "Lab.oratory: Naked Snax",
+        "description": "Naked warm-up for Snax weekend. Fully naked, shoes only; doors 9 to 11pm."
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Lab.Dance",
+    "description": "Dance and play night at Lab.oratory, no dress code. Doors 9pm to midnight.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/lab.dance",
+    "vibes": [
+      "kinky",
+      "gay",
+      "techno"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-04T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-08T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-05T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-05T21:00:00+01:00"
+      },
+      {
+        "date": "2027-04-02T21:00:00+02:00"
+      },
+      {
+        "date": "2027-05-07T21:00:00+02:00"
+      },
+      {
+        "date": "2027-06-04T21:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Yellow Facts",
+    "description": "Piss party at Lab.oratory, no dress code. Doors open for two hours.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/yellow-facts",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-05T22:00:00+01:00"
+      },
+      {
+        "date": "2026-12-27T16:00:00+01:00"
+      },
+      {
+        "date": "2027-01-24T16:00:00+01:00"
+      },
+      {
+        "date": "2027-02-06T22:00:00+01:00"
+      },
+      {
+        "date": "2027-02-28T16:00:00+01:00"
+      },
+      {
+        "date": "2027-03-06T22:00:00+01:00"
+      },
+      {
+        "date": "2027-05-17T16:00:00+02:00",
+        "title": "Lab.oratory: Yellow Facts Beer Bust",
+        "description": "Yellow Facts with all the beer you can drink. No dress code, doors 4 to 6pm."
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Naked Sunday",
+    "description": "Sunday naked session at Lab.oratory. Strict dress code: fully naked, shoes only.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/naked-sunday",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-06T16:00:00+01:00"
+      },
+      {
+        "date": "2027-02-07T16:00:00+01:00"
+      },
+      {
+        "date": "2027-03-07T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Friday Fuck",
+    "description": "Friday night at Lab.oratory with no dress code. Doors 10pm to midnight; 2-4-1 editions have double drinks.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/friday-fuck",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-11T22:00:00+01:00"
+      },
+      {
+        "date": "2026-12-25T22:00:00+01:00",
+        "title": "Lab.oratory: Christmas Fuck"
+      },
+      {
+        "date": "2027-01-29T22:00:00+01:00",
+        "title": "Lab.oratory: Friday Fuck 2-4-1"
+      },
+      {
+        "date": "2027-02-12T22:00:00+01:00"
+      },
+      {
+        "date": "2027-02-26T22:00:00+01:00",
+        "title": "Lab.oratory: Friday Fuck 2-4-1"
+      },
+      {
+        "date": "2027-03-08T16:00:00+01:00",
+        "title": "Lab.oratory: Monday Fuck"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Fausthouse",
+    "description": "Fisting night at Lab.oratory, no dress code. Doors 10pm to midnight.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/fausthouse",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-12T22:00:00+01:00"
+      },
+      {
+        "date": "2027-01-09T22:00:00+01:00"
+      },
+      {
+        "date": "2027-02-13T22:00:00+01:00"
+      },
+      {
+        "date": "2027-03-13T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Fisthall",
+    "description": "Fisting night with an extra-large space at Lab.oratory, no dress code.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/fisthall",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-03-26T22:00:00+01:00"
+      },
+      {
+        "date": "2027-05-15T22:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Sportswear",
+    "description": "Sunday sportswear session at Lab.oratory. Strict dress code: sportswear.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/sportswear",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-13T16:00:00+01:00"
+      },
+      {
+        "date": "2027-01-10T16:00:00+01:00"
+      },
+      {
+        "date": "2027-02-14T16:00:00+01:00"
+      },
+      {
+        "date": "2027-03-14T16:00:00+01:00"
+      },
+      {
+        "date": "2027-03-29T16:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Daddy Meets Twink",
+    "description": "Daddies and twinks night at Lab.oratory, no dress code.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/daddy-meets-twink",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-18T22:00:00+01:00"
+      },
+      {
+        "date": "2027-01-15T22:00:00+01:00"
+      },
+      {
+        "date": "2027-02-19T22:00:00+01:00"
+      },
+      {
+        "date": "2027-03-19T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Gummi",
+    "description": "Rubber night at Lab.oratory. Strict dress code: rubber.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/gummi",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-19T22:00:00+01:00"
+      },
+      {
+        "date": "2027-01-16T22:00:00+01:00"
+      },
+      {
+        "date": "2027-02-20T22:00:00+01:00"
+      },
+      {
+        "date": "2027-03-28T22:00:00+02:00"
+      },
+      {
+        "date": "2027-05-01T22:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Mask",
+    "description": "Mask night at Lab.oratory. Strict dress code: mask (you can buy one at the door).",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/mask",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-20T16:00:00+01:00"
+      },
+      {
+        "date": "2027-01-17T16:00:00+01:00"
+      },
+      {
+        "date": "2027-02-21T16:00:00+01:00"
+      },
+      {
+        "date": "2027-03-21T16:00:00+01:00"
+      },
+      {
+        "date": "2027-05-16T22:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: All Fetish Friday",
+    "description": "All fetishes welcome at Lab.oratory: rubber, neoprene, sportswear, puppy, leather, formal or workwear. No naked.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/all-fetish-friday",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-01-22T22:00:00+01:00"
+      },
+      {
+        "date": "2027-04-23T22:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Sewer System",
+    "description": "Play in total darkness at Lab.oratory, no dress code.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/sewer-system",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-01-23T22:00:00+01:00"
+      },
+      {
+        "date": "2027-03-20T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Puppy Play",
+    "description": "Puppy night at Lab.oratory. Dress code: puppy or handler.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/puppy-play",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-04-24T22:00:00+02:00"
+      },
+      {
+        "date": "2027-06-05T22:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Naked Dance Party",
+    "description": "Naked dance and play night at Lab.oratory. Fully naked, shoes only.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/naked-dance-party",
+    "vibes": [
+      "kinky",
+      "gay",
+      "techno"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-26T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: SLIT",
+    "description": "FLINTA* party at Lab.oratory: for FLINTA persons only, no cis men.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/flinta-party",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "instances": [
+      {
+        "date": "2027-01-30T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Office Slut Meets Work’n Dicks",
+    "description": "Sunday session at Lab.oratory. Strict dress code: formal or workwear.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/office-slut-meets-workn-dicks",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-01-31T16:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Sneakersox",
+    "description": "Sneakers and socks night at Lab.oratory (strict dress code).",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/sneakersox",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-02-27T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory Birthday",
+    "description": "Lab.oratory celebrates its birthday. No dress code, line-up to be announced.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/lab-birthday",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-03-12T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Snax Club",
+    "description": "The legendary Easter Saturday fetish party across Berghain and Lab.oratory. Men only, fetish gear required, no chems.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/snax-club",
+    "vibes": [
+      "kinky",
+      "gay",
+      "techno"
+    ],
+    "instances": [
+      {
+        "date": "2027-03-27T23:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Mud",
+    "description": "Mud play night at Lab.oratory. Doors 10pm to midnight.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-06-19T22:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Lab.oratory: Drecksloch",
+    "description": "The after-mud dirt hole: piss and play at Lab.oratory, no dress code.",
+    "location": "Lab.oratory, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.lab-oratory.de/drecksloch",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-06-20T16:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: SM Night",
+    "description": "Open BDSM party for men at Quälgeist, for regulars and newcomers. A fitting outfit is welcome.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "instances": [
+      {
+        "date": "2026-12-04T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-22T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-05T21:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: SM on Tuesday",
+    "description": "Open BDSM evening for men, also a chance to get to know the club. Gear welcome, no dress code.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 8,
+    "instances": [
+      {
+        "date": "2026-12-01T19:00:00+01:00"
+      },
+      {
+        "date": "2026-12-29T19:00:00+01:00"
+      },
+      {
+        "date": "2027-01-05T19:00:00+01:00"
+      },
+      {
+        "date": "2027-02-02T19:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Blue Monday Chillout",
+    "description": "After-work play party for women and men. Gear welcome, no dress code.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "mixed"
+    ],
+    "ticketPrice": 8,
+    "instances": [
+      {
+        "date": "2026-11-30T18:00:00+01:00"
+      },
+      {
+        "date": "2026-12-14T18:00:00+01:00"
+      },
+      {
+        "date": "2026-12-28T18:00:00+01:00"
+      },
+      {
+        "date": "2027-01-04T18:00:00+01:00"
+      },
+      {
+        "date": "2027-01-18T18:00:00+01:00"
+      },
+      {
+        "date": "2027-02-01T18:00:00+01:00"
+      },
+      {
+        "date": "2027-02-15T18:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Red Butts",
+    "description": "After-work spanking evening for men. No dress code, gear welcome.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 8,
+    "instances": [
+      {
+        "date": "2026-12-03T18:00:00+01:00"
+      },
+      {
+        "date": "2027-01-07T18:00:00+01:00"
+      },
+      {
+        "date": "2027-02-04T18:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Sodom und Gomorrha",
+    "description": "Play party for women and men around bondage, domination and discipline. Evening wear, suit, gear or smart black.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "mixed"
+    ],
+    "ticketPrice": 17,
+    "instances": [
+      {
+        "date": "2026-12-12T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-09T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-13T20:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Fesselei Bondage Jam",
+    "description": "Open bondage meet-up for women and men to swap tips, practise and try things out.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "mixed",
+      "social"
+    ],
+    "ticketPrice": 8,
+    "instances": [
+      {
+        "date": "2026-12-17T18:00:00+01:00"
+      },
+      {
+        "date": "2027-01-21T18:00:00+01:00"
+      },
+      {
+        "date": "2027-02-18T18:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Coffee, Sex and Cake",
+    "description": "Relaxed Sunday play meet-up for women and men with coffee and cake.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "mixed",
+      "social"
+    ],
+    "ticketPrice": 8,
+    "instances": [
+      {
+        "date": "2027-01-24T15:00:00+01:00"
+      },
+      {
+        "date": "2027-02-21T15:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Playfight Playground",
+    "description": "Playful wrestling and roughhousing at Quälgeist.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 8,
+    "instances": [
+      {
+        "date": "2026-12-09T18:30:00+01:00"
+      },
+      {
+        "date": "2027-01-13T18:30:00+01:00"
+      },
+      {
+        "date": "2027-02-10T18:30:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Playtime",
+    "description": "ABDL and ageplay play party for all genders, with ball pit, stories and games console.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketPrice": 13,
+    "instances": [
+      {
+        "date": "2026-12-27T15:00:00+01:00"
+      },
+      {
+        "date": "2027-01-17T15:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: TIN + Friends",
+    "description": "Play party especially for trans, inter, non-binary and agender people and their friends.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketPrice": 8,
+    "instances": [
+      {
+        "date": "2027-01-14T18:00:00+01:00"
+      },
+      {
+        "date": "2027-02-11T18:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: SM at Christmas",
+    "description": "BDSM evenings over the Christmas holidays at Quälgeist. Gear welcome.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 14,
+    "instances": [
+      {
+        "date": "2026-12-24T19:30:00+01:00",
+        "title": "Quälgeist: SM on Christmas Eve",
+        "description": "BDSM and gear evening on Christmas Eve for women, men and trans people."
+      },
+      {
+        "date": "2026-12-25T21:00:00+01:00",
+        "title": "Quälgeist: SM on Christmas Day",
+        "description": "Christmas BDSM evening for men only."
+      },
+      {
+        "date": "2026-12-26T20:00:00+01:00",
+        "title": "Quälgeist: SM on Boxing Day",
+        "description": "Boxing Day BDSM evening for women, men and trans people."
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: U35",
+    "description": "Play party for 18 to 35-year-olds of all genders and orientations.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketPrice": 17,
+    "instances": [
+      {
+        "date": "2026-12-21T15:00:00+01:00",
+        "title": "Quälgeist: U35 Monday Edition"
+      },
+      {
+        "date": "2027-01-16T20:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Ageplay Weekend",
+    "description": "Ageplay weekend at Quälgeist for adults into nappies and roleplay.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketPrice": 17,
+    "instances": [
+      {
+        "date": "2027-02-26T20:00:00+01:00",
+        "title": "Quälgeist: Nappies for a Change"
+      },
+      {
+        "date": "2027-02-27T16:00:00+01:00",
+        "title": "Quälgeist: Krabbelgruppe (Nappy Play Group)"
+      },
+      {
+        "date": "2027-02-28T16:00:00+01:00",
+        "title": "Quälgeist: Sunday School"
+      }
+    ]
+  },
+  {
+    "title": "Quälgeist: Gears und Gear",
+    "description": "Tech and gear night for men: electro, machines, vacuum bed and VR. Creative outfits, minimal skin.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2026-12-05T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Kinks und Queers",
+    "description": "Queer play party for trans, inter and non-binary people, lesbians, gays and their play partners.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketPrice": 8,
+    "date": "2026-12-06T16:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Naked SM",
+    "description": "Naked BDSM night for men.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 14,
+    "date": "2026-12-11T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: On Your Knees",
+    "description": "Dom/sub night for men. Dress code: leather, rubber, uniform, skin, punk, sportswear or similar.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2026-12-19T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Schmerzlich Willkommen",
+    "description": "Year-end gear and BDSM night, men only, with a gear dress code.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 14,
+    "date": "2026-12-30T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Hangover Breakfast",
+    "description": "New Year’s Day play party for women, men and trans people, with rollmops and bubbly.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "mixed"
+    ],
+    "ticketPrice": 17,
+    "date": "2027-01-01T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Q Youngsters",
+    "description": "Pre-party for men aged 18 to 35, followed by TnT (Tie’n’Torture).",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-01-02T19:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Dungeons Deluxe",
+    "description": "Queer play party, open to all identities. Entry 4 to 5pm, ends 10pm.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketPrice": 8,
+    "date": "2027-01-03T16:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Faggots* and their Friends",
+    "description": "Human laundry party for men, themed around clothes pegs.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-01-08T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Masters Night",
+    "description": "Dom and service roles for men, with whisky and cigars.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-01-15T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: All You Can Tickle",
+    "description": "Bondage and tickling night for men.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-01-23T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Permanent Bondage Weekend",
+    "description": "A weekend of extended bondage for men, from Friday night to Sunday 3pm.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "date": "2027-01-29T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Furry Welcome",
+    "description": "A night for furries and their friends, all genders.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-02-06T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Full Gear BDSM Chillout",
+    "description": "Social for gear fans who meet in full gear.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "ticketPrice": 8,
+    "date": "2027-02-07T16:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Qriginal Recon Special",
+    "description": "Recon night with a strict dress code: leather, rubber, uniform or skinhead.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-02-12T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Bondage Night",
+    "description": "For men into rope and other bondage gear. Ends 3am.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-02-19T21:00:00+01:00"
+  },
+  {
+    "title": "Quälgeist: Impact",
+    "description": "Impact play night for players and their partners.",
+    "location": "Quälgeist, Lankwitzer Str. 42/43, 12107 Berlin",
+    "city": "Berlin",
+    "link": "https://quaelgeist.sm/veranstaltungen/calendar/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 12,
+    "date": "2027-02-20T21:00:00+01:00"
+  },
+  {
+    "title": "Böse Buben: FIST-Club",
+    "description": "Sunday fisting afternoon at Böse Buben, no dress code.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-06T15:00:00+01:00"
+      },
+      {
+        "date": "2026-12-20T15:00:00+01:00"
+      },
+      {
+        "date": "2027-01-03T15:00:00+01:00"
+      },
+      {
+        "date": "2027-01-10T15:00:00+01:00"
+      },
+      {
+        "date": "2027-01-17T15:00:00+01:00"
+      },
+      {
+        "date": "2027-01-24T15:00:00+01:00"
+      },
+      {
+        "date": "2027-02-07T15:00:00+01:00"
+      },
+      {
+        "date": "2027-02-14T15:00:00+01:00"
+      },
+      {
+        "date": "2027-02-21T15:00:00+01:00"
+      },
+      {
+        "date": "2027-02-28T15:00:00+01:00"
+      },
+      {
+        "date": "2027-03-07T15:00:00+01:00"
+      },
+      {
+        "date": "2027-03-14T15:00:00+01:00"
+      },
+      {
+        "date": "2027-03-21T15:00:00+01:00"
+      },
+      {
+        "date": "2027-03-28T15:00:00+02:00"
+      },
+      {
+        "date": "2027-04-04T15:00:00+02:00"
+      },
+      {
+        "date": "2027-04-11T15:00:00+02:00"
+      },
+      {
+        "date": "2027-04-18T15:00:00+02:00"
+      },
+      {
+        "date": "2027-04-25T15:00:00+02:00"
+      },
+      {
+        "date": "2027-05-02T15:00:00+02:00"
+      },
+      {
+        "date": "2027-05-09T15:00:00+02:00"
+      },
+      {
+        "date": "2027-05-16T15:00:00+02:00"
+      },
+      {
+        "date": "2027-05-23T15:00:00+02:00"
+      },
+      {
+        "date": "2027-05-30T15:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Böse Buben: After Work",
+    "description": "Weekly after-work session for sex, spanking or SM (no fisting), no dress code.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-02T16:00:00+01:00"
+      },
+      {
+        "date": "2026-12-09T16:00:00+01:00"
+      },
+      {
+        "date": "2026-12-16T16:00:00+01:00"
+      },
+      {
+        "date": "2026-12-23T16:00:00+01:00"
+      },
+      {
+        "date": "2026-12-30T16:00:00+01:00"
+      },
+      {
+        "date": "2027-01-06T16:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Böse Buben: BöseBuben-Nacht",
+    "description": "The club’s big spanking and CP night (no fisting), no dress code.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-05T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-19T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-02T20:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Red Session",
+    "description": "Long-running fisting party at Böse Buben, tickets online in advance.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.fistwerk.de/veranstaltungen/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-26T20:00:00+01:00",
+        "title": "RED-Session: Happy End"
+      },
+      {
+        "date": "2027-01-23T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-27T20:00:00+01:00"
+      },
+      {
+        "date": "2027-03-27T20:00:00+01:00"
+      },
+      {
+        "date": "2027-04-24T20:00:00+02:00"
+      },
+      {
+        "date": "2027-05-22T20:00:00+02:00"
+      },
+      {
+        "date": "2027-06-26T20:00:00+02:00"
+      },
+      {
+        "date": "2027-07-24T20:00:00+02:00"
+      },
+      {
+        "date": "2027-08-28T20:00:00+02:00"
+      },
+      {
+        "date": "2027-09-25T20:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Böse Buben: RIMM-Club",
+    "description": "Rimming party (no scat or fisting), no dress code.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-12T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-09T20:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Böse Buben: SUCK-Club",
+    "description": "Oral party (no fisting); those blowing wear white socks.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-04T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-17T19:00:00+01:00"
+      },
+      {
+        "date": "2027-01-01T16:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Eisensteig Fetish Night",
+    "description": "Fetish night at Böse Buben: every fetish welcome, tickets online in advance.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://eisensteig-berlin.de/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-03T19:00:00+01:00"
+      },
+      {
+        "date": "2027-01-07T19:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "SNEAKFREAXX Sport-Club",
+    "description": "Monthly sneaker and sportswear party at Böse Buben. Sportswear and sneakers required.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://sneakfreaxx.de/events/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-11T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-25T16:00:00+01:00",
+        "title": "SNEAKFREAXX Sport-Club Christmas Special"
+      },
+      {
+        "date": "2027-01-08T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-29T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-12T20:00:00+01:00"
+      },
+      {
+        "date": "2027-03-12T20:00:00+01:00"
+      },
+      {
+        "date": "2027-03-25T22:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Böse Buben: LICK-Club",
+    "description": "Everything with the tongue (no fisting), no dress code.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "date": "2026-12-10T19:00:00+01:00"
+  },
+  {
+    "title": "Böse Buben: FEET-Club",
+    "description": "Foot fetish party (no fisting). Dress code: barefoot or flip-flops.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "date": "2026-12-18T20:00:00+01:00"
+  },
+  {
+    "title": "Böse Buben: FIGHT-Club",
+    "description": "Open mat for wrestling, boxing and MMA.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "date": "2026-12-27T16:00:00+01:00"
+  },
+  {
+    "title": "SlayDay",
+    "description": "Sexy afterhours for girls, dolls, gays and theys (no fisting). Dress code: kinky.",
+    "location": "Böse Buben, Sachsendamm 76-77, 10829 Berlin",
+    "city": "Berlin",
+    "link": "https://www.boese-buben-berlin.de/events.html",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "date": "2026-12-13T11:00:00+01:00"
+  },
+  {
+    "title": "Culture Houze: Naked Monday",
+    "description": "Weekly naked night for gay men until 11:45pm, with music and awareness staff. Cash only, plus minimum drinks spend.",
+    "location": "Club Culture Houze, Görlitzer Str. 71, 10997 Berlin",
+    "city": "Berlin",
+    "link": "https://www.club-culture-houze.de/programm/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 15,
+    "instances": [
+      {
+        "date": "2027-01-04T19:00:00+01:00"
+      },
+      {
+        "date": "2027-01-11T19:00:00+01:00"
+      },
+      {
+        "date": "2027-01-18T19:00:00+01:00"
+      },
+      {
+        "date": "2027-01-25T19:00:00+01:00"
+      },
+      {
+        "date": "2027-02-01T19:00:00+01:00"
+      },
+      {
+        "date": "2027-02-08T19:00:00+01:00"
+      },
+      {
+        "date": "2027-02-15T19:00:00+01:00"
+      },
+      {
+        "date": "2027-02-22T19:00:00+01:00"
+      },
+      {
+        "date": "2027-03-01T19:00:00+01:00"
+      },
+      {
+        "date": "2027-03-08T19:00:00+01:00"
+      },
+      {
+        "date": "2027-03-15T19:00:00+01:00"
+      },
+      {
+        "date": "2027-03-22T19:00:00+01:00"
+      },
+      {
+        "date": "2027-03-29T19:00:00+02:00"
+      },
+      {
+        "date": "2027-04-05T19:00:00+02:00"
+      },
+      {
+        "date": "2027-04-12T19:00:00+02:00"
+      },
+      {
+        "date": "2027-04-19T19:00:00+02:00"
+      },
+      {
+        "date": "2027-04-26T19:00:00+02:00"
+      },
+      {
+        "date": "2027-05-03T19:00:00+02:00"
+      },
+      {
+        "date": "2027-05-10T19:00:00+02:00"
+      },
+      {
+        "date": "2027-05-17T19:00:00+02:00"
+      },
+      {
+        "date": "2027-05-24T19:00:00+02:00"
+      },
+      {
+        "date": "2027-05-31T19:00:00+02:00"
+      },
+      {
+        "date": "2027-06-07T19:00:00+02:00"
+      },
+      {
+        "date": "2027-06-14T19:00:00+02:00"
+      },
+      {
+        "date": "2027-06-21T19:00:00+02:00"
+      },
+      {
+        "date": "2027-06-28T19:00:00+02:00"
+      },
+      {
+        "date": "2027-07-05T19:00:00+02:00"
+      },
+      {
+        "date": "2027-07-12T19:00:00+02:00"
+      },
+      {
+        "date": "2027-07-19T19:00:00+02:00"
+      },
+      {
+        "date": "2027-07-26T19:00:00+02:00"
+      },
+      {
+        "date": "2027-08-02T19:00:00+02:00"
+      },
+      {
+        "date": "2027-08-09T19:00:00+02:00"
+      },
+      {
+        "date": "2027-08-16T19:00:00+02:00"
+      },
+      {
+        "date": "2027-08-23T19:00:00+02:00"
+      },
+      {
+        "date": "2027-08-30T19:00:00+02:00"
+      },
+      {
+        "date": "2027-09-06T19:00:00+02:00"
+      },
+      {
+        "date": "2027-09-13T19:00:00+02:00"
+      },
+      {
+        "date": "2027-09-20T19:00:00+02:00"
+      },
+      {
+        "date": "2027-09-27T19:00:00+02:00"
+      },
+      {
+        "date": "2027-10-04T19:00:00+02:00"
+      },
+      {
+        "date": "2027-10-11T19:00:00+02:00"
+      },
+      {
+        "date": "2027-10-18T19:00:00+02:00"
+      },
+      {
+        "date": "2027-10-25T19:00:00+02:00"
+      },
+      {
+        "date": "2027-11-01T19:00:00+01:00"
+      },
+      {
+        "date": "2027-11-08T19:00:00+01:00"
+      },
+      {
+        "date": "2027-11-15T19:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Culture Houze: Fist Factory",
+    "description": "Friday fisting party. Dress code: rubber, leather, fetish, red socks or just horny.",
+    "location": "Club Culture Houze, Görlitzer Str. 71, 10997 Berlin",
+    "city": "Berlin",
+    "link": "https://www.club-culture-houze.de/programm/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-04T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-11T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-18T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-25T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-12T20:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Culture Houze: Fist On, Strap On",
+    "description": "Fisting and strap-on night for all genders and orientations, beginners welcome. Entry 8pm to midnight, ends 3am.",
+    "location": "Club Culture Houze, Görlitzer Str. 71, 10997 Berlin",
+    "city": "Berlin",
+    "link": "https://www.club-culture-houze.de/programm/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketed": true,
+    "ticketPrice": 30,
+    "date": "2027-01-15T20:00:00+01:00",
+    "endDate": "2027-01-16T03:00:00+01:00",
+    "instances": [
+      {
+        "date": "2027-01-15T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-19T20:00:00+01:00"
+      },
+      {
+        "date": "2027-03-19T20:00:00+01:00"
+      },
+      {
+        "date": "2027-04-02T20:00:00+02:00"
+      }
+    ]
+  },
+  {
+    "title": "Fistwerk Berlin",
+    "description": "Fistwerk’s fetish and fisting party for men at Club Culture Houze.",
+    "location": "Club Culture Houze, Görlitzer Str. 71, 10997 Berlin",
+    "city": "Berlin",
+    "link": "https://www.fistwerk.de/veranstaltungen/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketed": true,
+    "instances": [
+      {
+        "date": "2026-12-31T20:00:00+01:00",
+        "title": "Fistwerk Silvester Berlin"
+      },
+      {
+        "date": "2027-01-30T20:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Culture Houze: Fxx with Unknown",
+    "description": "Men in masks: decide at the door if you’re active, passive or open. Entry includes a first drink.",
+    "location": "Club Culture Houze, Görlitzer Str. 71, 10997 Berlin",
+    "city": "Berlin",
+    "link": "https://www.club-culture-houze.de/programm/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketPrice": 20,
+    "date": "2026-12-17T19:00:00+01:00"
+  },
+  {
+    "title": "Big Kids Club",
+    "description": "Bi-monthly ABDL night: nappies on, bar, play cellar, you direct.",
+    "location": "Club Culture Houze, Görlitzer Str. 71, 10997 Berlin",
+    "city": "Berlin",
+    "link": "https://www.club-culture-houze.de/programm/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "date": "2026-12-05T20:00:00+01:00"
+  },
+  {
+    "title": "Berlin FF Buddys Social",
+    "description": "Weekly social for Berlin’s fisting community at Prinzknecht.",
+    "location": "Prinzknecht, Fuggerstr. 33, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://www.fistwerk.de/veranstaltungen/",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-03T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-10T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-17T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-24T20:00:00+01:00"
+      },
+      {
+        "date": "2026-12-31T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-07T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-14T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-21T20:00:00+01:00"
+      },
+      {
+        "date": "2027-01-28T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-04T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-11T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-18T20:00:00+01:00"
+      },
+      {
+        "date": "2027-02-25T20:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Rubber Pub Crawl Berlin",
+    "description": "Get into your rubber and crawl Berlin’s bars with other rubber guys. Check the start point with the organiser.",
+    "location": "Prinzknecht, Fuggerstr. 33, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://in-gear.de/en/events/rubber-pub-crawl-berlin-8/",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "date": "2026-12-18T18:00:00+01:00"
+  },
+  {
+    "title": "Leather United Berlin Social",
+    "description": "Monthly social for queer leather fans of every gender and orientation, first Sunday of the month, 5 to 9pm.",
+    "location": "Segunda Casa, Eisenacher Str. 2, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://blf.de/",
+    "vibes": [
+      "kinky",
+      "queer",
+      "social"
+    ],
+    "ticketPrice": 0,
+    "date": "2026-12-06T17:00:00+01:00",
+    "endDate": "2026-12-06T21:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-12-06T17:00:00+01:00"
+      },
+      {
+        "date": "2027-01-03T17:00:00+01:00"
+      },
+      {
+        "date": "2027-02-07T17:00:00+01:00"
+      },
+      {
+        "date": "2027-03-07T17:00:00+01:00"
+      },
+      {
+        "date": "2027-04-04T17:00:00+02:00"
+      },
+      {
+        "date": "2027-05-02T17:00:00+02:00"
+      },
+      {
+        "date": "2027-06-06T17:00:00+02:00"
+      },
+      {
+        "date": "2027-07-04T17:00:00+02:00"
+      },
+      {
+        "date": "2027-08-01T17:00:00+02:00"
+      },
+      {
+        "date": "2027-09-05T17:00:00+02:00"
+      },
+      {
+        "date": "2027-10-03T17:00:00+02:00"
+      },
+      {
+        "date": "2027-11-07T17:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Gear and Beer",
+    "description": "Berlin Leder und Fetisch (BLF) get-together over beer, wine and cocktails, 8 to 11:30pm.",
+    "location": "Segunda Casa, Eisenacher Str. 2, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://blf.de/event/gear-and-beer-donnerstag-3-dezember-2026/",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "date": "2026-12-03T20:00:00+01:00",
+    "endDate": "2026-12-03T23:30:00+01:00"
+  },
+  {
+    "title": "Old Guard Cigar Night",
+    "description": "Old Guard Revival Berlin’s cigar round, second Monday of the month from 7pm. Leather very welcome.",
+    "location": "Segunda Casa, Eisenacher Str. 2, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://www.oldguardrevival.berlin/cigar-night.html",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "instances": [
+      {
+        "date": "2027-01-11T19:00:00+01:00"
+      },
+      {
+        "date": "2027-02-08T19:00:00+01:00"
+      },
+      {
+        "date": "2027-03-08T19:00:00+01:00"
+      },
+      {
+        "date": "2027-04-12T19:00:00+02:00"
+      },
+      {
+        "date": "2027-05-10T19:00:00+02:00"
+      },
+      {
+        "date": "2027-06-14T19:00:00+02:00"
+      },
+      {
+        "date": "2027-07-12T19:00:00+02:00"
+      },
+      {
+        "date": "2027-08-09T19:00:00+02:00"
+      },
+      {
+        "date": "2027-09-13T19:00:00+02:00"
+      },
+      {
+        "date": "2027-10-11T19:00:00+02:00"
+      },
+      {
+        "date": "2027-11-08T19:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Berlin Cigar Men",
+    "description": "Monthly gay cigar and pipe lounge in leather and fetish gear at Pussycat Bar, first Friday of the month.",
+    "location": "Pussycat Bar, Kalckreuthstr. 7, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://male.space/project/berlincigarmen/",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-04T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-01T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-05T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-05T21:00:00+01:00"
+      },
+      {
+        "date": "2027-04-02T21:00:00+02:00"
+      },
+      {
+        "date": "2027-05-07T21:00:00+02:00"
+      },
+      {
+        "date": "2027-06-04T21:00:00+02:00"
+      },
+      {
+        "date": "2027-07-02T21:00:00+02:00"
+      },
+      {
+        "date": "2027-08-06T21:00:00+02:00"
+      },
+      {
+        "date": "2027-09-03T21:00:00+02:00"
+      },
+      {
+        "date": "2027-10-01T21:00:00+02:00"
+      },
+      {
+        "date": "2027-11-05T21:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Scheune: Naked Party",
+    "description": "Weekly Sunday naked party at Scheune in Schöneberg, from 9pm.",
+    "location": "Scheune, Motzstr. 25, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://scheune-berlin.de/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2026-12-06T21:00:00+01:00"
+      },
+      {
+        "date": "2026-12-13T21:00:00+01:00"
+      },
+      {
+        "date": "2026-12-20T21:00:00+01:00"
+      },
+      {
+        "date": "2026-12-27T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-03T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-10T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-17T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-24T21:00:00+01:00"
+      },
+      {
+        "date": "2027-01-31T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-07T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-14T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-21T21:00:00+01:00"
+      },
+      {
+        "date": "2027-02-28T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-07T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-14T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-21T21:00:00+01:00"
+      },
+      {
+        "date": "2027-03-28T21:00:00+02:00"
+      },
+      {
+        "date": "2027-04-04T21:00:00+02:00"
+      },
+      {
+        "date": "2027-04-11T21:00:00+02:00"
+      },
+      {
+        "date": "2027-04-18T21:00:00+02:00"
+      },
+      {
+        "date": "2027-04-25T21:00:00+02:00"
+      },
+      {
+        "date": "2027-05-02T21:00:00+02:00"
+      },
+      {
+        "date": "2027-05-09T21:00:00+02:00"
+      },
+      {
+        "date": "2027-05-16T21:00:00+02:00"
+      },
+      {
+        "date": "2027-05-23T21:00:00+02:00"
+      },
+      {
+        "date": "2027-05-30T21:00:00+02:00"
+      },
+      {
+        "date": "2027-06-06T21:00:00+02:00"
+      },
+      {
+        "date": "2027-06-13T21:00:00+02:00"
+      },
+      {
+        "date": "2027-06-20T21:00:00+02:00"
+      },
+      {
+        "date": "2027-06-27T21:00:00+02:00"
+      },
+      {
+        "date": "2027-07-04T21:00:00+02:00"
+      },
+      {
+        "date": "2027-07-11T21:00:00+02:00"
+      },
+      {
+        "date": "2027-07-18T21:00:00+02:00"
+      },
+      {
+        "date": "2027-07-25T21:00:00+02:00"
+      },
+      {
+        "date": "2027-08-01T21:00:00+02:00"
+      },
+      {
+        "date": "2027-08-08T21:00:00+02:00"
+      },
+      {
+        "date": "2027-08-15T21:00:00+02:00"
+      },
+      {
+        "date": "2027-08-22T21:00:00+02:00"
+      },
+      {
+        "date": "2027-08-29T21:00:00+02:00"
+      },
+      {
+        "date": "2027-09-05T21:00:00+02:00"
+      },
+      {
+        "date": "2027-09-12T21:00:00+02:00"
+      },
+      {
+        "date": "2027-09-19T21:00:00+02:00"
+      },
+      {
+        "date": "2027-09-26T21:00:00+02:00"
+      },
+      {
+        "date": "2027-10-03T21:00:00+02:00"
+      },
+      {
+        "date": "2027-10-10T21:00:00+02:00"
+      },
+      {
+        "date": "2027-10-17T21:00:00+02:00"
+      },
+      {
+        "date": "2027-10-24T21:00:00+02:00"
+      },
+      {
+        "date": "2027-10-31T21:00:00+01:00"
+      },
+      {
+        "date": "2027-11-07T21:00:00+01:00"
+      },
+      {
+        "date": "2027-11-14T21:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Fetish Christmas",
+    "description": "Berlin Leder und Fetisch’s traditional mulled wine meet-up on the Christmas Avenue. Leather, rubber, sportswear, uniforms and puppy gear welcome.",
+    "location": "Nollendorfplatz, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://blf.de/",
+    "vibes": [
+      "kinky",
+      "gay",
+      "social"
+    ],
+    "ticketPrice": 0,
+    "date": "2026-12-12T18:00:00+01:00"
+  },
+  {
+    "title": "Woof Berlin",
+    "description": "Leather and fetish bar nights at Woof during Easter Berlin and Folsom Europe. All fetish outfits welcome.",
+    "location": "Woof, Fuggerstr. 37, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://www.woof-berlin.com/",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "instances": [
+      {
+        "date": "2027-03-23T21:00:00+01:00",
+        "title": "Woof: Easter Berlin Welcome Party"
+      },
+      {
+        "date": "2027-03-24T21:00:00+01:00",
+        "title": "Woof: Easter Cruising Night"
+      },
+      {
+        "date": "2027-03-25T21:00:00+01:00",
+        "title": "Woof: Fetish in the Mix"
+      },
+      {
+        "date": "2027-03-26T21:00:00+01:00",
+        "title": "Woof: Fetish in the Mix"
+      },
+      {
+        "date": "2027-03-27T17:00:00+01:00",
+        "title": "Woof: Skin Party"
+      },
+      {
+        "date": "2027-03-27T20:00:00+01:00",
+        "title": "Woof: Fetish in the Mix"
+      },
+      {
+        "date": "2027-03-28T21:00:00+02:00",
+        "title": "Woof: Easter Cruising"
+      },
+      {
+        "date": "2027-03-29T21:00:00+02:00",
+        "title": "Woof: Fetish in the Mix"
+      },
+      {
+        "date": "2027-03-30T21:00:00+02:00",
+        "title": "Woof: Farewell Easter"
+      },
+      {
+        "date": "2027-09-08T20:00:00+02:00",
+        "title": "Woof: Folsom Welcome"
+      },
+      {
+        "date": "2027-09-09T20:00:00+02:00",
+        "title": "Woof: Fetish in the Mix"
+      },
+      {
+        "date": "2027-09-10T20:00:00+02:00",
+        "title": "Woof: Fetish in the Mix"
+      },
+      {
+        "date": "2027-09-11T12:00:00+02:00",
+        "title": "Woof: Folsom Fetish Beer Garden"
+      },
+      {
+        "date": "2027-09-12T20:00:00+02:00",
+        "title": "Woof: Fetish in the Mix"
+      }
+    ]
+  },
+  {
+    "title": "Easter Berlin",
+    "description": "A week of parties, community events and meet-ups for the international fetish community across Schöneberg.",
+    "location": "Schöneberg, Berlin",
+    "city": "Berlin",
+    "link": "https://blf.de/easterberlin/",
+    "vibes": [
+      "festival",
+      "kinky",
+      "gay"
+    ],
+    "date": "2027-03-23T00:00:00+01:00",
+    "endDate": "2027-03-29T00:00:00+02:00",
+    "allDay": true
+  },
+  {
+    "title": "Folsom Europe",
+    "description": "Berlin’s big leather and fetish weekend with the street fair in Schöneberg.",
+    "location": "Schöneberg, Berlin",
+    "city": "Berlin",
+    "link": "https://folsomeurope.berlin/",
+    "vibes": [
+      "festival",
+      "kinky",
+      "gay"
+    ],
+    "date": "2027-09-08T00:00:00+02:00",
+    "endDate": "2027-09-12T00:00:00+02:00",
+    "allDay": true
+  },
+  {
+    "title": "PiG Party Easter Berlin",
+    "description": "The PiG: Easter weekend party for men at Metropol. Leather, latex, rubber and bare skin welcome.",
+    "location": "Metropol, Nollendorfplatz 5, 10777 Berlin",
+    "city": "Berlin",
+    "link": "https://pigberlin.de/pig-party-easter-berlin-2027/",
+    "vibes": [
+      "kinky",
+      "gay",
+      "techno"
+    ],
+    "ticketed": true,
+    "date": "2027-03-28T22:00:00+02:00"
+  },
+  {
+    "title": "Club Animalz Berlin",
+    "description": "Club night for pups, furries and their community. Tickets go on sale a few weeks before each date.",
+    "location": "Berghain, Am Wriezener Bahnhof, 10243 Berlin",
+    "city": "Berlin",
+    "link": "https://www.animalzberlin.com/",
+    "vibes": [
+      "kinky",
+      "queer"
+    ],
+    "ticketed": true,
+    "instances": [
+      {
+        "date": "2027-01-23T18:00:00+01:00"
+      },
+      {
+        "date": "2027-03-26T18:00:00+01:00",
+        "location": "Metropol, Nollendorfplatz 5, 10777 Berlin"
+      },
+      {
+        "date": "2027-06-05T18:00:00+02:00"
+      },
+      {
+        "date": "2027-07-23T18:00:00+02:00",
+        "location": "Metropol, Nollendorfplatz 5, 10777 Berlin"
+      },
+      {
+        "date": "2027-09-11T18:00:00+02:00",
+        "location": "Metropol, Nollendorfplatz 5, 10777 Berlin"
+      },
+      {
+        "date": "2027-11-20T18:00:00+01:00"
+      }
+    ]
+  },
+  {
+    "title": "Puppy Night of Sins",
+    "description": "Pups, pets, handlers and friends meet for games, drinks and play at SIN Berlin, all genders, 18+.",
+    "location": "SIN Berlin, Nostitzstr. 48, 10961 Berlin",
+    "city": "Berlin",
+    "link": "https://www.kinkyevents.berlin/",
+    "vibes": [
+      "kinky",
+      "queer",
+      "social"
+    ],
+    "ticketed": true,
+    "date": "2027-03-27T19:30:00+01:00",
+    "endDate": "2027-03-28T01:20:00+01:00"
+  },
+  {
+    "title": "Honey Honey",
+    "description": "Night for bears, cubs and admirers at Electrowerkz: pop and handbag house, a courtyard and a cruising area.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/clubs/937/events",
+    "vibes": [
+      "gay"
+    ],
+    "ticketed": true,
+    "ticketPrice": 5,
+    "date": "2026-09-11T22:00:00+01:00",
+    "endDate": "2026-09-12T04:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-11T22:00:00+01:00",
+        "link": "https://ra.co/events/2510309"
+      },
+      {
+        "date": "2026-10-23T22:00:00+01:00",
+        "title": "Honey Honey Halloween Special",
+        "link": "https://ra.co/events/2537469"
+      },
+      {
+        "date": "2026-11-20T22:00:00+00:00",
+        "link": "https://ra.co/events/2569303"
+      },
+      {
+        "date": "2027-01-02T18:00:00+00:00",
+        "title": "Honey Honey: The Tea Dance",
+        "description": "Early-evening tea dance edition of the bear night, with a drag performer, pop and handbag house.",
+        "link": "https://ra.co/events/2578476"
+      }
+    ]
+  },
+  {
+    "title": "GRIP",
+    "description": "Men-only sports-kink night at Electrowerkz with a strict gear list, house and electronic music, and a free coat check and drink.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/clubs/937/events",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketed": true,
+    "date": "2026-09-17T18:00:00+01:00",
+    "endDate": "2026-09-18T00:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-17T18:00:00+01:00",
+        "link": "https://ra.co/events/2520710"
+      },
+      {
+        "date": "2026-10-15T18:00:00+01:00",
+        "link": "https://ra.co/events/2541842"
+      },
+      {
+        "date": "2026-11-19T16:00:00+00:00",
+        "link": "https://ra.co/events/2566409"
+      },
+      {
+        "date": "2026-12-17T18:00:00+00:00",
+        "link": "https://ra.co/events/2592520"
+      },
+      {
+        "date": "2027-01-02T18:00:00+00:00",
+        "link": "https://ra.co/events/2578490"
+      }
+    ]
+  },
+  {
+    "title": "HUNTER",
+    "description": "Leather and fetish night at Electrowerkz with a strict dress code and pre-play events. Last entry 1:30am.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/clubs/937/events",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketed": true,
+    "date": "2026-09-18T20:00:00+01:00",
+    "endDate": "2026-09-19T03:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-18T20:00:00+01:00",
+        "title": "HUNTER: Berlin Backlash",
+        "link": "https://ra.co/events/2521634"
+      },
+      {
+        "date": "2026-10-16T20:00:00+01:00",
+        "title": "HUNTER: Loading Zone",
+        "description": "HUNTER’s London Leather Weekend edition: strict leather and fetish dress code, pre-play events, last entry 1:30am.",
+        "link": "https://ra.co/events/2541874"
+      },
+      {
+        "date": "2026-11-21T20:00:00+00:00",
+        "title": "HUNTER: Maxximum Thrust",
+        "link": "https://ra.co/events/2566374"
+      },
+      {
+        "date": "2026-12-18T20:00:00+00:00",
+        "title": "HUNTER: Savage",
+        "link": "https://ra.co/events/2593572"
+      }
+    ]
+  },
+  {
+    "title": "Riot London",
+    "description": "Queer two-floor party with DJs, performances, playspaces and a market. 18+ with physical photo ID.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/clubs/937/events",
+    "vibes": [
+      "queer",
+      "kinky"
+    ],
+    "ticketed": true,
+    "date": "2026-09-04T20:00:00+01:00",
+    "endDate": "2026-09-05T04:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-04T20:00:00+01:00",
+        "title": "Riot x One Night: Sex Worker Pride",
+        "description": "Sex worker pride party with a FLINTA-only floor, exhibition, performances, playroom and marketplace.",
+        "link": "https://ra.co/events/2475445"
+      },
+      {
+        "date": "2026-10-04T16:00:00+01:00",
+        "title": "Riot London October",
+        "description": "Black History Month edition with playrooms, DJs, a QTIPOC market and cabaret.",
+        "link": "https://ra.co/events/2535028"
+      },
+      {
+        "date": "2026-11-01T16:00:00+00:00",
+        "title": "Riot London Halloween",
+        "description": "Halloween edition with life drawing, a drag competition, a costume contest and a monitored playspace.",
+        "link": "https://ra.co/events/2556303"
+      },
+      {
+        "date": "2026-12-27T16:00:00+00:00",
+        "title": "Riot London End of Year Party",
+        "description": "Year-end party with dancehall, Afrobeats, baile funk and amapiano, plus two playspaces.",
+        "link": "https://ra.co/events/2556290"
+      }
+    ]
+  },
+  {
+    "title": "Riposte",
+    "description": "Queer rave with two dancefloors, a performance and art room, and market stalls. 18+.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/clubs/937/events",
+    "vibes": [
+      "queer",
+      "techno"
+    ],
+    "ticketed": true,
+    "date": "2026-11-13T21:00:00+00:00",
+    "endDate": "2026-11-14T06:00:00+00:00",
+    "instances": [
+      {
+        "date": "2026-11-13T21:00:00+00:00",
+        "link": "https://ra.co/events/2535455"
+      },
+      {
+        "date": "2027-01-15T21:00:00+00:00",
+        "description": "Fantasy-themed queer rave with two dancefloors, a playroom, market stalls and quests.",
+        "link": "https://ra.co/events/2586427"
+      }
+    ]
+  },
+  {
+    "title": "Slimelight",
+    "description": "London’s long-running goth, industrial and EBM club across several floors of Electrowerkz. Dress code and physical ID required.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/clubs/937/events",
+    "vibes": [
+      "mixed"
+    ],
+    "ticketed": true,
+    "ticketPrice": 10,
+    "date": "2026-09-11T21:00:00+01:00",
+    "endDate": "2026-09-12T05:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-11T21:00:00+01:00",
+        "link": "https://ra.co/events/2515707"
+      },
+      {
+        "date": "2026-10-17T22:00:00+01:00",
+        "title": "Slimelight Halloween",
+        "description": "Slimelight’s Halloween edition with QUAL live across three floors.",
+        "link": "https://ra.co/events/2484540"
+      },
+      {
+        "date": "2026-11-27T22:00:00+00:00",
+        "title": "Slimelight 39th Birthday",
+        "link": "https://ra.co/events/2565506"
+      },
+      {
+        "date": "2026-12-11T21:00:00+00:00",
+        "title": "Slimelight AntiXmas",
+        "description": "Slimelight’s year-end party, with Torture Garden and Dark Room DJs taking over the middle floor.",
+        "link": "https://ra.co/events/2596191"
+      }
+    ]
+  },
+  {
+    "title": "To The Left",
+    "description": "Alternative R&B, hip-hop and electronic night with a safe space for queer and Black/POC communities.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/clubs/937/events",
+    "vibes": [
+      "queer"
+    ],
+    "ticketed": true,
+    "ticketPrice": 10,
+    "date": "2026-09-18T22:00:00+01:00",
+    "endDate": "2026-09-19T05:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-18T22:00:00+01:00",
+        "link": "https://ra.co/events/2489568"
+      },
+      {
+        "date": "2026-11-20T22:00:00+00:00",
+        "link": "https://ra.co/events/2554756"
+      }
+    ]
+  },
+  {
+    "title": "LOADED Full Fetish Night",
+    "description": "Men-only full fetish night with play rooms, cruise areas and a strict dress code. Last entry 2am.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/events/2505152",
+    "vibes": [
+      "kinky",
+      "gay"
+    ],
+    "ticketed": true,
+    "ticketPrice": 12,
+    "date": "2026-10-03T22:00:00+01:00",
+    "endDate": "2026-10-04T03:00:00+01:00"
+  },
+  {
+    "title": "Karma Klub Halloween Special",
+    "description": "Queer techno night in one big room at Electrowerkz. Last entry 3am.",
+    "location": "Electrowerkz, 7 Torrens St, London EC1V 1NQ",
+    "city": "London",
+    "link": "https://ra.co/events/2548737",
+    "vibes": [
+      "queer",
+      "techno"
+    ],
+    "ticketPrice": 0,
+    "date": "2026-10-23T22:30:00+01:00",
+    "endDate": "2026-10-24T05:00:00+01:00"
+  },
+  {
+    "title": "SEXTOU",
+    "description": "Queer London party mixing techno, neoperreo, trance and breaks at Number 90 in Hackney Wick.",
+    "location": "Number 90, 90 Main Yard, Wallis Rd, London E9 5LN",
+    "city": "London",
+    "link": "https://ra.co/promoters/179175",
+    "vibes": [
+      "queer",
+      "techno"
+    ],
+    "ticketed": true,
+    "date": "2026-09-11T23:00:00+01:00",
+    "endDate": "2026-09-12T06:00:00+01:00",
+    "instances": [
+      {
+        "date": "2026-09-11T23:00:00+01:00",
+        "title": "SEXTOU 17",
+        "description": "The 17th SEXTOU, with a Divas theme and a five-DJ line-up.",
+        "link": "https://ra.co/events/2517432"
+      },
+      {
+        "date": "2026-10-03T20:00:00+01:00",
+        "title": "Playgril x SEXTOU",
+        "description": "Madrid’s Playgirl party teams up with SEXTOU for ten hours over two rooms and a boat. 21+.",
+        "link": "https://ra.co/events/2521511"
+      }
+    ]
+  },
+  {
+    "title": "JANUS",
+    "description": "STOGGAF’s rubber, techno and connection night for a gay, queer and trans men-centred crowd. Dress code applies.",
+    "location": "The Cause, 60 Dock Rd, London E16 1YZ",
+    "city": "London",
+    "link": "https://ra.co/promoters/122015",
+    "vibes": [
+      "kinky",
+      "gay",
+      "techno"
+    ],
+    "ticketed": true,
+    "ticketPrice": 20,
+    "date": "2026-11-06T23:00:00+00:00",
+    "endDate": "2026-11-07T05:00:00+00:00",
+    "instances": [
+      {
+        "date": "2026-11-06T23:00:00+00:00",
+        "title": "JANUS VI",
+        "link": "https://ra.co/events/2472297"
+      }
+    ]
+  },
+  {
+    "title": "Boudica x GEGEN",
+    "description": "Boudica and Berlin’s GEGEN bring techno to FOLD, with the steam room turned into an XXL playroom for FLINTA+ and LGBTQIA+ guests. 21+.",
+    "location": "FOLD, Gillian House, Stephenson St, London E16 4SA",
+    "city": "London",
+    "link": "https://ra.co/events/2542867",
+    "vibes": [
+      "queer",
+      "techno",
+      "kinky"
+    ],
+    "ticketed": true,
+    "date": "2026-11-13T23:00:00+00:00",
+    "endDate": "2026-11-14T07:00:00+00:00"
+  },
+  {
+    "title": "GEGEN",
+    "description": "Berlin’s big queer techno party at KitKatClub: themed dress codes, several floors of techno and house, play areas.",
+    "location": "KitKatClub, Köpenicker Str. 76, 10179 Berlin",
+    "city": "Berlin",
+    "link": "https://ra.co/promoters/80958",
+    "vibes": [
+      "queer",
+      "techno",
+      "kinky"
+    ],
+    "ticketed": true,
+    "date": "2026-09-11T20:00:00+02:00",
+    "endDate": "2026-09-12T09:00:00+02:00",
+    "instances": [
+      {
+        "date": "2026-09-11T20:00:00+02:00",
+        "title": "GEGEN Gear",
+        "description": "Queer fetish-codes night at KitKatClub: dress in codes, multi-floor line-up and a fetish corner. Free entry 8 to 8:30pm.",
+        "link": "https://ra.co/events/2446027"
+      },
+      {
+        "date": "2026-09-25T22:00:00+02:00",
+        "title": "OVERLOAD #4",
+        "location": "KREUZWERK, Lobeckstr. 30-35, 10969 Berlin",
+        "description": "Queer, play-aware night with two play areas, a tops-off or harness dress code and active consent.",
+        "link": "https://ra.co/events/2391245"
+      },
+      {
+        "date": "2026-11-13T20:00:00+01:00",
+        "title": "GEGEN Sports",
+        "description": "Sports-themed GEGEN with a strict sporty dress code. Free entry 8 to 8:30pm.",
+        "link": "https://ra.co/events/2500378"
+      }
+    ]
+  },
+  {
+    "title": "Loone with GEGEN",
+    "description": "Free early GEGEN warm-up at AMT with three DJs; the first 25 guests get on the GEGEN Gear guest list.",
+    "location": "AMT, Dircksenstr. 114, 10178 Berlin",
+    "city": "Berlin",
+    "link": "https://ra.co/events/2515972",
+    "vibes": [
+      "queer",
+      "techno"
+    ],
+    "ticketPrice": 0,
+    "date": "2026-09-09T19:00:00+02:00",
+    "endDate": "2026-09-09T22:00:00+02:00"
+  },
+  {
+    "title": "Anjunadeep London",
+    "description": "Anjunadeep’s melodic and deep house label parties: a four-room warehouse takeover at The Cause, and Open Air at the Old Royal Naval College.",
+    "location": "The Cause, 60 Dock Rd, London E16 1YZ",
+    "city": "London",
+    "link": "https://anjunadeep.com/gb/events",
+    "vibes": [
+      "mixed"
+    ],
+    "ticketed": true,
+    "allDay": true,
+    "instances": [
+      {
+        "date": "2026-12-12",
+        "link": "https://anjunadeep.com/gb/events/london"
+      },
+      {
+        "date": "2027-08-15",
+        "title": "Anjunadeep Open Air London",
+        "location": "Old Royal Naval College, Greenwich, London SE10 9NN",
+        "link": "https://anjunadeep.com/gb/events/oa-london"
+      }
+    ]
+  },
+  {
+    "title": "Anjunadeep Open Air Sydney",
+    "description": "Anjunadeep’s open-air afternoon of melodic and deep house in Tumbalong Park, Darling Harbour.",
+    "location": "Tumbalong Park, Darling Harbour, Sydney",
+    "city": "Sydney",
+    "link": "https://anjunadeep.com/gb/events/australia",
+    "vibes": [
+      "mixed",
+      "festival"
+    ],
+    "ticketed": true,
+    "date": "2026-11-28T00:00:00+11:00",
+    "allDay": true
+  }
+]
