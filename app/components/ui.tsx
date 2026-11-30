@@ -31,7 +31,6 @@ import {
   ModalOverlay,
   NumberField as AriaNumberField,
   Popover,
-  SearchField as AriaSearchField,
   Select as AriaSelect,
   SelectValue,
   Tab as AriaTab,
@@ -49,7 +48,6 @@ import {
   type CheckboxProps as AriaCheckboxProps,
   type Key,
   type LinkProps as AriaLinkProps,
-  type SearchFieldProps,
   type TabListProps,
   type TabPanelProps,
   type TabProps,
@@ -206,20 +204,6 @@ export function TextField({
       )}
       <FieldError className={errorClass} />
     </AriaTextField>
-  );
-}
-
-export function SearchField({ placeholder, className, ...props }: SearchFieldProps & { placeholder?: string; className?: string }) {
-  return (
-    <AriaSearchField {...props} className={cx('group relative flex items-center', className)}>
-      <Input placeholder={placeholder} className={cx(inputClass, 'pr-8 [&::-webkit-search-cancel-button]:hidden')} />
-      <AriaButton
-        aria-label="Clear search"
-        className="absolute right-1.5 cursor-pointer rounded px-1.5 text-white/65 outline-none group-data-empty:hidden data-hovered:text-white"
-      >
-        ×
-      </AriaButton>
-    </AriaSearchField>
   );
 }
 

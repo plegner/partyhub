@@ -8,7 +8,7 @@ import EventForm, { type EventFormState } from './EventForm';
 import { ADD_EVENT } from './bus';
 import { Button as AriaButton } from 'react-aria-components';
 import SignInButton from './SignInButton';
-import { Button, FilterSelect, Link, SearchField } from './ui';
+import { Button, FilterSelect, Link } from './ui';
 import { VIBE_COLOR, cx, linkButton, muted } from '@/lib/ui';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -84,7 +84,7 @@ export default function CalendarApp({
 }) {
   const [query, setQuery] = useState('');
   const [vibes, setVibes] = useState<Vibe[]>([]);
-  const [prefs, setPrefs] = useState<Prefs>({ view: 'going', cities: [] });
+  const [prefs, setPrefs] = useState<Prefs>({ view: 'going', cities: ['London'] });
   const [selectedKey, setSelectedKey] = useState<string | null>(
     () => (openEventId && occurrences.find((o) => o.eventId === openEventId)?.key) || null,
   );
@@ -183,13 +183,6 @@ export default function CalendarApp({
         </div>
 
         <div className="flex flex-1 flex-wrap items-center justify-start gap-2 md:justify-end">
-          <SearchField
-            className="w-full md:w-60"
-            placeholder="Search title, description, tag…"
-            aria-label="Search events"
-            value={query}
-            onChange={setQuery}
-          />
           <FilterSelect
             multiple
             label="Cities"
@@ -296,28 +289,6 @@ export default function CalendarApp({
           );
         })}
       </div>
-
-      <p className={cx(muted, 'mt-3 flex flex-wrap gap-x-[18px] gap-y-1.5 text-sm')}>
-        {signedIn ? (
-          <>
-            <span>🎟️ got a ticket</span>
-            <span>⚠️ still need a ticket</span>
-            <span>? maybe</span>
-            <span>★ featured</span>
-            <span>🔒 private</span>
-            <span>Times are local to each event&apos;s city. Double-click a day to add an event.</span>
-          </>
-        ) : (
-          <>
-            <span>★ featured</span>
-            <span>Times are local to each event&apos;s city.</span>
-            <span>
-              <SignInButton className={linkButton} label="Sign in" /> to RSVP and see events your friends invite you to.
-            </span>
-          </>
-        )}
-      </p>
-
       {selected && (
         <EventDetails
           occurrence={selected}

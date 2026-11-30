@@ -55,21 +55,18 @@ export default function EventDetails({
   return (
     <Modal title={o.title} onClose={onClose} wide>
       <div className="[&>*+*]:mt-2.5">
-        <p className="font-medium text-warning">{when(o)}</p>
+        <p className="">{when(o)}</p>
         {(o.location || o.city) && (
           <p>
-            📍{' '}
             {o.location ? (
               <Link
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([o.location, o.city].filter(Boolean).join(', '))}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {o.location}
+                {o.location?.split(',')[0]}
               </Link>
-            ) : null}
-            {o.location && o.city ? ', ' : ''}
-            {o.city}
+            ) : o.city}
           </p>
         )}
         <div className={chips}>
@@ -78,9 +75,7 @@ export default function EventDetails({
               #{v}
             </span>
           ))}
-          {o.featured && <span className={chip({ interactive: false })}>★ Featured</span>}
           {o.private && <span className={chip({ interactive: false })}>🔒 Private</span>}
-          {o.ticketed && <span className={chip({ interactive: false })}>🎟️ Ticketed</span>}
           {o.ticketPrice !== undefined && (
             <span className={chip({ interactive: false })} title="Ticket price">
               🏷️ {formatPrice(o.ticketPrice, o.city)}
@@ -88,21 +83,27 @@ export default function EventDetails({
           )}
         </div>
         {o.creatorName && <p className={cx(muted, 'text-sm')}>Added by {o.isOwner ? 'you' : o.creatorName}</p>}
-        {o.link && (
+        {o.description && (
+          <p className="whitespace-pre-line wrap-anywhere">{o.description}</p>
+        )}
+        {(o.link || o.canInvite) && (
           <p>
-            <Link variant="default" href={o.link} target="_blank" rel="noopener noreferrer">
-              {o.ticketed ? 'Tickets & info ↗' : 'More info ↗'}
-            </Link>
+            {o.link && <Link variant="default" href={o.link} target="_blank" rel="noopener noreferrer">
+              {o.ticketed ? 'Tickets & Info' : 'More Info'}
+            </Link>}
+            {o.canInvite && (
+                <>
+                  {showInvite ? (
+                      <InvitePanel eventId={o.eventId} isPrivate={o.private} />
+                  ) : (
+                      <Button onPress={() => setShowInvite(true)}>✉️ Invite friends</Button>
+                  )}
+                </>
+            )}
           </p>
         )}
-        {o.description && (
-          <p className="rounded-lg bg-black/15 p-3 whitespace-pre-line wrap-anywhere">{o.description}</p>
-        )}
-
         {signedIn ? (
-          <section className={panel}>
-            <h3>Are you going?</h3>
-            {/* Pressing the selected answer again clears it. */}
+          <section>
             <ChipGroup
               label="Your response"
               selectionMode="single"
@@ -148,19 +149,9 @@ export default function EventDetails({
             )}
           </section>
         ) : (
-          <p className={panel}>
+          <p>
             <SignInButton className={linkButton} label="Sign in" /> to respond to this event.
           </p>
-        )}
-
-        {o.canInvite && (
-          <section className={panel}>
-            {showInvite ? (
-              <InvitePanel eventId={o.eventId} isPrivate={o.private} />
-            ) : (
-              <Button onPress={() => setShowInvite(true)}>✉️ Invite people</Button>
-            )}
-          </section>
         )}
 
         {o.isOwner && (
