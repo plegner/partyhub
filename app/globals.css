@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
-/* `inline` so the font resolves where next/font defines --font-ubuntu (on <body>), not on :root. */
+/* `inline` so the font resolves where next/font defines --font-rubik (on <body>), not on :root. */
 @theme inline {
-  --font-sans: var(--font-ubuntu), Helvetica, sans-serif;
+  --font-sans: var(--font-rubik), Helvetica, sans-serif;
 }
 
 @theme {

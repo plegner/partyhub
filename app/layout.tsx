@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { Ubuntu } from 'next/font/google';
+import { Rubik } from 'next/font/google';
 import { getSessionUser, isOnboarded } from '@/lib/auth';
 import HeaderNav from './components/HeaderNav';
 import Onboarding from './components/Onboarding';
 import './globals.css';
 
-const ubuntu = Ubuntu({
-  variable: '--font-ubuntu',
-  weight: ['400', '500', '700'],
+// Variable font: every weight from 300 to 900 comes from one file.
+const rubik = Rubik({
+  variable: '--font-rubik',
   subsets: ['latin'],
 });
 
@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const member = user && isOnboarded(user) ? user : null;
   return (
     <html lang="en-GB">
-      <body className={ubuntu.variable}>
+      <body className={rubik.variable}>
         <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-2.5 md:px-6 md:py-3">
           <Link href="/" className="flex items-center gap-2.5 text-xl font-bold no-underline">
             <img src="/disco-ball.svg" alt="" width={36} height={36} />
