@@ -1,6 +1,7 @@
 import { getCurrentUser } from '@/lib/auth';
 import { loadOccurrences } from '@/lib/events';
-import { addDays, currentMonth, dayKey, isMonthString, monthGrid, zonedToUtc } from '@/lib/time';
+import { redirect } from 'next/navigation';
+import { MIN_MONTH, addDays, currentMonth, dayKey, isMonthString, monthGrid, zonedToUtc } from '@/lib/time';
 import CalendarApp from './components/CalendarApp';
 
 export default async function Home({ searchParams }: PageProps<'/'>) {
@@ -8,7 +9,15 @@ export default async function Home({ searchParams }: PageProps<'/'>) {
   const m = typeof params.m === 'string' ? params.m : undefined;
   const openEvent = typeof params.event === 'string' ? params.event : undefined;
   const openNew = params.new === '1';
-  const month = isMonthString(m) ? m : currentMonth();
+  // The calendar starts in September 2026: earlier months, also typed into the URL, go to that month instead.
+  if (isMonthString(m) && m < MIN_MONTH) {
+    const next = new URLSearchParams();
+    for (const [k, v] of Object.entries(params)) if (typeof v === 'string') next.set(k, v);
+    next.set('m', MIN_MONTH);
+    redirect(`/?${next}`);
+  }
+  const requested = isMonthString(m) ? m : currentMonth();
+  const month = requested < MIN_MONTH ? MIN_MONTH : requested;
   const days = monthGrid(month);
   const user = await getCurrentUser();
   // One day of slack on each side: events in other cities' timezones can fall on a different calendar day.

@@ -4,12 +4,12 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { createEvent, updateEvent, type EventInput } from '@/app/actions/events';
 import { dayKey, timeKey } from '@/lib/time';
-import { CITIES, CITY_NAMES, VIBES, cityCurrency, type Occurrence } from '@/lib/types';
-import Modal from './Modal';
-import { button, chip, chips, cx, errorText, muted } from '@/lib/ui';
+import { CITIES, CITY_NAMES, VIBES, cityCurrency, type City, type Occurrence } from '@/lib/types';
+import { Button, Checkbox, Chip, ChipGroup, DatePicker, Modal, NumberField, Select, TextField, TimeField } from './ui';
+import { chip, cx, errorText, muted } from '@/lib/ui';
 
-const ROW = 'flex flex-wrap items-end gap-3 [&>label]:min-w-[140px] [&>label]:flex-1';
-const CHECK = 'flex-none! flex-row! items-center gap-2! pb-2 cursor-pointer';
+const ROW = 'flex flex-wrap items-start gap-3 [&>*]:min-w-[140px] [&>*]:flex-1';
+const CHECK = 'flex-none! self-end pb-2.5';
 const HINT = cx(muted, 'text-sm');
 
 export type EventFormState = { mode: 'create'; date: string } | { mode: 'edit'; occurrence: Occurrence };
@@ -65,7 +65,7 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
   return (
     <Modal title={state.mode === 'create' ? 'Add an event' : 'Edit event'} onClose={onClose} wide>
       <form
-        className="flex flex-col gap-3 [&_label]:flex [&_label]:flex-col [&_label]:gap-1"
+        className="flex flex-col gap-3"
         onSubmit={(e) => {
           e.preventDefault();
           setError('');
@@ -80,119 +80,107 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
           });
         }}
       >
-        <label>
-          Title
-          <input required maxLength={200} value={values.title} onChange={(e) => set('title', e.target.value)} />
-        </label>
+        <TextField label="Title" isRequired maxLength={200} value={values.title} onChange={(v) => set('title', v)} />
 
         <div className={ROW}>
-          <label>
-            City
-            <select required value={values.city} onChange={(e) => set('city', e.target.value)}>
-              {CITY_NAMES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex-2!">
-            Location
-            <input maxLength={300} placeholder="Venue or address" value={values.location} onChange={(e) => set('location', e.target.value)} />
-          </label>
+          <Select
+            label="City"
+            options={CITY_NAMES.map((c) => ({ id: c, label: c }))}
+            value={values.city as City}
+            onChange={(c) => set('city', c)}
+          />
+          <TextField
+            label="Location"
+            className="flex-2"
+            maxLength={300}
+            placeholder="Venue or address"
+            value={values.location}
+            onChange={(v) => set('location', v)}
+          />
         </div>
-        <p className={HINT}>Times are local to {values.city} ({CITIES[values.city as keyof typeof CITIES] ?? ''}).</p>
+        <p className={HINT}>Times are local to {values.city} ({CITIES[values.city as City] ?? ''}).</p>
 
         <div className={ROW}>
-          <label>
-            Date
-            <input type="date" required value={values.date} onChange={(e) => set('date', e.target.value)} />
-          </label>
-          {!values.allDay && (
-            <label>
-              Time
-              <input type="time" required value={values.time} onChange={(e) => set('time', e.target.value)} />
-            </label>
-          )}
-          <label className={CHECK}>
-            <input type="checkbox" checked={values.allDay} onChange={(e) => set('allDay', e.target.checked)} />
+          <DatePicker label="Date" isRequired value={values.date} onChange={(v) => set('date', v)} />
+          {!values.allDay && <TimeField label="Time" isRequired value={values.time} onChange={(v) => set('time', v)} />}
+          <Checkbox className={CHECK} isSelected={values.allDay} onChange={(v) => set('allDay', v)}>
             All day
-          </label>
+          </Checkbox>
         </div>
 
         <div className={ROW}>
-          <label>
-            End date <span className={HINT}>(optional)</span>
-            <input type="date" min={values.date} value={values.endDate} onChange={(e) => set('endDate', e.target.value)} />
-          </label>
+          <DatePicker
+            label={<>End date <span className={HINT}>(optional)</span></>}
+            minValue={values.date}
+            value={values.endDate}
+            onChange={(v) => set('endDate', v)}
+          />
           {!values.allDay && (
-            <label>
-              End time <span className={HINT}>(optional)</span>
-              <input type="time" value={values.endTime} onChange={(e) => set('endTime', e.target.value)} />
-            </label>
+            <TimeField
+              label={<>End time <span className={HINT}>(optional)</span></>}
+              value={values.endTime}
+              onChange={(v) => set('endTime', v)}
+            />
           )}
         </div>
 
+        <TextField label="Link" type="url" placeholder="https://" value={values.link} onChange={(v) => set('link', v)} />
 
-        <label>
-          Link
-          <input type="url" placeholder="https://" value={values.link} onChange={(e) => set('link', e.target.value)} />
-        </label>
-
-        <fieldset className="border-0">
-          <legend className="mb-1">Vibes</legend>
-          <div className={chips}>
+        <div className="flex flex-col gap-1">
+          <span className="text-sm font-medium text-white/85" id="vibes-label">
+            Vibes
+          </span>
+          <ChipGroup
+            label="Vibes"
+            aria-labelledby="vibes-label"
+            selectionMode="multiple"
+            selectedKeys={values.vibes}
+            onSelectionChange={(keys) => set('vibes', VIBES.filter((v) => keys.has(v)))}
+          >
             {VIBES.map((v) => (
-              <label key={v} className={cx(chip({ vibe: v, active: values.vibes.includes(v) }), 'flex-row!')}>
-                <input
-                  type="checkbox"
-                  className="sr-only"
-                  checked={values.vibes.includes(v)}
-                  onChange={(e) => set('vibes', e.target.checked ? [...values.vibes, v] : values.vibes.filter((x) => x !== v))}
-                />
+              <Chip key={v} id={v} className={(selected) => chip({ vibe: v, active: selected })}>
                 #{v}
-              </label>
+              </Chip>
             ))}
-          </div>
-        </fieldset>
+          </ChipGroup>
+        </div>
 
-        <label>
-          Description
-          <textarea rows={6} maxLength={20000} value={values.description} onChange={(e) => set('description', e.target.value)} />
-        </label>
+        <TextField
+          label="Description"
+          multiline
+          rows={6}
+          maxLength={20000}
+          value={values.description}
+          onChange={(v) => set('description', v)}
+        />
 
         <div className={ROW}>
-          <label className="max-w-[220px]">
-            Ticket price <span className={HINT}>(optional, {cityCurrency(values.city)})</span>
-            <input
-              type="text"
-              inputMode="decimal"
-              placeholder="e.g. 15 or 12.50, 0 if free"
-              pattern="\d+([.,]\d{1,2})?"
-              title="A number, like 15 or 12.50"
-              maxLength={9}
-              value={values.ticketPrice}
-              onChange={(e) => set('ticketPrice', e.target.value)}
-            />
-          </label>
-          <label className={CHECK}>
-            <input type="checkbox" checked={values.ticketed} onChange={(e) => set('ticketed', e.target.checked)} />
-            Needs a ticket
-          </label>
-          <label className={CHECK}>
-            <input type="checkbox" checked={values.private} onChange={(e) => set('private', e.target.checked)} />
-            Private (only people you invite can see it)
-          </label>
+          <NumberField
+            label="Ticket price"
+            description={`Optional, in ${cityCurrency(values.city)}. 0 means free.`}
+            currency={cityCurrency(values.city)}
+            className="max-w-[220px]"
+            value={values.ticketPrice === '' ? NaN : Number(values.ticketPrice)}
+            onChange={(n) => set('ticketPrice', Number.isNaN(n) ? '' : String(n))}
+          />
+          <div className="flex flex-col gap-2 pb-2">
+            <Checkbox isSelected={values.ticketed} onChange={(v) => set('ticketed', v)}>
+              Needs a ticket
+            </Checkbox>
+            <Checkbox isSelected={values.private} onChange={(v) => set('private', v)}>
+              Private (only people you invite can see it)
+            </Checkbox>
+          </div>
         </div>
 
         {error && <p className={errorText}>{error}</p>}
         <div className="flex justify-end gap-2">
-          <button type="button" className={button('subtle')} onClick={onClose}>
+          <Button variant="subtle" onPress={onClose}>
             Cancel
-          </button>
-          <button type="submit" className={button('primary')} disabled={pending}>
+          </Button>
+          <Button type="submit" variant="primary" isDisabled={pending}>
             {pending ? 'Saving…' : state.mode === 'create' ? 'Add event' : 'Save changes'}
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>

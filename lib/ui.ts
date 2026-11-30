@@ -6,24 +6,25 @@ export function cx(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ');
 }
 
-type ButtonVariant = 'default' | 'primary' | 'subtle' | 'danger' | 'selected';
+export type ButtonVariant = 'default' | 'primary' | 'subtle' | 'danger' | 'selected';
+export type ButtonSize = 'md' | 'sm';
 
+// For React Aria buttons and links: states come from data attributes, so hover doesn't stick on touch screens.
 const BUTTON_BASE =
-  'inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border font-medium no-underline disabled:cursor-default disabled:opacity-50';
+  'inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border font-medium no-underline outline-none data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-accent data-disabled:cursor-default data-disabled:opacity-50';
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  default: 'border-line bg-surface-2 text-white hover:bg-surface-hover disabled:hover:bg-surface-2',
-  primary: 'border-accent bg-accent text-ink hover:bg-accent-strong disabled:hover:bg-accent',
+  default: 'border-line bg-surface-2 text-white data-hovered:bg-surface-hover data-pressed:bg-surface-hover',
+  primary: 'border-accent bg-accent text-ink data-hovered:bg-accent-strong data-pressed:bg-accent-strong',
   selected: 'border-accent bg-accent text-ink',
-  subtle: 'border-transparent bg-transparent text-white hover:bg-surface-hover disabled:hover:bg-transparent',
-  danger: 'border-danger bg-danger text-ink',
+  subtle: 'border-transparent bg-transparent text-white data-hovered:bg-surface-hover data-pressed:bg-surface-hover',
+  danger: 'border-danger bg-danger text-ink data-hovered:brightness-110',
 };
 
-export function button(variant: ButtonVariant = 'default', size: 'md' | 'sm' = 'md') {
+export function button(variant: ButtonVariant = 'default', size: ButtonSize = 'md') {
   return cx(BUTTON_BASE, BUTTON_VARIANTS[variant], size === 'sm' ? 'px-2.5 py-1 text-sm' : 'px-3.5 py-2');
 }
 
-export const linkButton = 'cursor-pointer border-0 bg-transparent p-0 text-inherit underline hover:opacity-100';
-export const iconButton = 'cursor-pointer border-0 bg-transparent px-1 text-[1.8rem] leading-none text-white';
+export const linkButton = 'cursor-pointer border-0 bg-transparent p-0 text-inherit underline outline-none data-focus-visible:outline-2 data-focus-visible:outline-accent';
 
 export const panel = 'my-4 rounded-xl border border-white/5 bg-surface p-4';
 export const muted = 'text-white/65';
@@ -32,13 +33,11 @@ export const errorText = 'mt-2 text-danger';
 export const successText = 'mt-2 text-success';
 export const warningText = 'text-warning';
 
-export const field = 'flex flex-col gap-1';
-export const checkboxLabel = 'inline-flex cursor-pointer items-center gap-2';
 export const stack = 'flex flex-col gap-3';
 export const inlineForm = 'flex flex-col items-stretch gap-2 md:flex-row md:items-center';
 export const list = 'list-none [&>li]:flex [&>li]:items-center [&>li]:justify-between [&>li]:gap-3 [&>li]:border-b [&>li]:border-white/5 [&>li]:py-2 [&>li:last-child]:border-b-0';
 export const chips = 'flex flex-wrap items-center gap-1.5';
-export const friendPicker = 'grid list-none grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-1.5';
+export const friendPicker = 'grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2';
 
 const CHIP_BASE = 'relative rounded-full border px-2.5 py-0.5 text-sm text-white no-underline';
 export function chip({ vibe, active, interactive = true }: { vibe?: Vibe; active?: boolean; interactive?: boolean } = {}) {

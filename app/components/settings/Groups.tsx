@@ -3,7 +3,8 @@
 import { useState, useTransition } from 'react';
 import { createGroup, deleteGroup, updateGroup } from '@/app/actions/social';
 import type { PublicUser } from '@/lib/types';
-import { button, checkboxLabel, cx, errorText, friendPicker, muted, stack } from '@/lib/ui';
+import { Button, Checkbox, CheckboxGroup, TextField } from '@/app/components/ui';
+import { cx, errorText, friendPicker, muted, stack } from '@/lib/ui';
 
 interface Group {
   id: string;
@@ -21,7 +22,7 @@ function GroupEditor({
   onDone: (changed: boolean) => void;
 }) {
   const [name, setName] = useState(group?.name ?? '');
-  const [members, setMembers] = useState<Set<string>>(new Set(group?.members ?? []));
+  const [members, setMembers] = useState<string[]>(group?.members ?? []);
   const [error, setError] = useState('');
   const [pending, startTransition] = useTransition();
 
@@ -32,47 +33,34 @@ function GroupEditor({
         e.preventDefault();
         setError('');
         startTransition(async () => {
-          const res = group ? await updateGroup(group.id, name, [...members]) : await createGroup(name, [...members]);
+          const res = group ? await updateGroup(group.id, name, members) : await createGroup(name, members);
           if (!res.ok) return setError(res.error);
           onDone(true);
         });
       }}
     >
-      <label>
-        Group name
-        <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Techno crew" />
-      </label>
+      <TextField label="Group name" isRequired maxLength={80} value={name} onChange={setName} placeholder="e.g. Techno crew" />
       {friends.length ? (
-        <ul className={friendPicker}>
-          {friends.map((f) => (
-            <li key={f.id}>
-              <label className={checkboxLabel}>
-                <input
-                  type="checkbox"
-                  checked={members.has(f.id)}
-                  onChange={(e) => {
-                    const next = new Set(members);
-                    if (e.target.checked) next.add(f.id);
-                    else next.delete(f.id);
-                    setMembers(next);
-                  }}
-                />
+        <CheckboxGroup label="Members" value={members} onChange={setMembers}>
+          <div className={friendPicker}>
+            {friends.map((f) => (
+              <Checkbox key={f.id} value={f.id}>
                 {f.name}
-              </label>
-            </li>
-          ))}
-        </ul>
+              </Checkbox>
+            ))}
+          </div>
+        </CheckboxGroup>
       ) : (
         <p className={cx(muted, 'text-sm')}>Add some friends first, then put them into groups.</p>
       )}
       {error && <p className={errorText}>{error}</p>}
       <div className="flex justify-end gap-2">
-        <button type="button" className={button('subtle')} onClick={() => onDone(false)}>
+        <Button variant="subtle" onPress={() => onDone(false)}>
           Cancel
-        </button>
-        <button type="submit" className={button('primary')} disabled={pending}>
+        </Button>
+        <Button type="submit" variant="primary" isDisabled={pending}>
           {group ? 'Save group' : 'Create group'}
-        </button>
+        </Button>
       </div>
     </form>
   );
@@ -107,15 +95,16 @@ export default function Groups({
                 {g.members.length ? g.members.map((m) => nameOf.get(m) ?? 'Unknown').join(', ') : 'No members yet'}
               </p>
             </div>
-            <div>
-              <button type="button" className={button('subtle', 'sm')} onClick={() => setEditing(g.id)}>
+            <div className="flex shrink-0 gap-1">
+              <Button variant="subtle" size="sm" onPress={() => setEditing(g.id)}>
                 Edit
-              </button>
-              <button
-                type="button"
-                className={cx(button('subtle', 'sm'), 'text-danger')}
-                disabled={pending}
-                onClick={() =>
+              </Button>
+              <Button
+                variant="subtle"
+                size="sm"
+                className="text-danger"
+                isDisabled={pending}
+                onPress={() =>
                   startTransition(async () => {
                     await deleteGroup(g.id);
                     onChange();
@@ -123,7 +112,7 @@ export default function Groups({
                 }
               >
                 Delete
-              </button>
+              </Button>
             </div>
           </div>
         ),
@@ -134,9 +123,9 @@ export default function Groups({
             if (changed) onChange();
           }} />
       ) : (
-        <button type="button" className={button()} onClick={() => setEditing('new')}>
+        <Button className="self-start" onPress={() => setEditing('new')}>
           + New group
-        </button>
+        </Button>
       )}
     </div>
   );

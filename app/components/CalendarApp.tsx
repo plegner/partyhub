@@ -1,15 +1,15 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { addMonths, currentMonth, formatMonth, formatTime, occurrenceDays } from '@/lib/time';
+import { MIN_MONTH, addMonths, currentMonth, formatMonth, formatTime, occurrenceDays } from '@/lib/time';
 import { CITY_NAMES, VIBES, type City, type Occurrence, type Vibe } from '@/lib/types';
-import Dropdown, { MultiSelect } from './Dropdown';
 import EventDetails from './EventDetails';
 import EventForm, { type EventFormState } from './EventForm';
 import { ADD_EVENT } from './bus';
+import { Button as AriaButton } from 'react-aria-components';
 import SignInButton from './SignInButton';
-import { VIBE_COLOR, button, cx, linkButton, muted } from '@/lib/ui';
+import { Button, FilterSelect, Link, SearchField } from './ui';
+import { VIBE_COLOR, cx, linkButton, muted } from '@/lib/ui';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const PREFS_KEY = 'partyhub.calendar.prefs.v2';
@@ -33,12 +33,26 @@ const ICON = 'hidden text-[0.8rem] md:inline';
 function chipClass(o: Occurrence, signedIn: boolean) {
   const status = signedIn ? (o.status ?? 'none') : 'public';
   return cx(
-    'flex w-full cursor-pointer items-center gap-1 overflow-hidden rounded-[5px] border border-(--chip) px-[3px] py-px text-left text-[0.68rem] text-white hover:brightness-115 md:px-[5px] md:py-0.5 md:text-[0.8rem]',
+    'flex w-full cursor-pointer items-center gap-1 overflow-hidden rounded-[5px] border border-(--chip) px-[3px] py-px text-left text-[0.68rem] text-white data-hovered:brightness-115 outline-none data-focus-visible:outline-2 data-focus-visible:outline-white md:px-[5px] md:py-0.5 md:text-[0.8rem]',
     status === 'maybe' && 'bg-[repeating-linear-gradient(135deg,var(--chip)_0_6px,color-mix(in_srgb,var(--chip)_70%,black)_6px_12px)]',
     (status === 'none' || status === 'not_going') && 'border-dashed bg-transparent text-white/65',
     (status === 'going' || status === 'public') && 'bg-(--chip)',
     o.featured && 'shadow-[0_0_0_1px_var(--color-warning)]',
   );
+}
+
+function ClearButton({ onPress }: { onPress: () => void }) {
+  return (
+    <div className="mt-1 border-t border-line px-1 pt-1">
+      <Button variant="subtle" size="sm" onPress={onPress}>
+        Clear
+      </Button>
+    </div>
+  );
+}
+
+function multiLabel<T extends string>(selected: T[], all: string, render: (o: T) => string) {
+  return selected.length === 0 ? all : selected.length === 1 ? render(selected[0]) : `${selected.length} selected`;
 }
 
 export function needsTicket(o: Occurrence) {
@@ -148,40 +162,59 @@ export default function CalendarApp({
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Link className={button()} href={`/?m=${addMonths(month, -1)}`} aria-label="Previous month">
-            ‹
-          </Link>
+          {month > MIN_MONTH ? (
+            <Link variant="default" href={`/?m=${addMonths(month, -1)}`} aria-label="Previous month">
+              ‹
+            </Link>
+          ) : (
+            <Button isDisabled aria-label="Previous month">
+              ‹
+            </Button>
+          )}
           <h1 className="mx-2 mb-0 min-w-[9ch] text-center text-[1.3rem] md:text-[1.8rem]">{formatMonth(month)}</h1>
-          <Link className={button()} href={`/?m=${addMonths(month, 1)}`} aria-label="Next month">
+          <Link variant="default" href={`/?m=${addMonths(month, 1)}`} aria-label="Next month">
             ›
           </Link>
           {!isCurrent && (
-            <Link className={button('subtle')} href="/">
+            <Link variant="subtle" href="/">
               Today
             </Link>
           )}
         </div>
 
         <div className="flex flex-1 flex-wrap items-center justify-start gap-2 md:justify-end">
-          <input
-            type="search"
-            className="md:w-60!"
+          <SearchField
+            className="w-full md:w-60"
             placeholder="Search title, description, tag…"
             aria-label="Search events"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={setQuery}
           />
-          <MultiSelect
-            allLabel="All cities"
-            options={CITY_NAMES}
-            selected={prefs.cities}
+          <FilterSelect
+            multiple
+            label="Cities"
+            trigger={multiLabel(prefs.cities, 'All cities', (c) => c)}
+            active={prefs.cities.length > 0}
+            options={CITY_NAMES.map((c) => ({ id: c, label: c }))}
+            value={prefs.cities}
             onChange={(cities) => updatePrefs({ ...prefs, cities })}
+            footer={prefs.cities.length > 0 && <ClearButton onPress={() => updatePrefs({ ...prefs, cities: [] })} />}
           />
-          <MultiSelect allLabel="All vibes" options={VIBES} selected={vibes} onChange={setVibes} render={(v) => `#${v}`} />
+          <FilterSelect
+            multiple
+            label="Vibes"
+            trigger={multiLabel(vibes, 'All vibes', (v) => `#${v}`)}
+            active={vibes.length > 0}
+            options={VIBES.map((v) => ({ id: v, label: `#${v}` }))}
+            value={vibes}
+            onChange={setVibes}
+            footer={vibes.length > 0 && <ClearButton onPress={() => setVibes([])} />}
+          />
           {signedIn && (
-            <Dropdown
+            <FilterSelect
+              label="Which events to show"
               active={prefs.view !== 'going'}
-              label={
+              trigger={
                 <>
                   {view.label}
                   {pendingInvites > 0 && (
@@ -191,22 +224,19 @@ export default function CalendarApp({
                   )}
                 </>
               }
-            >
-              {VIEWS.map((v) => (
-                <label key={v.value} className="flex cursor-pointer items-start gap-2 [&>input]:mt-1">
-                  <input
-                    type="radio"
-                    name="calendar-view"
-                    checked={prefs.view === v.value}
-                    onChange={() => updatePrefs({ ...prefs, view: v.value })}
-                  />
-                  <span>
+              options={VIEWS.map((v) => ({
+                id: v.value,
+                textValue: v.label,
+                label: (
+                  <>
                     {v.label}
                     {v.value === 'declined' && pendingInvites > 0 && <span className={BADGE}>{pendingInvites}</span>}
-                  </span>
-                </label>
-              ))}
-            </Dropdown>
+                  </>
+                ),
+              }))}
+              value={prefs.view}
+              onChange={(view) => updatePrefs({ ...prefs, view })}
+            />
           )}
         </div>
       </div>
@@ -242,13 +272,13 @@ export default function CalendarApp({
               </div>
               <ul className="flex list-none flex-col gap-[3px]">
                 {items.map((o) => (
-                  <li key={o.key}>
-                    <button
-                      type="button"
+                  <li key={o.key} title={[o.title, o.city].filter(Boolean).join(' · ')}>
+                    <AriaButton
                       className={chipClass(o, signedIn)}
                       style={{ '--chip': VIBE_COLOR[o.vibes[0] ?? 'none'] } as React.CSSProperties}
-                      onClick={() => setSelectedKey(o.key)}
-                      title={[o.title, o.city].filter(Boolean).join(' · ')}
+                      onPress={() => setSelectedKey(o.key)}
+                      // Double-clicking a day adds an event; clicks on an event shouldn't.
+                      onDoubleClick={(e) => e.stopPropagation()}
                     >
                       {!o.allDay && <span className="hidden shrink-0 font-bold md:inline">{formatTime(o.start, o.timeZone)}</span>}
                       <span className={cx('flex-1 truncate', o.status === 'not_going' && signedIn && 'line-through')}>{o.title}</span>
@@ -258,7 +288,7 @@ export default function CalendarApp({
                         {o.status === 'maybe' && <span className={ICON} title="Maybe">?</span>}
                         {signedIn && <TicketIcon o={o} />}
                       </span>
-                    </button>
+                    </AriaButton>
                   </li>
                 ))}
               </ul>

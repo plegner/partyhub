@@ -4,7 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { WebAuthnError, browserSupportsWebAuthn, startAuthentication, startRegistration } from '@simplewebauthn/browser';
 import { beginLogin, beginRegistration, finishLogin, finishRegistration } from '@/app/actions/auth';
-import Modal from './Modal';
+import { Button as AriaButton } from 'react-aria-components';
+import { Button, Modal } from './ui';
 import { button, errorText, stack } from '@/lib/ui';
 
 function cancelled(err: unknown) {
@@ -69,9 +70,9 @@ export default function SignInButton({ className = button('primary', 'sm'), labe
 
   return (
     <>
-      <button type="button" className={className} disabled={pending} onClick={signIn}>
+      <AriaButton className={className} isDisabled={pending} onPress={signIn}>
         {label}
-      </button>
+      </AriaButton>
       {offer && (
         <Modal title="Welcome to PartyHub" onClose={() => setOffer(false)}>
           <div className={stack}>
@@ -80,12 +81,12 @@ export default function SignInButton({ className = button('primary', 'sm'), labe
               unlock it with your fingerprint, face or screen lock. No email or password needed.
             </p>
             {error && <p className={errorText}>{error}</p>}
-            <button type="button" className={button('primary')} disabled={pending} onClick={signUp}>
+            <Button variant="primary" isDisabled={pending} onPress={signUp}>
               {pending ? 'Waiting for your passkey…' : 'Create a new account'}
-            </button>
-            <button type="button" className={button()} disabled={pending} onClick={signIn}>
+            </Button>
+            <Button isDisabled={pending} onPress={signIn}>
               I already have an account, try again
-            </button>
+            </Button>
           </div>
         </Modal>
       )}

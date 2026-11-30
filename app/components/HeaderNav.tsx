@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react';
 import SettingsModal, { type SettingsTab } from './settings/SettingsModal';
 import SignInButton from './SignInButton';
 import { ADD_EVENT } from './bus';
-import { button } from '@/lib/ui';
+import { Button } from './ui';
 
 const NAV = 'flex items-center gap-3 md:gap-[18px]';
-const NAV_LINK = 'max-w-[14ch] cursor-pointer truncate border-0 bg-transparent p-0 text-inherit opacity-85 hover:underline hover:opacity-100';
+const NAV_LINK = 'max-w-[14ch] truncate border-0 bg-transparent px-0! text-inherit opacity-85 data-hovered:bg-transparent! data-hovered:underline data-hovered:opacity-100';
 
 export default function HeaderNav({ userName }: { userName: string | null }) {
   const router = useRouter();
@@ -37,22 +37,22 @@ export default function HeaderNav({ userName }: { userName: string | null }) {
 
   return (
     <nav className={NAV}>
-      <button type="button" className={NAV_LINK} onClick={() => setPanel('friends')}>
+      <Button variant="subtle" className={NAV_LINK} onPress={() => setPanel('friends')}>
         Friends
-      </button>
-      <button type="button" className={NAV_LINK} onClick={() => setPanel('account')}>
+      </Button>
+      <Button variant="subtle" className={NAV_LINK} onPress={() => setPanel('account')}>
         {userName}
-      </button>
-      <button
-        type="button"
-        className={button('primary', 'sm')}
-        onClick={() => {
+      </Button>
+      <Button
+        variant="primary"
+        size="sm"
+        onPress={() => {
           if (pathname === '/') window.dispatchEvent(new Event(ADD_EVENT));
           else router.push('/?new=1');
         }}
       >
         + Add event
-      </button>
+      </Button>
       {panel && <SettingsModal tab={panel} onClose={() => setPanel(null)} />}
     </nav>
   );

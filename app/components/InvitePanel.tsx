@@ -1,14 +1,14 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState, useTransition } from 'react';
 import { createEventInviteLink, getInviteTargets, inviteFriends, type InviteTargets } from '@/app/actions/social';
 import CopyField from './CopyField';
-import { button, checkboxLabel, chip, chips, cx, errorText, friendPicker, inlineForm, muted, successText } from '@/lib/ui';
+import { Button, Checkbox, CheckboxGroup, Link, TextField } from './ui';
+import { chip, chips, cx, errorText, friendPicker, inlineForm, muted, successText } from '@/lib/ui';
 
 export default function InvitePanel({ eventId, isPrivate }: { eventId: string; isPrivate: boolean }) {
   const [targets, setTargets] = useState<InviteTargets | null>(null);
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [selected, setSelected] = useState<string[]>([]);
   const [note, setNote] = useState('');
   const [link, setLink] = useState('');
   const [message, setMessage] = useState('');
@@ -21,16 +21,10 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
   useEffect(load, [eventId]);
 
   const invitable = new Set(targets?.friends.filter((f) => !f.invited).map((f) => f.id));
-
-  function toggle(id: string) {
-    const next = new Set(selected);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    setSelected(next);
-  }
+  const alreadyInvited = targets?.friends.filter((f) => f.invited).map((f) => f.id) ?? [];
 
   function addGroup(members: string[]) {
-    setSelected(new Set([...selected, ...members.filter((m) => invitable.has(m))]));
+    setSelected([...new Set([...selected, ...members.filter((m) => invitable.has(m))])]);
   }
 
   return (
@@ -39,53 +33,50 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
       {!targets && !error && <p className={muted}>Loading…</p>}
       {targets && targets.friends.length === 0 && (
         <p className={muted}>
-          You haven&apos;t added any friends yet. <Link href="/friends">Invite some friends</Link> first, or share a link below.
+          You haven&apos;t added any friends yet. <Link href="/?panel=friends">Invite some friends</Link> first, or share a link below.
         </p>
       )}
       {targets && targets.groups.length > 0 && (
         <div className={chips}>
           <span className={cx(muted, 'text-sm')}>Groups:</span>
           {targets.groups.map((g) => (
-            <button key={g.id} type="button" className={chip()} onClick={() => addGroup(g.members)}>
+            <Button key={g.id} variant="subtle" className={cx(chip(), 'font-normal! data-hovered:bg-surface-hover')} onPress={() => addGroup(g.members)}>
               + {g.name} ({g.members.length})
-            </button>
+            </Button>
           ))}
         </div>
       )}
       {targets && targets.friends.length > 0 && (
         <>
-          <ul className={friendPicker}>
-            {targets.friends.map((f) => (
-              <li key={f.id}>
-                <label className={checkboxLabel}>
-                  <input
-                    type="checkbox"
-                    disabled={f.invited}
-                    checked={f.invited || selected.has(f.id)}
-                    onChange={() => toggle(f.id)}
-                  />
+          <CheckboxGroup
+            aria-label="Friends to invite"
+            value={[...alreadyInvited, ...selected]}
+            onChange={(v) => setSelected(v.filter((id) => invitable.has(id)))}
+          >
+            <div className={friendPicker}>
+              {targets.friends.map((f) => (
+                <Checkbox key={f.id} value={f.id} isDisabled={f.invited}>
                   {f.name} {f.invited && <span className={cx(muted, 'text-sm')}>(invited)</span>}
-                </label>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            className={button('primary')}
-            disabled={pending || selected.size === 0}
-            onClick={() =>
+                </Checkbox>
+              ))}
+            </div>
+          </CheckboxGroup>
+          <Button
+            variant="primary"
+            isDisabled={pending || selected.length === 0}
+            onPress={() =>
               startTransition(async () => {
                 setError('');
-                const res = await inviteFriends(eventId, [...selected]);
+                const res = await inviteFriends(eventId, selected);
                 if (!res.ok) return setError(res.error);
-                setMessage(`Invited ${selected.size} ${selected.size === 1 ? 'friend' : 'friends'}.`);
-                setSelected(new Set());
+                setMessage(`Invited ${selected.length} ${selected.length === 1 ? 'friend' : 'friends'}.`);
+                setSelected([]);
                 load();
               })
             }
           >
-            Invite {selected.size || ''} {selected.size === 1 ? 'friend' : 'friends'}
-          </button>
+            Invite {selected.length || ''} {selected.length === 1 ? 'friend' : 'friends'}
+          </Button>
         </>
       )}
 
@@ -99,12 +90,10 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
         <CopyField value={link} label="Event invite link" />
       ) : (
         <div className={inlineForm}>
-          <input type="text" placeholder="Personal note (optional)" value={note} maxLength={280} onChange={(e) => setNote(e.target.value)} />
-          <button
-            type="button"
-            className={button()}
-            disabled={pending}
-            onClick={() =>
+          <TextField aria-label="Personal note" className="flex-1" placeholder="Personal note (optional)" value={note} maxLength={280} onChange={setNote} />
+          <Button
+            isDisabled={pending}
+            onPress={() =>
               startTransition(async () => {
                 setError('');
                 const res = await createEventInviteLink(eventId, note);
@@ -114,7 +103,7 @@ export default function InvitePanel({ eventId, isPrivate }: { eventId: string; i
             }
           >
             Create link
-          </button>
+          </Button>
         </div>
       )}
       {message && <p className={successText}>{message}</p>}

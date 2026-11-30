@@ -6,17 +6,11 @@ import { startRegistration } from '@simplewebauthn/browser';
 import { deletePasskey, getSettings, resetCalendarToken, updateName, type SettingsData } from '@/app/actions/account';
 import { beginAddPasskey, finishRegistration, signOut } from '@/app/actions/auth';
 import CopyField from '../CopyField';
-import Modal from '../Modal';
+import { Button, Link, Modal, Tab, TabList, TabPanel, Tabs, TextField } from '../ui';
 import FriendInvite from './FriendInvite';
 import FriendList from './FriendList';
 import Groups from './Groups';
-import { button, cx, errorText, inlineForm, list, muted, panel } from '@/lib/ui';
-
-const tabClass = (active: boolean) =>
-  cx(
-    'cursor-pointer border-0 border-b-2 bg-transparent px-2 pt-0.5 pb-1.5 text-[1.1rem] font-bold',
-    active ? 'border-accent text-white' : 'border-transparent text-white/65',
-  );
+import { cx, errorText, inlineForm, list, muted, panel } from '@/lib/ui';
 
 export type SettingsTab = 'friends' | 'account';
 
@@ -31,24 +25,17 @@ export default function SettingsModal({ tab: initialTab, onClose }: { tab: Setti
   useEffect(reload, [reload]);
 
   return (
-    <Modal
-      wide
-      onClose={onClose}
-      title={
-        <span className="flex gap-1" role="tablist">
-          <button type="button" role="tab" aria-selected={tab === 'friends'} className={tabClass(tab === 'friends')} onClick={() => setTab('friends')}>
-            Friends &amp; groups
-          </button>
-          <button type="button" role="tab" aria-selected={tab === 'account'} className={tabClass(tab === 'account')} onClick={() => setTab('account')}>
-            Account
-          </button>
-        </span>
-      }
-    >
-      {error && <p className={errorText}>{error}</p>}
-      {!data && !error && <p className={muted}>Loading…</p>}
-      {data && tab === 'friends' && <FriendsTab data={data} reload={reload} />}
-      {data && tab === 'account' && <AccountTab data={data} reload={reload} onClose={onClose} />}
+    <Modal wide onClose={onClose} label="Settings">
+      <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(k as SettingsTab)}>
+        <TabList aria-label="Settings" className="mb-3 flex-wrap pr-10">
+          <Tab id="friends">Friends &amp; groups</Tab>
+          <Tab id="account">Account</Tab>
+        </TabList>
+        {error && <p className={errorText}>{error}</p>}
+        {!data && !error && <p className={muted}>Loading…</p>}
+        <TabPanel id="friends">{data && <FriendsTab data={data} reload={reload} />}</TabPanel>
+        <TabPanel id="account">{data && <AccountTab data={data} reload={reload} onClose={onClose} />}</TabPanel>
+      </Tabs>
     </Modal>
   );
 }
@@ -111,10 +98,10 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
             });
           }}
         >
-          <input aria-label="Your name" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-          <button type="submit" className={button()} disabled={pending || name === data.name}>
+          <TextField aria-label="Your name" className="flex-1" isRequired maxLength={60} value={name} onChange={setName} />
+          <Button type="submit" isDisabled={pending || name === data.name}>
             Save
-          </button>
+          </Button>
         </form>
       </section>
 
@@ -125,29 +112,29 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
           subscribed calendars every few hours.
         </p>
         <p className="my-2.5 flex flex-wrap gap-2">
-          <a className={button('primary')} href={data.googleUrl} target="_blank" rel="noopener noreferrer">
+          <Link variant="primary" href={data.googleUrl} target="_blank" rel="noopener noreferrer">
             Add to Google Calendar ↗
-          </a>
-          <a className={button()} href={data.webcalUrl}>
+          </Link>
+          <Link variant="default" href={data.webcalUrl}>
             Apple Calendar / Outlook
-          </a>
+          </Link>
         </p>
         <p className={cx(muted, 'text-sm')}>Or paste this private address into any calendar app. Keep it secret.</p>
         <CopyField value={data.feedUrl} label="Calendar feed address" />
         {confirmReset ? (
           <p className="text-sm">
             Existing subscriptions will stop updating.{' '}
-            <button type="button" className={button('danger', 'sm')} disabled={pending} onClick={() => run(resetCalendarToken, () => { setConfirmReset(false); reload(); })}>
+            <Button variant="danger" size="sm" isDisabled={pending} onPress={() => run(resetCalendarToken, () => { setConfirmReset(false); reload(); })}>
               Reset
-            </button>{' '}
-            <button type="button" className={button('subtle', 'sm')} onClick={() => setConfirmReset(false)}>
+            </Button>{' '}
+            <Button variant="subtle" size="sm" onPress={() => setConfirmReset(false)}>
               Cancel
-            </button>
+            </Button>
           </p>
         ) : (
-          <button type="button" className={button('subtle', 'sm')} onClick={() => setConfirmReset(true)}>
+          <Button variant="subtle" size="sm" onPress={() => setConfirmReset(true)}>
             Reset address…
-          </button>
+          </Button>
         )}
       </section>
 
@@ -168,18 +155,16 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
                 </span>
               </span>
               {data.passkeys.length > 1 && (
-                <button type="button" className={cx(button('subtle', 'sm'), 'text-danger')} disabled={pending} onClick={() => run(() => deletePasskey(k.id), reload)}>
+                <Button variant="subtle" size="sm" className="text-danger" isDisabled={pending} onPress={() => run(() => deletePasskey(k.id), reload)}>
                   Remove
-                </button>
+                </Button>
               )}
             </li>
           ))}
         </ul>
-        <button
-          type="button"
-          className={button()}
-          disabled={pending}
-          onClick={() =>
+        <Button
+          isDisabled={pending}
+          onPress={() =>
             run(async () => {
               const res = await beginAddPasskey();
               if (!res.ok) return res;
@@ -188,15 +173,14 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
           }
         >
           + Add a passkey on another device
-        </button>
+        </Button>
       </section>
 
       {msg && <p className={errorText}>{msg}</p>}
-      <button
-        type="button"
-        className={button('subtle')}
-        disabled={pending}
-        onClick={() =>
+      <Button
+        variant="subtle"
+        isDisabled={pending}
+        onPress={() =>
           run(signOut, () => {
             onClose();
             router.push('/');
@@ -205,7 +189,7 @@ function AccountTab({ data, reload, onClose }: { data: SettingsData; reload: () 
         }
       >
         Sign out
-      </button>
+      </Button>
     </div>
   );
 }

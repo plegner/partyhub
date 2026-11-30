@@ -1,17 +1,21 @@
 'use client';
 
 import { useState } from 'react';
-import { button } from '@/lib/ui';
+import { Button, TextField } from './ui';
 
 export default function CopyField({ value, label }: { value: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="flex flex-col gap-2 md:flex-row">
-      <input readOnly value={value} aria-label={label ?? 'Link'} onFocus={(e) => e.currentTarget.select()} />
-      <button
-        type="button"
-        className={button()}
-        onClick={async () => {
+      <TextField
+        isReadOnly
+        value={value}
+        aria-label={label ?? 'Link'}
+        className="flex-1"
+        onFocus={(e) => (e.target as HTMLInputElement).select()}
+      />
+      <Button
+        onPress={async () => {
           try {
             await navigator.clipboard.writeText(value);
             setCopied(true);
@@ -22,7 +26,7 @@ export default function CopyField({ value, label }: { value: string; label?: str
         }}
       >
         {copied ? 'Copied!' : 'Copy'}
-      </button>
+      </Button>
     </div>
   );
 }

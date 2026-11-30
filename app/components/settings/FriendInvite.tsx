@@ -3,7 +3,8 @@
 import { useState, useTransition } from 'react';
 import { createFriendInvite } from '@/app/actions/social';
 import CopyField from '@/app/components/CopyField';
-import { button, cx, errorText, inlineForm, muted, stack } from '@/lib/ui';
+import { Button, TextField } from '@/app/components/ui';
+import { cx, errorText, inlineForm, muted, stack } from '@/lib/ui';
 
 export default function FriendInvite() {
   const [note, setNote] = useState('');
@@ -26,16 +27,17 @@ export default function FriendInvite() {
           });
         }}
       >
-        <input
-          type="text"
+        <TextField
+          aria-label="Personal message"
+          className="flex-1"
           placeholder="Personal message, e.g. “Hey Sam, join me on PartyHub!”"
           value={note}
           maxLength={280}
-          onChange={(e) => setNote(e.target.value)}
+          onChange={setNote}
         />
-        <button type="submit" className={button('primary')} disabled={pending}>
+        <Button type="submit" variant="primary" isDisabled={pending}>
           Create invite link
-        </button>
+        </Button>
       </form>
       {links.map((l) => (
         <div key={l.url}>

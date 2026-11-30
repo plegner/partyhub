@@ -85,6 +85,9 @@ export function currentMonth(): string {
   return dayKey(new Date()).slice(0, 7);
 }
 
+/** The earliest month the calendar shows ('YYYY-MM'). */
+export const MIN_MONTH = '2026-09';
+
 export function isMonthString(s: string | undefined | null): s is string {
   return !!s && /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
 }
@@ -135,13 +138,17 @@ export function formatDateTime(iso: string, allDay: boolean, tz = TIMEZONE): str
  * Days an occurrence is drawn on. All-day events span every day up to and including their end date.
  * Timed events only span days if they last 24h or more, so a party ending at 6am stays on its start day.
  */
+/** Timed events ending before this local time aren't shown on the day they end. */
+const MORNING = '09:00';
+
 export function occurrenceDays(start: string, end: string | undefined, allDay: boolean, tz = TIMEZONE): string[] {
   const s = new Date(start);
   const first = dayKey(s, tz);
   if (!end) return [first];
   const e = new Date(end);
-  if (!allDay && e.getTime() - s.getTime() < 24 * 3600 * 1000) return [first];
-  const last = dayKey(e, tz);
+  let last = dayKey(e, tz);
+  // A party that ends before 9am (local time) belongs to the night before: don't show it on its last morning.
+  if (!allDay && last > first && timeKey(e, tz) < MORNING) last = addDays(last, -1);
   const days: string[] = [];
   for (let d = first; d <= last && days.length < 62; d = addDays(d, 1)) days.push(d);
   return days;

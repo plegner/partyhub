@@ -3,8 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { completeSignUp, signOut } from '@/app/actions/auth';
-import Modal from './Modal';
-import { button, checkboxLabel, errorText, field, stack } from '@/lib/ui';
+import { Button, Checkbox, Link, Modal, TextField } from './ui';
+import { errorText, stack } from '@/lib/ui';
 
 /** Shown after creating a passkey (or for older accounts without accepted terms) until name and terms are set. */
 export default function Onboarding({ name: initialName }: { name: string }) {
@@ -39,28 +39,24 @@ export default function Onboarding({ name: initialName }: { name: string }) {
         }}
       >
         <p>Your passkey is set up. What should your friends see as your name?</p>
-        <label className={field}>
-          Your name
-          <input required autoFocus maxLength={60} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label className={checkboxLabel}>
-          <input type="checkbox" required checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
+        <TextField label="Your name" isRequired autoFocus maxLength={60} autoComplete="name" value={name} onChange={setName} />
+        <Checkbox isRequired isSelected={accepted} onChange={setAccepted}>
           <span>
             I accept the{' '}
-            <a href="/terms" target="_blank" rel="noopener noreferrer">
+            <Link href="/terms" target="_blank" rel="noopener noreferrer">
               terms and conditions
-            </a>
+            </Link>
           </span>
-        </label>
+        </Checkbox>
         {error && <p className={errorText}>{error}</p>}
-        <button type="submit" className={button('primary')} disabled={pending || !name.trim() || !accepted}>
+        <Button type="submit" variant="primary" isDisabled={pending || !name.trim() || !accepted}>
           Continue
-        </button>
-        <button
-          type="button"
-          className={button('subtle', 'sm')}
-          disabled={pending}
-          onClick={() =>
+        </Button>
+        <Button
+          variant="subtle"
+          size="sm"
+          isDisabled={pending}
+          onPress={() =>
             startTransition(async () => {
               await signOut();
               router.refresh();
@@ -68,7 +64,7 @@ export default function Onboarding({ name: initialName }: { name: string }) {
           }
         >
           Cancel and sign out
-        </button>
+        </Button>
       </form>
     </Modal>
   );

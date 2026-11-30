@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/app/components/ui';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { eventTimeZone } from '@/lib/events';
@@ -25,7 +25,7 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
       <main className="mx-auto max-w-[720px] px-4 pt-8 pb-16 md:px-6">
         <h1>Invite not found</h1>
         <p className={muted}>This invite link has expired or no longer exists.</p>
-        <Link href="/" className={button()}>
+        <Link href="/" variant="default">
           Go to the calendar
         </Link>
       </main>
