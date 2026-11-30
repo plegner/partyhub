@@ -287,6 +287,28 @@ export function ChipGroup({ label, className, ...props }: ToggleButtonGroupProps
   return <ToggleButtonGroup aria-label={label} {...props} className={cx('flex flex-wrap items-center gap-1.5', className)} />;
 }
 
+/** Joined toggle buttons (a segmented control): no gaps, rounded only at the outer ends. */
+export function SegmentedGroup({ label, className, ...props }: ToggleButtonGroupProps & { label: string; className?: string }) {
+  return <ToggleButtonGroup aria-label={label} {...props} className={cx('inline-flex', className)} />;
+}
+
+export function Segment({ id, children }: { id: Key; children: React.ReactNode }) {
+  return (
+    <ToggleButton
+      id={id}
+      className={({ isSelected }) =>
+        cx(
+          button(isSelected ? 'selected' : 'default'),
+          // Overlap neighbouring borders; the selected or focused segment sits on top so its border shows in full.
+          'relative rounded-none not-first:-ml-px first:rounded-l-lg last:rounded-r-lg data-focus-visible:z-20 data-selected:z-10',
+        )
+      }
+    >
+      {children}
+    </ToggleButton>
+  );
+}
+
 export function Chip({ id, className, children }: { id: Key; className: string | ((selected: boolean) => string); children: React.ReactNode }) {
   return (
     <ToggleButton

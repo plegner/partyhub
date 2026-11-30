@@ -6,8 +6,8 @@ import { formatDateTime, formatTime, dayKey } from '@/lib/time';
 import { formatPrice, type Occurrence, type RsvpStatus } from '@/lib/types';
 import InvitePanel from './InvitePanel';
 import SignInButton from './SignInButton';
-import { Button, Checkbox, Chip, ChipGroup, Link, Modal, TextField } from './ui';
-import { button, chip, chips, cx, errorText, linkButton, muted, panel, warningText } from '@/lib/ui';
+import { Button, Checkbox, Link, Modal, Segment, SegmentedGroup, TextField } from './ui';
+import { chip, chips, cx, errorText, linkButton, muted, warningText } from '@/lib/ui';
 
 const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
 
@@ -86,46 +86,45 @@ export default function EventDetails({
         {o.description && (
           <p className="whitespace-pre-line wrap-anywhere">{o.description}</p>
         )}
-        {(o.link || o.canInvite) && (
-          <p>
-            {o.link && <Link variant="default" href={o.link} target="_blank" rel="noopener noreferrer">
-              {o.ticketed ? 'Tickets & Info' : 'More Info'}
-            </Link>}
-            {o.canInvite && (
-                <>
-                  {showInvite ? (
-                      <InvitePanel eventId={o.eventId} isPrivate={o.private} />
-                  ) : (
-                      <Button onPress={() => setShowInvite(true)}>✉️ Invite friends</Button>
-                  )}
-                </>
+        {/* One row: tickets link, your response, invite. */}
+        {(o.link || signedIn || o.canInvite) && (
+          <div className="flex flex-wrap items-center gap-3">
+            {o.link && (
+              <Link variant="default" href={o.link} target="_blank" rel="noopener noreferrer">
+                {o.ticketed ? 'Tickets & Info' : 'More Info'}
+              </Link>
             )}
-          </p>
+            {signedIn && (
+              // Pressing the selected answer again clears it.
+              <SegmentedGroup
+                label="Your response"
+                selectionMode="single"
+                selectedKeys={o.status ? [o.status] : []}
+                onSelectionChange={(keys) => {
+                  if (pending) return;
+                  const s = [...keys][0] as RsvpStatus | undefined;
+                  if (!s) run(() => clearResponse(o.eventId, o.occurrence));
+                  else run(() => respond(o.eventId, o.occurrence, s, s === 'not_going' ? undefined : o.ticket));
+                }}
+              >
+                {(Object.keys(STATUS_LABELS) as RsvpStatus[]).map((s) => (
+                  <Segment key={s} id={s}>
+                    {STATUS_LABELS[s]}
+                  </Segment>
+                ))}
+              </SegmentedGroup>
+            )}
+            {o.canInvite && !showInvite && <Button onPress={() => setShowInvite(true)}>✉️ Invite friends</Button>}
+          </div>
         )}
+        {o.canInvite && showInvite && <InvitePanel eventId={o.eventId} isPrivate={o.private} />}
         {signedIn ? (
-          <section>
-            <ChipGroup
-              label="Your response"
-              selectionMode="single"
-              selectedKeys={o.status ? [o.status] : []}
-              isDisabled={pending}
-              onSelectionChange={(keys) => {
-                const s = [...keys][0] as RsvpStatus | undefined;
-                if (!s) run(() => clearResponse(o.eventId, o.occurrence));
-                else run(() => respond(o.eventId, o.occurrence, s, s === 'not_going' ? undefined : o.ticket));
-              }}
-            >
-              {(Object.keys(STATUS_LABELS) as RsvpStatus[]).map((s) => (
-                <Chip key={s} id={s} className={(selected) => button(selected ? 'selected' : 'default')}>
-                  {STATUS_LABELS[s]}
-                </Chip>
-              ))}
-            </ChipGroup>
-            {o.invited && o.status === null && <p className={cx(muted, 'mt-2 text-sm')}>You were invited to this event.</p>}
+          <>
+            {o.invited && o.status === null && <p className={cx(muted, 'text-sm')}>You were invited to this event.</p>}
 
             {attending && (
               <form
-                className="mt-3 flex flex-col gap-2"
+                className="flex flex-col gap-2"
                 onSubmit={(e) => {
                   e.preventDefault();
                   run(() => respond(o.eventId, o.occurrence, o.status!, { has: hasTicket, info: ticketInfo }));
@@ -147,7 +146,7 @@ export default function EventDetails({
                 </Button>
               </form>
             )}
-          </section>
+          </>
         ) : (
           <p>
             <SignInButton className={linkButton} label="Sign in" /> to respond to this event.
