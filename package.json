@@ -17,12 +17,10 @@
     "@simplewebauthn/browser": "^14.0.0",
     "@simplewebauthn/server": "^14.1.0",
     "jose": "^6.2.18",
-    "marked": "^18.3.0",
     "mongodb": "^7.9.1",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanitize-html": "^2.18.2",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
@@ -30,7 +28,6 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/sanitize-html": "^2",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }

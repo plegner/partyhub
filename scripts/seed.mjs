@@ -21,7 +21,7 @@ const ymd = (day) => at(day, 0).toISOString().slice(0, 10);
 const docs = [
   {
     title: 'Warehouse Techno Night',
-    description: '**Six hours** of hard techno in a Hackney warehouse.\n\n- Line-up TBA\n- Cloakroom available',
+    description: 'Six hours of hard techno in a Hackney warehouse.\n\nLine-up TBA\nCloakroom available',
     location: 'Hackney Wick',
     city: 'London',
     link: 'https://example.com/warehouse',
@@ -33,7 +33,7 @@ const docs = [
   },
   {
     title: 'Queer Disco Social',
-    description: '<p>Disco classics, glitter and good people. <em>Free entry before 11pm.</em></p>',
+    description: 'Disco classics, glitter and good people.\nFree entry before 11pm.',
     location: 'Soho',
     city: 'London',
     link: 'https://example.com/disco',

@@ -1,5 +1,5 @@
 import { getDb } from '@/lib/db';
-import { eventTimeZone, expandEvent, renderDescription, safeLink, visibilityFilter } from '@/lib/events';
+import { eventTimeZone, expandEvent, safeLink, visibilityFilter } from '@/lib/events';
 import { addDays, dayKey } from '@/lib/time';
 import type { RsvpStatus } from '@/lib/types';
 
@@ -69,7 +69,7 @@ export async function GET(_req: Request, ctx: RouteContext<'/api/calendar/[token
       if (!rsvp) continue;
       const status: RsvpStatus = rsvp.status;
       const prefix = status === 'maybe' ? '(Maybe) ' : '';
-      const text = renderDescription(occ.description).text;
+      const text = (occ.description ?? '').trim();
       const link = safeLink(occ.link);
       const ticketLine = event.ticketed
         ? rsvp.ticket?.has

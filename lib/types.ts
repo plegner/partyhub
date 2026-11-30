@@ -26,7 +26,7 @@ export interface EventInstance {
 /** The event shape stored in the `events` collection (plus `_id`). */
 export interface Event {
   title: string;
-  description: string; // markdown or html
+  description: string; // plain text, line breaks are kept
   location: string;
   city?: City;
   link: string;
@@ -128,8 +128,7 @@ export interface Occurrence {
   eventId: string;
   occurrence: string;
   title: string;
-  descriptionHtml: string;
-  descriptionText: string;
+  description: string; // plain text
   location: string;
   city?: City;
   timeZone: string; // the city's timezone, used to show times
@@ -148,8 +147,6 @@ export interface Occurrence {
   canInvite: boolean;
   status: RsvpStatus | null;
   ticket?: Ticket;
-  // raw values for the edit form (own, non-recurring events only)
-  rawDescription?: string;
 }
 
 export interface PublicUser {

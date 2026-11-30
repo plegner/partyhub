@@ -91,9 +91,9 @@ export default function EventDetails({
             </a>
           </p>
         )}
-        {o.descriptionHtml && <div
-            className="rounded-lg bg-black/15 p-3 wrap-anywhere [&_a]:underline [&_img]:max-w-full [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5 [&>*+*]:mt-2"
-            dangerouslySetInnerHTML={{ __html: o.descriptionHtml }} />}
+        {o.description && (
+          <p className="rounded-lg bg-black/15 p-3 whitespace-pre-line wrap-anywhere">{o.description}</p>
+        )}
 
         {signedIn ? (
           <section className={panel}>

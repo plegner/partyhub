@@ -1,26 +1,8 @@
 import 'server-only';
 import { ObjectId, type Filter } from 'mongodb';
-import { marked } from 'marked';
-import sanitizeHtml from 'sanitize-html';
 import { getDb } from './db';
 import { TIMEZONE, isDateString, zonedToUtc } from './time';
 import { cityTimeZone, isCity, type EventDoc, type Occurrence, type RsvpDoc, type UserDoc } from './types';
-
-const SANITIZE: sanitizeHtml.IOptions = {
-  allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img'],
-  allowedAttributes: { a: ['href', 'title'], img: ['src', 'alt', 'title'] },
-  allowedSchemes: ['http', 'https', 'mailto'],
-  transformTags: {
-    a: sanitizeHtml.simpleTransform('a', { target: '_blank', rel: 'noopener noreferrer' }),
-  },
-};
-
-/** Descriptions can be markdown or html; both go through marked (html passes through) and are sanitised. */
-export function renderDescription(source: string) {
-  const html = sanitizeHtml(marked.parse(source || '', { async: false, gfm: true, breaks: true }), SANITIZE);
-  const text = sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, ' ').trim();
-  return { html, text };
-}
 
 export function safeLink(link: string | undefined) {
   if (!link) return '';
@@ -166,14 +148,12 @@ export async function loadOccurrences(user: UserDoc | null, from: Date, to: Date
     for (const occ of expandEvent(event, { from, to })) {
       const key = `${id}~${occ.occurrence}`;
       const rsvp = rsvpBy.get(key);
-      const desc = renderDescription(occ.description);
       result.push({
         key,
         eventId: id,
         occurrence: occ.occurrence,
         title: occ.title,
-        descriptionHtml: desc.html,
-        descriptionText: desc.text,
+        description: occ.description ?? '',
         location: occ.location ?? '',
         ...(isCity(event.city) ? { city: event.city } : {}),
         timeZone: eventTimeZone(event),
@@ -192,7 +172,6 @@ export async function loadOccurrences(user: UserDoc | null, from: Date, to: Date
         canInvite: !!userId && canInviteTo(event, userId),
         status: rsvp?.status ?? null,
         ticket: rsvp?.ticket,
-        rawDescription: isOwner && !recurring ? event.description : undefined,
       });
     }
   }

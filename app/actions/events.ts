@@ -28,7 +28,8 @@ export interface EventInput {
 
 function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' | 'instances'>> {
   const title = String(input?.title ?? '').trim();
-  const description = String(input?.description ?? '').trim();
+  // Plain text: normalise line endings, keep the line breaks.
+  const description = String(input?.description ?? '').replace(/\r\n?/g, '\n').trim();
   const location = String(input?.location ?? '').trim();
   const link = String(input?.link ?? '').trim();
   const allDay = !!input?.allDay;

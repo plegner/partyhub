@@ -122,7 +122,7 @@ export default function CalendarApp({
       if (prefs.cities.length && !(o.city && prefs.cities.includes(o.city))) return false;
       if (vibes.length && !vibes.some((v) => o.vibes.includes(v))) return false;
       if (terms.length) {
-        const haystack = `${o.title} ${o.descriptionText} ${o.vibes.join(' ')}`.toLowerCase();
+        const haystack = `${o.title} ${o.description} ${o.vibes.join(' ')}`.toLowerCase();
         if (!terms.every((t) => haystack.includes(t))) return false;
       }
       return true;

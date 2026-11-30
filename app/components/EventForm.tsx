@@ -38,7 +38,7 @@ function initialValues(state: EventFormState): EventInput {
   const end = o.end ? new Date(o.end) : undefined;
   return {
     title: o.title,
-    description: o.rawDescription ?? '',
+    description: o.description,
     location: o.location,
     city: o.city ?? 'London',
     link: o.link,
@@ -155,7 +155,7 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
         </fieldset>
 
         <label>
-          Description <span className={HINT}>(Markdown or HTML)</span>
+          Description
           <textarea rows={6} maxLength={20000} value={values.description} onChange={(e) => set('description', e.target.value)} />
         </label>
 

@@ -65,7 +65,7 @@ type Vibe = 'gay' | 'mixed' | 'festival' | 'techno';
 
 interface Event {
   title: string;
-  description: string; // markdown or html (sanitised before display)
+  description: string; // plain text; line breaks are shown as written
   location: string;
   city?: 'London' | 'Manchester' | 'Berlin' | 'Sydney';
   link: string;
