@@ -28,7 +28,7 @@ export default async function Home({ searchParams }: PageProps<'/'>) {
   );
 
   return (
-    <main className="mx-auto max-w-[1600px] px-4 pt-4 pb-12 md:px-6">
+    <main className="mx-auto max-w-400 px-4 pt-4 pb-12 md:px-6">
       <CalendarApp
         month={month}
         days={days}

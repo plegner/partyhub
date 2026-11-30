@@ -8,7 +8,7 @@ import { CITIES, CITY_NAMES, VIBES, cityCurrency, type City, type Occurrence } f
 import { Button, Checkbox, Chip, ChipGroup, DatePicker, Modal, NumberField, Select, TextField, TimeField } from './ui';
 import { chip, cx, errorText, muted } from '@/lib/ui';
 
-const ROW = 'flex flex-wrap items-start gap-3 [&>*]:min-w-[140px] [&>*]:flex-1';
+const ROW = 'flex flex-wrap items-start gap-3 [&>*]:min-w-36 [&>*]:flex-1';
 const CHECK = 'flex-none! self-end pb-2.5';
 const HINT = cx(muted, 'text-sm');
 
@@ -159,7 +159,7 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
             label="Ticket price"
             description={`Optional, in ${cityCurrency(values.city)}. 0 means free.`}
             currency={cityCurrency(values.city)}
-            className="max-w-[220px]"
+            className="max-w-56"
             value={values.ticketPrice === '' ? NaN : Number(values.ticketPrice)}
             onChange={(n) => set('ticketPrice', Number.isNaN(n) ? '' : String(n))}
           />

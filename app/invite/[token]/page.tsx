@@ -22,7 +22,7 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
 
   if (!valid || !inviter || (invite.kind === 'event' && !event)) {
     return (
-      <main className="mx-auto max-w-[720px] px-4 pt-8 pb-16 md:px-6">
+      <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 md:px-6">
         <h1>Invite not found</h1>
         <p className={muted}>This invite link has expired or no longer exists.</p>
         <Link href="/" variant="default">
@@ -36,7 +36,7 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
   const firstDate = event?.date?.toISOString() ?? event?.instances?.find((i) => i.date)?.date;
 
   return (
-    <main className="mx-auto max-w-[720px] px-4 pt-8 pb-16 text-center md:px-6 [&>*+*]:mt-3 [&>img]:mx-auto">
+    <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 text-center md:px-6 [&>*+*]:mt-3 [&>img]:mx-auto">
       <img src="/disco-ball.svg" alt="" width={72} height={72} />
       {invite.kind === 'friend' ? (
         <h1>{inviter.name} wants to be friends on PartyHub</h1>

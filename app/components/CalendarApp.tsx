@@ -27,17 +27,17 @@ interface Prefs {
   cities: City[];
 }
 
-const BADGE = 'ml-1.5 inline-block rounded-full bg-accent px-[7px] text-xs font-bold text-ink';
-const ICON = 'hidden text-[0.8rem] md:inline';
+const BADGE = 'ml-1.5 inline-block rounded-full bg-accent px-1.5 text-xs font-bold text-ink';
+const ICON = 'hidden text-xs md:inline';
 
 function chipClass(o: Occurrence, signedIn: boolean) {
   const status = signedIn ? (o.status ?? 'none') : 'public';
   return cx(
-    'flex w-full cursor-pointer items-center gap-1 overflow-hidden rounded-[5px] border border-(--chip) px-[3px] py-px text-left text-[0.68rem] text-white data-hovered:brightness-115 outline-none data-focus-visible:outline-2 data-focus-visible:outline-white md:px-[5px] md:py-0.5 md:text-[0.8rem]',
+    'flex w-full cursor-pointer items-center gap-1 overflow-hidden rounded-sm border border-(--chip) px-1 py-px text-left text-xs text-white data-hovered:brightness-115 outline-none data-focus-visible:outline-2 data-focus-visible:outline-white md:px-1.5 md:py-0.5',
     status === 'maybe' && 'bg-[repeating-linear-gradient(135deg,var(--chip)_0_6px,color-mix(in_srgb,var(--chip)_70%,black)_6px_12px)]',
     (status === 'none' || status === 'not_going') && 'border-dashed bg-transparent text-white/65',
     (status === 'going' || status === 'public') && 'bg-(--chip)',
-    o.featured && 'shadow-[0_0_0_1px_var(--color-warning)]',
+    o.featured && 'ring-1 ring-warning',
   );
 }
 
@@ -60,8 +60,8 @@ export function needsTicket(o: Occurrence) {
 }
 
 export function TicketIcon({ o }: { o: Occurrence }) {
-  if (o.ticket?.has) return <span className="text-[0.8rem]" title="You have a ticket">🎟️</span>;
-  if (needsTicket(o)) return <span className="text-[0.8rem]" title="You still need a ticket">⚠️</span>;
+  if (o.ticket?.has) return <span className="text-xs" title="You have a ticket">🎟️</span>;
+  if (needsTicket(o)) return <span className="text-xs" title="You still need a ticket">⚠️</span>;
   return null;
 }
 
@@ -171,7 +171,7 @@ export default function CalendarApp({
               ‹
             </Button>
           )}
-          <h1 className="mx-2 mb-0 min-w-[9ch] text-center text-[1.3rem] md:text-[1.8rem]">{formatMonth(month)}</h1>
+          <h1 className="mx-2 mb-0 min-w-24 text-center text-xl md:min-w-36 md:text-3xl">{formatMonth(month)}</h1>
           <Link variant="default" href={`/?m=${addMonths(month, 1)}`} aria-label="Next month">
             ›
           </Link>
@@ -248,7 +248,7 @@ export default function CalendarApp({
               key={day}
               role="gridcell"
               className={cx(
-                'min-h-[84px] min-w-0 border-r border-b border-line p-0.5 md:min-h-[140px] md:p-1',
+                'min-h-20 min-w-0 border-r border-b border-line p-0.5 md:min-h-36 md:p-1',
                 outside && 'bg-black/12',
                 day === today && 'bg-today',
               )}
@@ -258,12 +258,12 @@ export default function CalendarApp({
                 className={cx(
                   'mb-1 inline-block px-1 text-sm',
                   outside && 'opacity-40',
-                  day === today && 'min-w-[1.7em] rounded-full bg-warning text-center text-ink',
+                  day === today && 'min-w-6 rounded-full bg-warning text-center text-ink',
                 )}
               >
                 {Number(day.slice(8))}
               </div>
-              <ul className="flex list-none flex-col gap-[3px]">
+              <ul className="flex list-none flex-col gap-1">
                 {items.map((o) => (
                   <li key={o.key} title={[o.title, o.city].filter(Boolean).join(' · ')}>
                     <AriaButton

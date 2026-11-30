@@ -37,7 +37,7 @@ export const stack = 'flex flex-col gap-3';
 export const inlineForm = 'flex flex-col items-stretch gap-2 md:flex-row md:items-center';
 export const list = 'list-none [&>li]:flex [&>li]:items-center [&>li]:justify-between [&>li]:gap-3 [&>li]:border-b [&>li]:border-white/5 [&>li]:py-2 [&>li:last-child]:border-b-0';
 export const chips = 'flex flex-wrap items-center gap-1.5';
-export const friendPicker = 'grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2';
+export const friendPicker = 'grid grid-cols-2 sm:grid-cols-3 gap-2';
 
 const CHIP_BASE = 'relative rounded-full border px-2.5 py-0.5 text-sm text-white no-underline';
 export function chip({ vibe, active, interactive = true }: { vibe?: Vibe; active?: boolean; interactive?: boolean } = {}) {

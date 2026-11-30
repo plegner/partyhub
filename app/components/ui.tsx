@@ -66,7 +66,7 @@ const hintClass = 'text-sm text-white/65';
 const errorClass = 'text-sm text-danger';
 const fieldClass = 'flex min-w-0 flex-col gap-1';
 const popoverClass =
-  'min-w-(--trigger-width) overflow-auto rounded-[10px] border border-line bg-surface p-1 text-white shadow-[0_10px_30px_rgb(0_0_0/0.4)] outline-none';
+  'min-w-(--trigger-width) overflow-auto rounded-lg border border-line bg-surface p-1 text-white shadow-xl outline-none';
 const itemClass =
   'flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 outline-none data-focused:bg-surface-hover data-hovered:bg-surface-hover';
 
@@ -139,17 +139,17 @@ export function Modal({
       onOpenChange={(open) => !open && onClose()}
       isDismissable={dismissable}
       isKeyboardDismissDisabled={!dismissable}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(5_5_10/0.7)] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
     >
       <AriaModal
         className={cx(
-          'max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[14px] border border-line bg-surface text-white shadow-[0_20px_60px_rgb(0_0_0/0.5)] outline-none',
-          wide ? 'w-[min(680px,100%)]' : 'w-[min(520px,100%)]',
+          'max-h-full overflow-y-auto rounded-xl border border-line bg-surface text-white shadow-2xl outline-none',
+          wide ? 'w-full max-w-2xl' : 'w-full max-w-lg',
         )}
       >
         <Dialog className="relative p-5 outline-none" aria-label={label}>
           {title !== undefined && (
-            <Heading slot="title" className="mb-3 pr-10 text-[2rem] font-bold">
+            <Heading slot="title" className="mb-3 pr-10 text-3xl font-bold">
               {title}
             </Heading>
           )}
@@ -157,7 +157,7 @@ export function Modal({
             <AriaButton
               onPress={onClose}
               aria-label="Close"
-              className="absolute top-4 right-4 cursor-pointer rounded-md px-1 text-[1.8rem] leading-none text-white outline-none data-focus-visible:outline-2 data-focus-visible:outline-accent data-hovered:bg-surface-hover"
+              className="absolute top-4 right-4 cursor-pointer rounded-md px-1 text-3xl leading-none text-white outline-none data-focus-visible:outline-2 data-focus-visible:outline-accent data-hovered:bg-surface-hover"
             >
               ×
             </AriaButton>
@@ -258,7 +258,7 @@ export function Checkbox({ children, className, ...props }: Omit<AriaCheckboxPro
     <AriaCheckbox {...props} className={cx('group inline-flex cursor-pointer items-center gap-2 data-disabled:cursor-default data-disabled:opacity-60', className)}>
       <span
         aria-hidden
-        className="flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border-2 border-white/50 text-[12px] leading-none font-bold text-ink group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-accent group-data-hovered:border-white/80 group-data-selected:border-accent group-data-selected:bg-accent group-data-invalid:border-danger"
+        className="flex size-4.5 shrink-0 items-center justify-center rounded-sm border-2 border-white/50 text-xs leading-none font-bold text-ink group-data-focus-visible:outline-2 group-data-focus-visible:outline-offset-2 group-data-focus-visible:outline-accent group-data-hovered:border-white/80 group-data-selected:border-accent group-data-selected:bg-accent group-data-invalid:border-danger"
       >
         <span className="hidden group-data-selected:inline">✓</span>
       </span>
@@ -340,8 +340,8 @@ function OptionItem({ option, check }: { option: Option; check: 'radio' | 'check
       <span
         aria-hidden
         className={cx(
-          'mt-[3px] flex size-4 shrink-0 items-center justify-center border-2 border-white/50 text-[11px] leading-none font-bold text-ink group-data-selected:border-accent group-data-selected:bg-accent',
-          check === 'radio' ? 'rounded-full' : 'rounded-[4px]',
+          'mt-1 flex size-4 shrink-0 items-center justify-center border-2 border-white/50 text-xs leading-none font-bold text-ink group-data-selected:border-accent group-data-selected:bg-accent',
+          check === 'radio' ? 'rounded-full' : 'rounded-sm',
         )}
       >
         <span className="hidden group-data-selected:inline">{check === 'radio' ? '' : '✓'}</span>
@@ -415,7 +415,7 @@ export function FilterSelect<K extends string>(
       <AriaButton className={selectTriggerClass(active)}>
         {trigger} <span aria-hidden>▾</span>
       </AriaButton>
-      <Popover placement="bottom end" className={cx(popoverClass, 'min-w-[220px]')}>
+      <Popover placement="bottom end" className={cx(popoverClass, 'min-w-56')}>
         <ListBox className="flex flex-col outline-none">
           {options.map((o) => (
             <OptionItem key={o.id} option={o} check={props.multiple ? 'checkbox' : 'radio'} />
@@ -454,7 +454,7 @@ export function Tab({ className, ...props }: TabProps & { className?: string }) 
     <AriaTab
       {...props}
       className={cx(
-        'cursor-pointer border-b-2 border-transparent px-2 pt-0.5 pb-1.5 text-[1.1rem] font-bold text-white/65 outline-none data-focus-visible:outline-2 data-focus-visible:outline-accent data-hovered:text-white data-selected:border-accent data-selected:text-white',
+        'cursor-pointer border-b-2 border-transparent px-2 pt-0.5 pb-1.5 text-lg font-bold text-white/65 outline-none data-focus-visible:outline-2 data-focus-visible:outline-accent data-hovered:text-white data-selected:border-accent data-selected:text-white',
         className,
       )}
     />

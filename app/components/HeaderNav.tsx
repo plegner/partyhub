@@ -7,8 +7,8 @@ import SignInButton from './SignInButton';
 import { ADD_EVENT } from './bus';
 import { Button } from './ui';
 
-const NAV = 'flex items-center gap-3 md:gap-[18px]';
-const NAV_LINK = 'max-w-[14ch] truncate border-0 bg-transparent px-0! text-inherit opacity-85 data-hovered:bg-transparent! data-hovered:underline data-hovered:opacity-100';
+const NAV = 'flex items-center gap-3 md:gap-4';
+const NAV_LINK = 'max-w-32 truncate border-0 bg-transparent px-0! text-inherit opacity-85 data-hovered:bg-transparent! data-hovered:underline data-hovered:opacity-100';
 
 export default function HeaderNav({ userName }: { userName: string | null }) {
   const router = useRouter();

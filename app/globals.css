@@ -40,10 +40,10 @@
     @apply max-w-screen overflow-x-hidden;
   }
   body {
-    @apply bg-bg font-sans leading-[1.45] text-white antialiased;
+    @apply bg-bg font-sans leading-normal text-white antialiased;
   }
   h1 {
-    @apply mb-3 text-[2rem] font-bold;
+    @apply mb-3 text-3xl font-bold;
   }
   h2 {
     @apply mb-2 text-xl font-bold;

@@ -3,7 +3,7 @@ export const metadata = { title: 'Terms and conditions · PartyHub' };
 // TODO: replace with the real terms before launch.
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-[720px] px-4 pt-8 pb-16 md:px-6 [&>*+*]:mt-3">
+    <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 md:px-6 [&>*+*]:mt-3">
       <h1>Terms and conditions</h1>
       <p className="text-white/65">Placeholder: these terms have not been written yet.</p>
       <h2>Using PartyHub</h2>
