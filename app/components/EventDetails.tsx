@@ -1,21 +1,24 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import Link from 'next/link';
 import { clearResponse, deleteEvent, respond } from '@/app/actions/events';
 import { formatDateTime, formatTime, dayKey } from '@/lib/time';
 import type { Occurrence, RsvpStatus } from '@/lib/types';
 import Modal from './Modal';
 import InvitePanel from './InvitePanel';
+import SignInButton from './SignInButton';
 
 const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
 
 function when(o: Occurrence) {
-  const start = formatDateTime(o.start, o.allDay);
+  const tz = o.timeZone;
+  const start = formatDateTime(o.start, o.allDay, tz);
   if (!o.end) return start;
-  if (o.allDay) return dayKey(new Date(o.end)) === dayKey(new Date(o.start)) ? start : `${start} – ${formatDateTime(o.end, true)}`;
+  if (o.allDay) {
+    return dayKey(new Date(o.end), tz) === dayKey(new Date(o.start), tz) ? start : `${start} – ${formatDateTime(o.end, true, tz)}`;
+  }
   const sameNight = new Date(o.end).getTime() - new Date(o.start).getTime() < 24 * 3600 * 1000;
-  return `${start} – ${sameNight ? formatTime(o.end) : formatDateTime(o.end, false)}`;
+  return `${start} – ${sameNight ? formatTime(o.end, tz) : formatDateTime(o.end, false, tz)}`;
 }
 
 export default function EventDetails({
@@ -52,12 +55,20 @@ export default function EventDetails({
     <Modal title={o.title} onClose={onClose} wide>
       <div className="event-details">
         <p className="event-when">{when(o)}</p>
-        {o.location && (
+        {(o.location || o.city) && (
           <p>
             📍{' '}
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.location)}`} target="_blank" rel="noopener noreferrer">
-              {o.location}
-            </a>
+            {o.location ? (
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([o.location, o.city].filter(Boolean).join(', '))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {o.location}
+              </a>
+            ) : null}
+            {o.location && o.city ? ', ' : ''}
+            {o.city}
           </p>
         )}
         <div className="chips">
@@ -132,7 +143,7 @@ export default function EventDetails({
           </section>
         ) : (
           <p className="panel">
-            <Link href="/login">Sign in</Link> to respond to this event.
+            <SignInButton className="link-button" label="Sign in" /> to respond to this event.
           </p>
         )}
 

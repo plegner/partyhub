@@ -4,11 +4,11 @@ import { useState, useTransition } from 'react';
 import { removeFriend } from '@/app/actions/social';
 import type { PublicUser } from '@/lib/types';
 
-export default function FriendList({ friends }: { friends: PublicUser[] }) {
+export default function FriendList({ friends, onChange }: { friends: PublicUser[]; onChange: () => void }) {
   const [confirm, setConfirm] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  if (!friends.length) return <p className="muted">No friends yet. Send someone an invite link above.</p>;
+  if (!friends.length) return <p className="muted">No friends yet. Create an invite link above and send it to someone.</p>;
 
   return (
     <ul className="list">
@@ -21,7 +21,13 @@ export default function FriendList({ friends }: { friends: PublicUser[] }) {
                 type="button"
                 className="button danger small"
                 disabled={pending}
-                onClick={() => startTransition(async () => void (await removeFriend(f.id)))}
+                onClick={() =>
+                  startTransition(async () => {
+                    await removeFriend(f.id);
+                    setConfirm(null);
+                    onChange();
+                  })
+                }
               >
                 Remove
               </button>

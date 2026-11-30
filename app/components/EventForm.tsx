@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { createEvent, updateEvent, type EventInput } from '@/app/actions/events';
 import { dayKey, timeKey } from '@/lib/time';
-import { VIBES, type Occurrence } from '@/lib/types';
+import { CITIES, CITY_NAMES, VIBES, type Occurrence } from '@/lib/types';
 import Modal from './Modal';
 
 export type EventFormState = { mode: 'create'; date: string } | { mode: 'edit'; occurrence: Occurrence };
@@ -15,6 +15,7 @@ function initialValues(state: EventFormState): EventInput {
       title: '',
       description: '',
       location: '',
+      city: 'London',
       link: '',
       vibes: [],
       date: state.date,
@@ -27,18 +28,20 @@ function initialValues(state: EventFormState): EventInput {
     };
   }
   const o = state.occurrence;
+  const tz = o.timeZone;
   const start = new Date(o.start);
   const end = o.end ? new Date(o.end) : undefined;
   return {
     title: o.title,
     description: o.rawDescription ?? '',
     location: o.location,
+    city: o.city ?? 'London',
     link: o.link,
     vibes: o.vibes,
-    date: dayKey(start),
-    time: o.allDay ? '' : timeKey(start),
-    endDate: end ? dayKey(end) : '',
-    endTime: end && !o.allDay ? timeKey(end) : '',
+    date: dayKey(start, tz),
+    time: o.allDay ? '' : timeKey(start, tz),
+    endDate: end ? dayKey(end, tz) : '',
+    endTime: end && !o.allDay ? timeKey(end, tz) : '',
     allDay: o.allDay,
     ticketed: o.ticketed,
     private: o.private,
@@ -77,6 +80,24 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
 
         <div className="row">
           <label>
+            City
+            <select required value={values.city} onChange={(e) => set('city', e.target.value)}>
+              {CITY_NAMES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="grow">
+            Location
+            <input maxLength={300} placeholder="Venue or address" value={values.location} onChange={(e) => set('location', e.target.value)} />
+          </label>
+        </div>
+        <p className="muted small">Times are local to {values.city} ({CITIES[values.city as keyof typeof CITIES] ?? ''}).</p>
+
+        <div className="row">
+          <label>
             Date
             <input type="date" required value={values.date} onChange={(e) => set('date', e.target.value)} />
           </label>
@@ -105,10 +126,6 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
           )}
         </div>
 
-        <label>
-          Location
-          <input maxLength={300} value={values.location} onChange={(e) => set('location', e.target.value)} />
-        </label>
 
         <label>
           Link

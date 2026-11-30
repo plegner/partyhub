@@ -7,11 +7,13 @@ export default function Modal({
   onClose,
   children,
   wide,
+  dismissable = true,
 }: {
   title: React.ReactNode;
   onClose: () => void;
   children: React.ReactNode;
   wide?: boolean;
+  dismissable?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -27,18 +29,20 @@ export default function Modal({
       className={`modal${wide ? ' wide' : ''}`}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        if (dismissable) onClose();
       }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose();
+        if (dismissable && e.target === ref.current) onClose();
       }}
     >
       <div className="modal-body">
         <div className="modal-header">
           <h2>{title}</h2>
-          <button type="button" className="icon-button" onClick={onClose} aria-label="Close">
-            ×
-          </button>
+          {dismissable && (
+            <button type="button" className="icon-button" onClick={onClose} aria-label="Close">
+              ×
+            </button>
+          )}
         </div>
         {children}
       </div>

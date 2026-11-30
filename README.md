@@ -6,8 +6,11 @@ address, username or password is stored. New users just pick a display name.
 
 ## Features
 
-- **Calendar**: month view of everything you're going to or might go to. Toggles reveal invitations you're not going
-  to (with a badge for unanswered ones) and other public events. Filter by text (title, description, tags) or by vibe.
+- **Calendar**: month view of everything you're going to or might go to. A view menu switches between "Events I'm
+  going to" (default), "Also declined events" (adds invitations and your own events you're not going to, with a badge
+  for unanswered invitations) and "All public events". Filter by text (title, description, tags), city and vibe.
+- **Cities**: every event has a city (London, Manchester, Berlin, Sydney). Times are entered and shown in the city's
+  own timezone, so a 22:00 party in Sydney shows as 22:00.
 - **Tickets**: when you respond you can record ticket details. The calendar shows 🎟️ when you have a ticket and ⚠️
   when a ticketed event still needs one.
 - **Events**: add one-off events in a popup (separate date and time fields, optional end, all-day, ticketed,
@@ -21,8 +24,10 @@ address, username or password is stored. New users just pick a display name.
 
 ## Accounts and passkeys
 
-Signing up asks only for a name, then the browser creates a discoverable passkey. Signing in is a single "Sign in
-with your passkey" button: the device shows the PartyHub passkeys it has and the chosen one identifies the account.
+There is no login page. The header's "Sign in" button asks the browser for a PartyHub passkey; the chosen one
+identifies the account. If none is used (a new user, or the prompt was dismissed), a popup offers to create an account,
+which creates a discoverable passkey. A new user then picks a display name and accepts the terms and conditions before
+they can use the app. Friends, groups and account settings open in a modal from the header.
 Synced passkeys (iCloud Keychain, Google Password Manager, 1Password…) follow the user to their other devices, and
 extra devices can be added from the Account page. With no email there is no account recovery: losing every passkey
 means losing the account.
@@ -48,11 +53,12 @@ HTTPS, and `APP_URL` should be set to its public URL (passkeys are bound to that
 | `AUTH_SECRET`          | Random string of 32+ characters used to sign session cookies                  |
 | `APP_URL`              | Public URL, used for passkeys, invite links and the calendar feed             |
 | `WEBAUTHN_RP_ID`       | Optional passkey relying-party id (defaults to the `APP_URL` hostname)         |
-| `NEXT_PUBLIC_TIMEZONE` | Timezone in which event times are shown and entered (default `Europe/London`) |
+| `NEXT_PUBLIC_TIMEZONE` | Timezone for "today", the month grid and events without a city (default `Europe/London`) |
 
 ## Data model
 
-Events live in the `events` collection:
+Events live in the `events` collection (`city` is one of the cities in `lib/types.ts`; add more there with their
+timezone):
 
 ```ts
 type Vibe = 'gay' | 'mixed' | 'festival' | 'techno';
@@ -61,6 +67,7 @@ interface Event {
   title: string;
   description: string; // markdown or html (sanitised before display)
   location: string;
+  city?: 'London' | 'Manchester' | 'Berlin' | 'Sydney';
   link: string;
   vibes: Vibe[];
   date?: Date; // empty when using instances

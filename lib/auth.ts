@@ -4,6 +4,7 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { SignJWT, jwtVerify, type JWTPayload } from 'jose';
 import { getDb } from './db';
+import type { UserDoc } from './types';
 
 const SESSION_COOKIE = 'ph_session';
 const CHALLENGE_COOKIE = 'ph_webauthn';
@@ -45,16 +46,27 @@ export async function clearSession() {
   (await cookies()).delete(SESSION_COOKIE);
 }
 
-export const getCurrentUser = cache(async () => {
+/** The signed-in user, including one who hasn't finished sign-up (name + terms) yet. */
+export const getSessionUser = cache(async () => {
   const payload = await verify((await cookies()).get(SESSION_COOKIE)?.value);
   if (!payload?.sub) return null;
   const { users } = await getDb();
   return users.findOne({ _id: payload.sub });
 });
 
-export async function requireUser(next?: string) {
+export function isOnboarded(user: UserDoc) {
+  return !!user.name && !!user.termsAcceptedAt;
+}
+
+/** The signed-in user, only once they have a name and accepted the terms. Everything except finishing sign-up uses this. */
+export const getCurrentUser = cache(async () => {
+  const user = await getSessionUser();
+  return user && isOnboarded(user) ? user : null;
+});
+
+export async function requireUser() {
   const user = await getCurrentUser();
-  if (!user) redirect(next ? `/login?next=${encodeURIComponent(next)}` : '/login');
+  if (!user) redirect('/');
   return user;
 }
 
@@ -64,7 +76,6 @@ export interface ChallengeState extends JWTPayload {
   challenge: string;
   mode: 'register' | 'login' | 'add';
   userId?: string;
-  name?: string;
 }
 
 export async function setChallenge(state: ChallengeState) {
@@ -93,8 +104,4 @@ export async function getOrigin(): Promise<string> {
 export async function getRelyingParty() {
   const origin = await getOrigin();
   return { origin, rpID: process.env.WEBAUTHN_RP_ID || new URL(origin).hostname, rpName: 'PartyHub' };
-}
-
-export function safeNext(next: string | undefined | null) {
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
 }

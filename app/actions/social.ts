@@ -44,7 +44,7 @@ export async function removeFriend(friendId: string): Promise<Result> {
   const { friendships, groups } = await getDb();
   await friendships.deleteOne({ pair: pairKey(user._id, String(friendId)) });
   await groups.updateMany({ owner: user._id }, { $pull: { members: String(friendId) } });
-  revalidatePath('/friends');
+  revalidatePath('/');
   return { ok: true, data: null };
 }
 
@@ -68,7 +68,7 @@ export async function createGroup(name: string, memberIds: string[]): Promise<Re
     members: await onlyFriends(user._id, memberIds),
     createdAt: new Date(),
   });
-  revalidatePath('/friends');
+  revalidatePath('/');
   return { ok: true, data: { id: String(insertedId) } };
 }
 
@@ -84,7 +84,7 @@ export async function updateGroup(groupId: string, name: string, memberIds: stri
     { $set: { name: clean, members: await onlyFriends(user._id, memberIds) } },
   );
   if (!res.matchedCount) return { ok: false, error: 'Group not found.' };
-  revalidatePath('/friends');
+  revalidatePath('/');
   return { ok: true, data: null };
 }
 
@@ -94,7 +94,7 @@ export async function deleteGroup(groupId: string): Promise<Result> {
   if (!ObjectId.isValid(groupId)) return { ok: false, error: 'Group not found.' };
   const { groups } = await getDb();
   await groups.deleteOne({ _id: new ObjectId(groupId), owner: user._id });
-  revalidatePath('/friends');
+  revalidatePath('/');
   return { ok: true, data: null };
 }
 
@@ -194,8 +194,8 @@ export async function acceptInvite(inviteId: string): Promise<Result<{ redirect:
       { $setOnInsert: { pair: pairKey(invite.from, user._id), users: [invite.from, user._id], createdAt: new Date() } },
       { upsert: true },
     );
-    revalidatePath('/friends');
-    return { ok: true, data: { redirect: '/friends' } };
+    revalidatePath('/');
+    return { ok: true, data: { redirect: '/?panel=friends' } };
   }
 
   const event = invite.eventId ? await events.findOne({ _id: invite.eventId }) : null;

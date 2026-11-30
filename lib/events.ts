@@ -3,8 +3,8 @@ import { ObjectId, type Filter } from 'mongodb';
 import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 import { getDb } from './db';
-import { isDateString, zonedToUtc } from './time';
-import type { EventDoc, Occurrence, RsvpDoc, UserDoc } from './types';
+import { TIMEZONE, isDateString, zonedToUtc } from './time';
+import { cityTimeZone, isCity, type EventDoc, type Occurrence, type RsvpDoc, type UserDoc } from './types';
 
 const SANITIZE: sanitizeHtml.IOptions = {
   allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img'],
@@ -33,8 +33,8 @@ export function safeLink(link: string | undefined) {
 }
 
 /** Parses an instance date: "YYYY-MM-DD" means an all-day occurrence, anything else is parsed as a timestamp. */
-function parseInstanceDate(date: string): { start: Date; allDay?: boolean } | null {
-  if (isDateString(date)) return { start: zonedToUtc(date), allDay: true };
+function parseInstanceDate(date: string, tz: string): { start: Date; allDay?: boolean } | null {
+  if (isDateString(date)) return { start: zonedToUtc(date, '00:00', tz), allDay: true };
   const t = Date.parse(date);
   return Number.isNaN(t) ? null : { start: new Date(t) };
 }
@@ -70,6 +70,10 @@ interface ExpandOptions {
   to?: Date;
 }
 
+export function eventTimeZone(event: EventDoc) {
+  return cityTimeZone(event.city, TIMEZONE);
+}
+
 /** Expands an event into its concrete occurrences (one for single events, one per instance for recurring ones). */
 export function expandEvent(event: EventDoc, { from, to }: ExpandOptions = {}) {
   const out: Array<{
@@ -89,7 +93,7 @@ export function expandEvent(event: EventDoc, { from, to }: ExpandOptions = {}) {
     const duration = event.date && event.endDate ? event.endDate.getTime() - event.date.getTime() : undefined;
     for (const inst of event.instances) {
       if (!inst.date) continue;
-      const parsed = parseInstanceDate(inst.date);
+      const parsed = parseInstanceDate(inst.date, eventTimeZone(event));
       if (!parsed) continue;
       const allDay = parsed.allDay ?? !!event.allDay;
       const end = duration && duration > 0 ? new Date(parsed.start.getTime() + duration) : undefined;
@@ -171,6 +175,8 @@ export async function loadOccurrences(user: UserDoc | null, from: Date, to: Date
         descriptionHtml: desc.html,
         descriptionText: desc.text,
         location: occ.location ?? '',
+        ...(isCity(event.city) ? { city: event.city } : {}),
+        timeZone: eventTimeZone(event),
         link: safeLink(occ.link),
         vibes: event.vibes ?? [],
         start: occ.start.toISOString(),

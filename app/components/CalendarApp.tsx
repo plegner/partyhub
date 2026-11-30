@@ -3,16 +3,27 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { addMonths, currentMonth, formatMonth, formatTime, occurrenceDays } from '@/lib/time';
-import { VIBES, type Occurrence, type Vibe } from '@/lib/types';
+import { CITY_NAMES, VIBES, type City, type Occurrence, type Vibe } from '@/lib/types';
+import Dropdown, { MultiSelect } from './Dropdown';
 import EventDetails from './EventDetails';
 import EventForm, { type EventFormState } from './EventForm';
+import { ADD_EVENT } from './bus';
+import SignInButton from './SignInButton';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const PREFS_KEY = 'partyhub.calendar.prefs';
+const PREFS_KEY = 'partyhub.calendar.prefs.v2';
+
+/** Which events the calendar shows: each option includes the ones before it. */
+type View = 'going' | 'declined' | 'all';
+const VIEWS: Array<{ value: View; label: string; hint: string }> = [
+  { value: 'going', label: "Events I'm going to", hint: 'Going and maybe' },
+  { value: 'declined', label: 'Also declined events', hint: "Plus invitations and your own events you're not going to" },
+  { value: 'all', label: 'All public events', hint: 'Everything you can see' },
+];
 
 interface Prefs {
-  showInvited: boolean;
-  showPublic: boolean;
+  view: View;
+  cities: City[];
 }
 
 export function needsTicket(o: Occurrence) {
@@ -32,6 +43,7 @@ export default function CalendarApp({
   occurrences,
   signedIn,
   openEventId,
+  openNew,
 }: {
   month: string;
   days: string[];
@@ -39,23 +51,37 @@ export default function CalendarApp({
   occurrences: Occurrence[];
   signedIn: boolean;
   openEventId?: string;
+  openNew?: boolean;
 }) {
   const [query, setQuery] = useState('');
   const [vibes, setVibes] = useState<Vibe[]>([]);
-  const [prefs, setPrefs] = useState<Prefs>({ showInvited: false, showPublic: false });
+  const [prefs, setPrefs] = useState<Prefs>({ view: 'going', cities: [] });
   const [selectedKey, setSelectedKey] = useState<string | null>(
     () => (openEventId && occurrences.find((o) => o.eventId === openEventId)?.key) || null,
   );
-  const [form, setForm] = useState<EventFormState | null>(null);
+  const [form, setForm] = useState<EventFormState | null>(() =>
+    openNew && signedIn ? { mode: 'create', date: today } : null,
+  );
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(PREFS_KEY) ?? 'null');
-      if (saved) setPrefs({ showInvited: !!saved.showInvited, showPublic: !!saved.showPublic });
+      if (saved) {
+        setPrefs({
+          view: VIEWS.some((v) => v.value === saved.view) ? saved.view : 'going',
+          cities: Array.isArray(saved.cities) ? saved.cities.filter((c: string) => CITY_NAMES.includes(c as City)) : [],
+        });
+      }
     } catch {
       /* storage unavailable */
     }
   }, []);
+
+  useEffect(() => {
+    const open = () => setForm({ mode: 'create', date: today });
+    window.addEventListener(ADD_EVENT, open);
+    return () => window.removeEventListener(ADD_EVENT, open);
+  }, [today]);
 
   function updatePrefs(next: Prefs) {
     setPrefs(next);
@@ -75,9 +101,10 @@ export default function CalendarApp({
     const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
     return occurrences.filter((o) => {
       if (signedIn && o.status !== 'going' && o.status !== 'maybe') {
-        const invitedOrOwn = o.invited || o.isOwner;
-        if (invitedOrOwn ? !prefs.showInvited : !prefs.showPublic) return false;
+        if (prefs.view === 'going') return false;
+        if (prefs.view === 'declined' && !o.invited && !o.isOwner) return false;
       }
+      if (prefs.cities.length && !(o.city && prefs.cities.includes(o.city))) return false;
       if (vibes.length && !vibes.some((v) => o.vibes.includes(v))) return false;
       if (terms.length) {
         const haystack = `${o.title} ${o.descriptionText} ${o.vibes.join(' ')}`.toLowerCase();
@@ -90,7 +117,7 @@ export default function CalendarApp({
   const byDay = useMemo(() => {
     const map = new Map<string, Occurrence[]>();
     for (const o of visible) {
-      for (const d of occurrenceDays(o.start, o.end, o.allDay)) {
+      for (const d of occurrenceDays(o.start, o.end, o.allDay, o.timeZone)) {
         if (!map.has(d)) map.set(d, []);
         map.get(d)!.push(o);
       }
@@ -100,6 +127,7 @@ export default function CalendarApp({
 
   const selected = selectedKey ? occurrences.find((o) => o.key === selectedKey) : undefined;
   const isCurrent = month === currentMonth();
+  const view = VIEWS.find((v) => v.value === prefs.view)!;
 
   return (
     <div className="calendar-app">
@@ -118,57 +146,55 @@ export default function CalendarApp({
             </Link>
           )}
         </div>
-        {signedIn && (
-          <button type="button" className="button primary" onClick={() => setForm({ mode: 'create', date: today })}>
-            + Add event
-          </button>
-        )}
-      </div>
 
-      <div className="filters">
-        <input
-          type="search"
-          className="search"
-          placeholder="Filter by title, description or tag…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <div className="chips" role="group" aria-label="Filter by vibe">
-          {VIBES.map((v) => (
-            <button
-              key={v}
-              type="button"
-              className={`chip vibe-${v}${vibes.includes(v) ? ' active' : ''}`}
-              aria-pressed={vibes.includes(v)}
-              onClick={() => setVibes(vibes.includes(v) ? vibes.filter((x) => x !== v) : [...vibes, v])}
+        <div className="filters">
+          <input
+            type="search"
+            className="search"
+            placeholder="Search title, description, tag…"
+            aria-label="Search events"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <MultiSelect
+            allLabel="All cities"
+            options={CITY_NAMES}
+            selected={prefs.cities}
+            onChange={(cities) => updatePrefs({ ...prefs, cities })}
+          />
+          <MultiSelect allLabel="All vibes" options={VIBES} selected={vibes} onChange={setVibes} render={(v) => `#${v}`} />
+          {signedIn && (
+            <Dropdown
+              active={prefs.view !== 'going'}
+              label={
+                <>
+                  {view.label}
+                  {pendingInvites > 0 && (
+                    <span className="badge" title="Invitations you haven't answered">
+                      {pendingInvites}
+                    </span>
+                  )}
+                </>
+              }
             >
-              #{v}
-            </button>
-          ))}
+              {VIEWS.map((v) => (
+                <label key={v.value} className="radio">
+                  <input
+                    type="radio"
+                    name="calendar-view"
+                    checked={prefs.view === v.value}
+                    onChange={() => updatePrefs({ ...prefs, view: v.value })}
+                  />
+                  <span>
+                    {v.label}
+                    {v.value === 'declined' && pendingInvites > 0 && <span className="badge">{pendingInvites}</span>}
+                    <span className="small muted block">{v.hint}</span>
+                  </span>
+                </label>
+              ))}
+            </Dropdown>
+          )}
         </div>
-        {signedIn && (
-          <div className="toggles">
-            <label className="toggle">
-              <input
-                type="checkbox"
-                checked={prefs.showInvited}
-                onChange={(e) => updatePrefs({ ...prefs, showInvited: e.target.checked })}
-              />
-              <span>
-                Invitations I&apos;m not going to
-                {pendingInvites > 0 && <span className="badge" title="Invitations you haven't answered">{pendingInvites}</span>}
-              </span>
-            </label>
-            <label className="toggle">
-              <input
-                type="checkbox"
-                checked={prefs.showPublic}
-                onChange={(e) => updatePrefs({ ...prefs, showPublic: e.target.checked })}
-              />
-              <span>Other public events</span>
-            </label>
-          </div>
-        )}
       </div>
 
       <div className="month-grid" role="grid" aria-label={formatMonth(month)}>
@@ -195,9 +221,9 @@ export default function CalendarApp({
                       type="button"
                       className={`event-chip vibe-${o.vibes[0] ?? 'none'} status-${signedIn ? (o.status ?? 'none') : 'public'}${o.featured ? ' featured' : ''}`}
                       onClick={() => setSelectedKey(o.key)}
-                      title={o.title}
+                      title={[o.title, o.city].filter(Boolean).join(' · ')}
                     >
-                      {!o.allDay && <span className="event-time">{formatTime(o.start)}</span>}
+                      {!o.allDay && <span className="event-time">{formatTime(o.start, o.timeZone)}</span>}
                       <span className="event-title">{o.title}</span>
                       <span className="event-icons">
                         {o.featured && <span className="icon" title="Featured">★</span>}
@@ -222,13 +248,14 @@ export default function CalendarApp({
             <span>? maybe</span>
             <span>★ featured</span>
             <span>🔒 private</span>
-            <span>Double-click a day to add an event.</span>
+            <span>Times are local to each event&apos;s city. Double-click a day to add an event.</span>
           </>
         ) : (
           <>
             <span>★ featured</span>
+            <span>Times are local to each event&apos;s city.</span>
             <span>
-              <Link href="/login">Sign in</Link> to RSVP and see events your friends invite you to.
+              <SignInButton className="link-button" label="Sign in" /> to RSVP and see events your friends invite you to.
             </span>
           </>
         )}

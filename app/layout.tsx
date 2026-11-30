@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { Ubuntu } from 'next/font/google';
-import { getCurrentUser } from '@/lib/auth';
+import { getSessionUser, isOnboarded } from '@/lib/auth';
+import HeaderNav from './components/HeaderNav';
+import Onboarding from './components/Onboarding';
 import './globals.css';
 
 const ubuntu = Ubuntu({
@@ -12,12 +15,13 @@ const ubuntu = Ubuntu({
 
 export const metadata: Metadata = {
   title: 'PartyHub',
-  description: 'Calendar of LGBTQ+ friendly and techno events in London and the UK.',
+  description: 'Calendar of LGBTQ+ friendly and techno events.',
   icons: { icon: '/disco-ball.svg' },
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const user = await getCurrentUser();
+  const user = await getSessionUser();
+  const member = user && isOnboarded(user) ? user : null;
   return (
     <html lang="en-GB">
       <body className={ubuntu.variable}>
@@ -26,23 +30,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <img src="/disco-ball.svg" alt="" width={36} height={36} />
             <span>PartyHub</span>
           </Link>
-          <nav>
-            {user ? (
-              <>
-                <Link href="/">Calendar</Link>
-                <Link href="/friends">Friends</Link>
-                <Link href="/account">
-                  {user.name}
-                </Link>
-              </>
-            ) : (
-              <Link href="/login" className="button primary small">
-                Sign in
-              </Link>
-            )}
-          </nav>
+          <Suspense>
+            <HeaderNav userName={member?.name ?? null} />
+          </Suspense>
         </header>
         {children}
+        {user && !member && <Onboarding name={user.name} />}
       </body>
     </html>
   );

@@ -12,10 +12,12 @@ import {
   type PublicKeyCredentialRequestOptionsJSON,
   type RegistrationResponseJSON,
 } from '@simplewebauthn/server';
+import { revalidatePath } from 'next/cache';
 import { getDb } from '@/lib/db';
 import {
   clearSession,
   getCurrentUser,
+  getSessionUser,
   getRelyingParty,
   setChallenge,
   setSession,
@@ -66,25 +68,28 @@ export async function finishLogin(response: AuthenticationResponseJSON): Promise
     return { ok: false, error: `Passkey could not be verified: ${(err as Error).message}` };
   }
   await setSession(key.userId);
+  revalidatePath('/', 'layout');
   return { ok: true, data: null };
 }
 
-/** Creates a new account: the user only picks a display name, and their device creates a passkey. */
-export async function beginRegistration(rawName: string): Promise<Result<PublicKeyCredentialCreationOptionsJSON>> {
-  const name = String(rawName ?? '').trim().slice(0, 60);
-  if (!name) return { ok: false, error: 'Please tell us your name.' };
+/**
+ * Creates a new account with a fresh passkey. The name isn't known yet: the user picks it (and accepts the terms)
+ * right afterwards, and the browser is then told to update the passkey's label (see completeSignUp).
+ */
+export async function beginRegistration(): Promise<Result<PublicKeyCredentialCreationOptionsJSON>> {
   const userId = randomUUID();
   const rp = await getRelyingParty();
+  const label = `PartyHub account (${new Date().toISOString().slice(0, 10)})`;
   const options = await generateRegistrationOptions({
     rpName: rp.rpName,
     rpID: rp.rpID,
-    userName: name,
-    userDisplayName: name,
+    userName: label,
+    userDisplayName: label,
     userID: new TextEncoder().encode(userId),
     attestationType: 'none',
     authenticatorSelection: AUTH_SELECTION,
   });
-  await setChallenge({ challenge: options.challenge, mode: 'register', userId, name });
+  await setChallenge({ challenge: options.challenge, mode: 'register', userId });
   return { ok: true, data: options };
 }
 
@@ -137,7 +142,7 @@ export async function finishRegistration(response: RegistrationResponseJSON): Pr
   if (state.mode === 'register') {
     await users.insertOne({
       _id: state.userId,
-      name: state.name!,
+      name: '',
       calendarToken: randomBytes(24).toString('base64url'),
       createdAt: new Date(),
     });
@@ -153,10 +158,31 @@ export async function finishRegistration(response: RegistrationResponseJSON): Pr
     backedUp: info.credentialBackedUp,
     createdAt: new Date(),
   });
-  if (state.mode === 'register') await setSession(state.userId);
+  if (state.mode === 'register') {
+    await setSession(state.userId);
+    revalidatePath('/', 'layout');
+  }
   return { ok: true, data: null };
+}
+
+/** Finishes sign-up: sets the display name and records acceptance of the terms. */
+export async function completeSignUp(
+  rawName: string,
+  acceptTerms: boolean,
+): Promise<Result<{ userIdBase64: string; name: string; rpID: string }>> {
+  const user = await getSessionUser();
+  if (!user) return { ok: false, error: 'Please sign in first.' };
+  const name = String(rawName ?? '').trim().slice(0, 60);
+  if (!name) return { ok: false, error: 'Please tell us your name.' };
+  if (acceptTerms !== true) return { ok: false, error: 'Please accept the terms and conditions to continue.' };
+  const { users } = await getDb();
+  await users.updateOne({ _id: user._id }, { $set: { name, termsAcceptedAt: user.termsAcceptedAt ?? new Date() } });
+  revalidatePath('/', 'layout');
+  const rp = await getRelyingParty();
+  return { ok: true, data: { userIdBase64: Buffer.from(user._id).toString('base64url'), name, rpID: rp.rpID } };
 }
 
 export async function signOut() {
   await clearSession();
+  revalidatePath('/', 'layout');
 }

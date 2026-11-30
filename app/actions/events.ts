@@ -6,7 +6,7 @@ import { getCurrentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
 import { getVisibleEvent } from '@/lib/events';
 import { isDateString, isTimeString, zonedToUtc } from '@/lib/time';
-import { RSVP_STATUSES, VIBES, type Event, type RsvpStatus, type Vibe } from '@/lib/types';
+import { CITIES, RSVP_STATUSES, VIBES, isCity, type Event, type RsvpStatus, type Vibe } from '@/lib/types';
 
 type Result<T = null> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -14,9 +14,10 @@ export interface EventInput {
   title: string;
   description: string;
   location: string;
+  city: string;
   link: string;
   vibes: string[];
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD, in the city's timezone
   time: string; // HH:mm (ignored for all-day events)
   endDate: string; // optional
   endTime: string; // optional
@@ -43,11 +44,14 @@ function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' 
       return { ok: false, error: 'The link must start with http:// or https://' };
     }
   }
+  if (!isCity(input?.city)) return { ok: false, error: 'Pick a city.' };
+  const city = input.city;
+  const tz = CITIES[city];
   const vibes = [...new Set((input?.vibes ?? []).filter((v): v is Vibe => VIBES.includes(v as Vibe)))];
 
   if (!isDateString(String(input?.date ?? ''))) return { ok: false, error: 'Pick a date.' };
   if (!allDay && !isTimeString(String(input?.time ?? ''))) return { ok: false, error: 'Pick a start time.' };
-  const date = zonedToUtc(input.date, allDay ? '00:00' : input.time);
+  const date = zonedToUtc(input.date, allDay ? '00:00' : input.time, tz);
 
   let endDate: Date | undefined;
   const hasEndDate = !!input?.endDate;
@@ -56,13 +60,13 @@ function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' 
     let endDay = hasEndDate ? input.endDate : input.date;
     if (!isDateString(endDay)) return { ok: false, error: 'The end date is invalid.' };
     if (allDay) {
-      endDate = zonedToUtc(endDay); // inclusive last day
+      endDate = zonedToUtc(endDay, '00:00', tz); // inclusive last day
     } else {
       const endTime = hasEndTime ? input.endTime : input.time;
       if (!isTimeString(endTime)) return { ok: false, error: 'The end time is invalid.' };
       // A party from 22:00 to 04:00 without an end date ends the next morning.
       if (!hasEndDate && endTime <= input.time) endDay = nextDay(endDay);
-      endDate = zonedToUtc(endDay, endTime);
+      endDate = zonedToUtc(endDay, endTime, tz);
     }
     if (endDate < date) return { ok: false, error: 'The event ends before it starts.' };
   }
@@ -73,6 +77,7 @@ function validate(input: EventInput): Result<Omit<Event, 'creator' | 'featured' 
       title,
       description,
       location,
+      city,
       link,
       vibes,
       date,

@@ -3,6 +3,18 @@ import type { Binary, ObjectId } from 'mongodb';
 export type Vibe = 'gay' | 'mixed' | 'festival' | 'techno';
 export const VIBES: readonly Vibe[] = ['gay', 'mixed', 'festival', 'techno'];
 
+/** Cities events can be in, with the timezone their times are entered and shown in. */
+export const CITIES = {
+  London: 'Europe/London',
+  Manchester: 'Europe/London',
+  Berlin: 'Europe/Berlin',
+  Sydney: 'Australia/Sydney',
+} as const;
+export type City = keyof typeof CITIES;
+export const CITY_NAMES = Object.keys(CITIES) as City[];
+export const isCity = (c: unknown): c is City => typeof c === 'string' && c in CITIES;
+export const cityTimeZone = (c: string | undefined, fallback: string) => (isCity(c) ? CITIES[c] : fallback);
+
 export interface EventInstance {
   title?: string;
   description?: string;
@@ -16,6 +28,7 @@ export interface Event {
   title: string;
   description: string; // markdown or html
   location: string;
+  city?: City;
   link: string;
   vibes: Vibe[];
   date?: Date; // empty when using instances
@@ -55,7 +68,8 @@ export interface RsvpDoc {
 
 export interface UserDoc {
   _id: string; // uuid
-  name: string;
+  name: string; // empty until the user finishes sign-up
+  termsAcceptedAt?: Date;
   calendarToken: string;
   createdAt: Date;
 }
@@ -117,6 +131,8 @@ export interface Occurrence {
   descriptionHtml: string;
   descriptionText: string;
   location: string;
+  city?: City;
+  timeZone: string; // the city's timezone, used to show times
   link: string;
   vibes: Vibe[];
   start: string; // ISO

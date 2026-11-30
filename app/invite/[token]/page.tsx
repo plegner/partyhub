@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { getCurrentUser } from '@/lib/auth';
 import { getDb } from '@/lib/db';
+import { eventTimeZone } from '@/lib/events';
 import { formatDateTime } from '@/lib/time';
 import AcceptInvite from './AcceptInvite';
+import SignInButton from '@/app/components/SignInButton';
 
 export const metadata = { title: 'Invite · PartyHub' };
 
@@ -41,9 +43,9 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
         <>
           <h1>{inviter.name} invited you to {event!.title}</h1>
           {firstDate && !Number.isNaN(Date.parse(firstDate)) && (
-            <p className="event-when">{formatDateTime(new Date(firstDate).toISOString(), !!event!.allDay)}{event!.instances?.length ? ' and more dates' : ''}</p>
+            <p className="event-when">{formatDateTime(new Date(firstDate).toISOString(), !!event!.allDay, eventTimeZone(event!))}{event!.instances?.length ? ' and more dates' : ''}</p>
           )}
-          {event!.location && <p>📍 {event!.location}</p>}
+          {(event!.location || event!.city) && <p>📍 {[event!.location, event!.city].filter(Boolean).join(', ')}</p>}
         </>
       )}
       {invite.note && <blockquote className="note">“{invite.note}”</blockquote>}
@@ -59,9 +61,7 @@ export default async function InvitePage({ params }: PageProps<'/invite/[token]'
       ) : (
         <>
           <p className="muted">Sign in or create an account with a passkey to accept.</p>
-          <Link href={`/login?next=${encodeURIComponent(`/invite/${token}`)}`} className="button primary">
-            Sign in to accept
-          </Link>
+          <SignInButton className="button primary" label="Sign in to accept" />
         </>
       )}
     </main>

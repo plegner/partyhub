@@ -1,5 +1,5 @@
 import { getDb } from '@/lib/db';
-import { expandEvent, renderDescription, safeLink, visibilityFilter } from '@/lib/events';
+import { eventTimeZone, expandEvent, renderDescription, safeLink, visibilityFilter } from '@/lib/events';
 import { addDays, dayKey } from '@/lib/time';
 import type { RsvpStatus } from '@/lib/types';
 
@@ -82,8 +82,9 @@ export async function GET(_req: Request, ctx: RouteContext<'/api/calendar/[token
       lines.push(`UID:${event._id}-${occ.occurrence.replace(/[^\w-]/g, '') || 'single'}@partyhub`);
       lines.push(`DTSTAMP:${stamp}`);
       if (occ.allDay) {
-        const first = dayKey(occ.start);
-        const last = occ.end ? dayKey(occ.end) : first;
+        const tz = eventTimeZone(event);
+        const first = dayKey(occ.start, tz);
+        const last = occ.end ? dayKey(occ.end, tz) : first;
         lines.push(`DTSTART;VALUE=DATE:${dateValue(first)}`);
         lines.push(`DTEND;VALUE=DATE:${dateValue(addDays(last, 1))}`);
       } else {
@@ -91,7 +92,8 @@ export async function GET(_req: Request, ctx: RouteContext<'/api/calendar/[token
         lines.push(`DTEND:${utc(occ.end ?? new Date(occ.start.getTime() + 4 * 3600 * 1000))}`);
       }
       lines.push(`SUMMARY:${escape(prefix + occ.title)}`);
-      if (occ.location) lines.push(`LOCATION:${escape(occ.location)}`);
+      const where = [occ.location, event.city].filter(Boolean).join(', ');
+      if (where) lines.push(`LOCATION:${escape(where)}`);
       if (description) lines.push(`DESCRIPTION:${escape(description)}`);
       if (link) lines.push(`URL:${escape(link)}`);
       lines.push(`STATUS:${status === 'maybe' ? 'TENTATIVE' : 'CONFIRMED'}`);

@@ -17,7 +17,7 @@ function GroupEditor({
 }: {
   friends: PublicUser[];
   group?: Group;
-  onDone: () => void;
+  onDone: (changed: boolean) => void;
 }) {
   const [name, setName] = useState(group?.name ?? '');
   const [members, setMembers] = useState<Set<string>>(new Set(group?.members ?? []));
@@ -33,7 +33,7 @@ function GroupEditor({
         startTransition(async () => {
           const res = group ? await updateGroup(group.id, name, [...members]) : await createGroup(name, [...members]);
           if (!res.ok) return setError(res.error);
-          onDone();
+          onDone(true);
         });
       }}
     >
@@ -66,7 +66,7 @@ function GroupEditor({
       )}
       {error && <p className="error">{error}</p>}
       <div className="form-actions">
-        <button type="button" className="button subtle" onClick={onDone}>
+        <button type="button" className="button subtle" onClick={() => onDone(false)}>
           Cancel
         </button>
         <button type="submit" className="button primary" disabled={pending}>
@@ -77,7 +77,15 @@ function GroupEditor({
   );
 }
 
-export default function Groups({ friends, groups }: { friends: PublicUser[]; groups: Group[] }) {
+export default function Groups({
+  friends,
+  groups,
+  onChange,
+}: {
+  friends: PublicUser[];
+  groups: Group[];
+  onChange: () => void;
+}) {
   const [editing, setEditing] = useState<string | 'new' | null>(null);
   const [pending, startTransition] = useTransition();
   const nameOf = new Map(friends.map((f) => [f.id, f.name]));
@@ -86,7 +94,10 @@ export default function Groups({ friends, groups }: { friends: PublicUser[]; gro
     <div className="stack">
       {groups.map((g) =>
         editing === g.id ? (
-          <GroupEditor key={g.id} friends={friends} group={g} onDone={() => setEditing(null)} />
+          <GroupEditor key={g.id} friends={friends} group={g} onDone={(changed) => {
+            setEditing(null);
+            if (changed) onChange();
+          }} />
         ) : (
           <div key={g.id} className="group-card">
             <div>
@@ -103,7 +114,12 @@ export default function Groups({ friends, groups }: { friends: PublicUser[]; gro
                 type="button"
                 className="button subtle small danger-text"
                 disabled={pending}
-                onClick={() => startTransition(async () => void (await deleteGroup(g.id)))}
+                onClick={() =>
+                  startTransition(async () => {
+                    await deleteGroup(g.id);
+                    onChange();
+                  })
+                }
               >
                 Delete
               </button>
@@ -112,7 +128,10 @@ export default function Groups({ friends, groups }: { friends: PublicUser[]; gro
         ),
       )}
       {editing === 'new' ? (
-        <GroupEditor friends={friends} onDone={() => setEditing(null)} />
+        <GroupEditor friends={friends} onDone={(changed) => {
+            setEditing(null);
+            if (changed) onChange();
+          }} />
       ) : (
         <button type="button" className="button" onClick={() => setEditing('new')}>
           + New group
