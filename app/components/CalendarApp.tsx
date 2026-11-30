@@ -16,10 +16,10 @@ const PREFS_KEY = 'partyhub.calendar.prefs.v2';
 
 /** Which events the calendar shows: each option includes the ones before it. */
 type View = 'going' | 'declined' | 'all';
-const VIEWS: Array<{ value: View; label: string; hint: string }> = [
-  { value: 'going', label: "Events I'm going to", hint: 'Going and maybe' },
-  { value: 'declined', label: 'Also declined events', hint: "Plus invitations and your own events you're not going to" },
-  { value: 'all', label: 'All public events', hint: 'Everything you can see' },
+const VIEWS: Array<{ value: View; label: string }> = [
+  { value: 'going', label: 'My events' },
+  { value: 'declined', label: 'Declined events' },
+  { value: 'all', label: 'All events' },
 ];
 
 interface Prefs {
@@ -203,7 +203,6 @@ export default function CalendarApp({
                   <span>
                     {v.label}
                     {v.value === 'declined' && pendingInvites > 0 && <span className={BADGE}>{pendingInvites}</span>}
-                    <span className={cx(muted, 'block text-sm')}>{v.hint}</span>
                   </span>
                 </label>
               ))}
