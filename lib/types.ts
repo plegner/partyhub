@@ -1,7 +1,7 @@
 import type { Binary, ObjectId } from 'mongodb';
 
-export type Vibe = 'gay' | 'mixed' | 'festival' | 'techno';
-export const VIBES: readonly Vibe[] = ['gay', 'mixed', 'festival', 'techno'];
+export type Vibe = 'mixed' | 'queer' | 'gay' | 'festival' | 'techno' | 'trance' | 'social' | 'kinky';
+export const VIBES: readonly Vibe[] = ['mixed', 'queer', 'gay', 'festival', 'techno', 'trance', 'social', 'kinky'];
 
 /** Cities events can be in, with the timezone their times are entered and shown in. */
 export const CITIES = {
@@ -9,6 +9,7 @@ export const CITIES = {
   Manchester: 'Europe/London',
   Berlin: 'Europe/Berlin',
   Sydney: 'Australia/Sydney',
+  Barcelona: 'Europe/Madrid',
 } as const;
 export type City = keyof typeof CITIES;
 export const CITY_NAMES = Object.keys(CITIES) as City[];
@@ -21,6 +22,7 @@ export const CITY_CURRENCIES: Record<City, string> = {
   Manchester: 'GBP',
   Berlin: 'EUR',
   Sydney: 'AUD',
+  Barcelona: 'EUR'
 };
 export const cityCurrency = (c: string | undefined) => (isCity(c) ? CITY_CURRENCIES[c] : 'GBP');
 
