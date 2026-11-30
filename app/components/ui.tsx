@@ -149,7 +149,7 @@ export function Modal({
       >
         <Dialog className="relative p-5 outline-none" aria-label={label}>
           {title !== undefined && (
-            <Heading slot="title" className="mb-3 pr-10 text-[1.4rem] font-bold">
+            <Heading slot="title" className="mb-3 pr-10 text-[2rem] font-bold">
               {title}
             </Heading>
           )}

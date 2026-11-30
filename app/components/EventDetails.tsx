@@ -54,7 +54,20 @@ export default function EventDetails({
 
   return (
     <Modal title={o.title} onClose={onClose} wide>
-      <div className="[&>*+*]:mt-2.5">
+      <div className="[&>*+*]:mt-3">
+        <div className={chips}>
+          {o.vibes.map((v) => (
+              <span key={v} className={chip({ vibe: v, interactive: false })}>
+              #{v}
+            </span>
+          ))}
+          {o.private && <span className={chip({ interactive: false })}>🔒 Private</span>}
+          {o.ticketPrice !== undefined && (
+              <span className={chip({ interactive: false })} title="Ticket price">
+              🏷️ {formatPrice(o.ticketPrice, o.city)}
+            </span>
+          )}
+        </div>
         <p className="">{when(o)}</p>
         {(o.location || o.city) && (
           <p>
@@ -69,19 +82,6 @@ export default function EventDetails({
             ) : o.city}
           </p>
         )}
-        <div className={chips}>
-          {o.vibes.map((v) => (
-            <span key={v} className={chip({ vibe: v, interactive: false })}>
-              #{v}
-            </span>
-          ))}
-          {o.private && <span className={chip({ interactive: false })}>🔒 Private</span>}
-          {o.ticketPrice !== undefined && (
-            <span className={chip({ interactive: false })} title="Ticket price">
-              🏷️ {formatPrice(o.ticketPrice, o.city)}
-            </span>
-          )}
-        </div>
         {o.creatorName && <p className={cx(muted, 'text-sm')}>Added by {o.isOwner ? 'you' : o.creatorName}</p>}
         {o.description && (
           <p className="whitespace-pre-line wrap-anywhere">{o.description}</p>
