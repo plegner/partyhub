@@ -86,7 +86,6 @@ export default function EventDetails({
               🏷️ {formatPrice(o.ticketPrice, o.city)}
             </span>
           )}
-          {o.recurring && <span className={chip({ interactive: false })}>🔁 Recurring</span>}
         </div>
         {o.creatorName && <p className={cx(muted, 'text-sm')}>Added by {o.isOwner ? 'you' : o.creatorName}</p>}
         {o.link && (
