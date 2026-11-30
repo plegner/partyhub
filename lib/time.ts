@@ -3,7 +3,7 @@
  * independent of the viewer's browser, so server rendering, the browser and the calendar feed always agree.
  * TIMEZONE is the default for events without a city, and for "today" and the month grid.
  */
-export const TIMEZONE = process.env.NEXT_PUBLIC_TIMEZONE || 'Europe/London';
+export const TIMEZONE = process.env.TIMEZONE || 'Europe/London';
 
 const partsFormatters = new Map<string, Intl.DateTimeFormat>();
 function partsFormatter(tz: string) {

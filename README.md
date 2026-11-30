@@ -54,7 +54,7 @@ HTTPS, and `APP_URL` should be set to its public URL (passkeys are bound to that
 | `AUTH_SECRET`          | Random string of 32+ characters used to sign session cookies                  |
 | `APP_URL`              | Public URL, used for passkeys, invite links and the calendar feed             |
 | `WEBAUTHN_RP_ID`       | Optional passkey relying-party id (defaults to the `APP_URL` hostname)         |
-| `NEXT_PUBLIC_TIMEZONE` | Timezone for "today", the month grid and events without a city (default `Europe/London`) |
+| `TIMEZONE` | Timezone for "today", the month grid and events without a city (default `Europe/London`) |
 
 ## Data model
 
