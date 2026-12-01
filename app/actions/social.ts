@@ -153,12 +153,12 @@ export async function getInviteTargets(eventId: string): Promise<Result<InviteTa
 }
 
 export interface EventFriend extends PublicUser {
-  status: 'going' | 'maybe' | 'declined';
+  status: 'going' | 'maybe' | 'invited' | 'declined';
 }
 
 /**
- * Friends who are going to (or might go to) one occurrence of an event, plus friends you invited who said no.
- * Going first, then maybe, then declined, each alphabetical.
+ * Your friends' standing for one occurrence of an event: going (or maybe), invited without answering yet, or declined.
+ * Going first, then maybe, invited and declined, each alphabetical.
  */
 export async function getEventFriends(eventId: string, occurrence: string): Promise<Result<EventFriend[]>> {
   const user = await getCurrentUser();
@@ -168,17 +168,14 @@ export async function getEventFriends(eventId: string, occurrence: string): Prom
   const ids = await friendIds(user._id);
   if (!ids.length) return { ok: true, data: [] };
   const { rsvps, eventInvites } = await getDb();
-  const [responses, myInvites] = await Promise.all([
+  const [responses, invites] = await Promise.all([
     rsvps.find({ eventId: event._id, occurrence: String(occurrence ?? ''), userId: { $in: ids } }).toArray(),
-    eventInvites.find({ eventId: event._id, invitedBy: user._id }).project<{ userId: string }>({ userId: 1 }).toArray(),
+    eventInvites.find({ eventId: event._id, userId: { $in: ids } }).project<{ userId: string }>({ userId: 1 }).toArray(),
   ]);
-  const invitedByMe = new Set(myInvites.map((i) => i.userId));
   const statusOf = new Map<string, EventFriend['status']>();
-  for (const r of responses) {
-    if (r.status === 'going' || r.status === 'maybe') statusOf.set(r.userId, r.status);
-    else if (invitedByMe.has(r.userId)) statusOf.set(r.userId, 'declined');
-  }
-  const order = { going: 0, maybe: 1, declined: 2 };
+  for (const i of invites) statusOf.set(i.userId, 'invited');
+  for (const r of responses) statusOf.set(r.userId, r.status === 'not_going' ? 'declined' : r.status);
+  const order = { going: 0, maybe: 1, invited: 2, declined: 3 };
   const people = await publicUsers([...statusOf.keys()]);
   return {
     ok: true,
@@ -211,13 +208,16 @@ export async function inviteFriends(eventId: string, userIds: string[]): Promise
   return { ok: true, data: { count: res.upsertedCount } };
 }
 
-/** A shareable link that gives anyone who opens it access to the event (needed for private events). */
+/** Your shareable link for an event: anyone who opens it gets access (needed for private events). One per person and event. */
 export async function createEventInviteLink(eventId: string): Promise<Result<{ url: string }>> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: 'Please sign in first.' };
   const event = await getVisibleEvent(eventId, user._id);
   if (!event || !canInviteTo(event, user._id)) return { ok: false, error: 'You cannot invite people to this event.' };
   const { invites } = await getDb();
+  // Reuse your existing link for this event, so opening the invite popover doesn't pile up new ones.
+  const existing = await invites.findOne({ kind: 'event', from: user._id, eventId: event._id });
+  if (existing) return { ok: true, data: { url: `${await getOrigin()}/invite/${existing._id}` } };
   const id = token();
   await invites.insertOne({
     _id: id,

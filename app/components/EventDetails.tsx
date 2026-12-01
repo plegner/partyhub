@@ -7,10 +7,17 @@ import { formatDateTime, formatTime, dayKey } from '@/lib/time';
 import { formatPrice, type Occurrence, type RsvpStatus } from '@/lib/types';
 import InvitePanel from './InvitePanel';
 import SignInButton from './SignInButton';
-import { Button, Link, Modal, Segment, SegmentedGroup } from './ui';
+import { Button, Link, Modal, PopoverButton, Segment, SegmentedGroup } from './ui';
 import { chip, chips, cx, errorText, linkButton, muted, warningText } from '@/lib/ui';
 
 const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
+
+/** How friends are listed in the details, in this order. */
+const FRIEND_GROUPS: Array<{ label: string; statuses: EventFriend['status'][] }> = [
+  { label: 'Going', statuses: ['going', 'maybe'] },
+  { label: 'Invited', statuses: ['invited'] },
+  { label: 'Declined', statuses: ['declined'] },
+];
 
 function when(o: Occurrence) {
   const tz = o.timeZone;
@@ -37,17 +44,15 @@ export default function EventDetails({
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState('');
   const [hasTicket, setHasTicket] = useState(!!o.ticket?.has);
-  const [showInvite, setShowInvite] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [friends, setFriends] = useState<EventFriend[]>([]);
 
+  function loadFriends() {
+    getEventFriends(o.eventId, o.occurrence).then((res) => res.ok && setFriends(res.data));
+  }
   useEffect(() => {
-    if (!signedIn) return;
-    let live = true;
-    getEventFriends(o.eventId, o.occurrence).then((res) => live && res.ok && setFriends(res.data));
-    return () => {
-      live = false;
-    };
+    if (signedIn) loadFriends();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signedIn, o.eventId, o.occurrence]);
 
   function run(action: () => Promise<{ ok: boolean; error?: string }>, after?: () => void) {
@@ -145,25 +150,31 @@ export default function EventDetails({
             )}
           </div>
         )}
-        {o.canInvite && !showInvite && (
-          <Button onPress={() => setShowInvite(true)}>
-            ✉️ Invite friends
-          </Button>
-        )}
-        {o.canInvite && showInvite && <InvitePanel eventId={o.eventId} isPrivate={o.private} />}
-        {friends.length > 0 && (
-          <div className={chips} aria-label="Friends">
-            <span className={cx(muted, 'text-sm')}>Friends:</span>
-            {friends.map((f) => (
-              <span
-                key={f.id}
-                className={cx(chip({ interactive: false }), f.status === 'declined' && 'text-white/40')}
-                title={f.status === 'declined' ? `${f.name} can't make it` : f.status === 'maybe' ? `${f.name} might go` : `${f.name} is going`}
-              >
-                <span className={f.status === 'declined' ? 'line-through' : undefined}>{f.name}</span>
-                {f.status === 'maybe' && <span className="text-white/50"> (maybe)</span>}
-              </span>
-            ))}
+        {signedIn && (
+          <div className="flex flex-col gap-2" aria-label="Friends">
+            {FRIEND_GROUPS.map(({ label, statuses }) => {
+              const list = friends.filter((f) => statuses.includes(f.status));
+              if (!list.length) return null;
+              return (
+                <div key={label} className={chips}>
+                  <span className={cx(muted, 'text-sm')}>{label}:</span>
+                  {list.map((f) => (
+                    <span key={f.id} className={cx(chip({ interactive: false }), f.status === 'declined' && 'text-white/40')}>
+                      <span className={f.status === 'declined' ? 'line-through' : undefined}>{f.name}</span>
+                      {f.status === 'maybe' && <span className="text-white/50"> (maybe)</span>}
+                    </span>
+                  ))}
+                </div>
+              );
+            })}
+            {friends.length === 0 && <p className={cx(muted, 'text-sm')}>None of your friends are going or invited yet.</p>}
+            {o.canInvite && (
+              <div>
+                <PopoverButton trigger="✉️ Invite more" label="Invite friends">
+                  <InvitePanel eventId={o.eventId} isPrivate={o.private} onInvited={loadFriends} />
+                </PopoverButton>
+              </div>
+            )}
           </div>
         )}
         {signedIn ? (

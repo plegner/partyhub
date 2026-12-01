@@ -19,6 +19,7 @@ import {
   DatePicker as AriaDatePicker,
   DateSegment,
   Dialog,
+  DialogTrigger,
   FieldError,
   Group,
   Heading,
@@ -127,10 +128,13 @@ export function Modal({
   useEffect(() => {
     if (!dismissable) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && (document.activeElement === document.body || document.activeElement === null)) onClose();
+      const lost = document.activeElement === document.body || document.activeElement === null;
+      // Leave it alone while a popover (e.g. "Invite more") is open on top of the dialog.
+      if (e.key === 'Escape' && lost && !document.querySelector('[data-trigger]')) onClose();
     };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    // Capture phase: check focus before a popover inside the dialog handles Escape and moves focus away.
+    document.addEventListener('keydown', onKey, true);
+    return () => document.removeEventListener('keydown', onKey, true);
   }, [dismissable, onClose]);
 
   return (
@@ -438,6 +442,40 @@ export function FilterSelect<K extends string>(
     <AriaSelect {...common} value={value} onChange={(k) => k != null && onChange(k as K)}>
       {body}
     </AriaSelect>
+  );
+}
+
+/* ---------- Popover ---------- */
+
+/** A button that opens a small non-modal dialog next to it (closes on outside click or Escape). */
+export function PopoverButton({
+  trigger,
+  label,
+  variant,
+  size,
+  onOpenChange,
+  className,
+  children,
+}: {
+  trigger: React.ReactNode;
+  label: string; // accessible name of the dialog
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <DialogTrigger onOpenChange={onOpenChange}>
+      <Button variant={variant} size={size}>
+        {trigger}
+      </Button>
+      <Popover placement="bottom start" className={cx(popoverClass, 'w-80 p-3', className)}>
+        <Dialog aria-label={label} className="outline-none">
+          {children}
+        </Dialog>
+      </Popover>
+    </DialogTrigger>
   );
 }
 

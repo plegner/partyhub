@@ -21,7 +21,7 @@ address, username or password is stored. New users just pick a display name.
 - **RSVP**: going / maybe / not going, per occurrence for recurring events.
 - **Friends**: one reusable invite link per person (with a reset button) that makes whoever opens it your friend.
 - **Groups**: put friends into groups and invite a whole group to an event in one go. Members see every group they are in and can leave it; only the group's admin (its creator) can add people.
-- **Event invites**: invite friends directly or share a link. Anyone can invite people to public (seeded) events;
+- **Event invites**: each event lists which friends are going, invited or declined; "Invite more" opens a popover to tick groups and friends or copy your invite link for the event. Anyone can invite people to public (seeded) events;
   only the owner can invite people to their own events.
 - **Calendar subscription**: each user has a private iCalendar feed with one-click "Add to Google Calendar".
 
