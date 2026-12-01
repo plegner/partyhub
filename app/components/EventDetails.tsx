@@ -12,12 +12,6 @@ import { VIBE_FILL, chip, chips, cx, errorText, linkButton, muted, warningText }
 
 const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
 
-/** How friends are listed in the details, in this order. */
-const FRIEND_GROUPS: Array<{ label: string; statuses: EventFriend['status'][] }> = [
-  { label: 'Going', statuses: ['going', 'maybe'] },
-  { label: 'Invited', statuses: ['invited'] },
-  { label: 'Declined', statuses: ['declined'] },
-];
 
 function when(o: Occurrence) {
   const tz = o.timeZone;
@@ -152,25 +146,20 @@ export default function EventDetails({
         )}
         {signedIn && (
           <div className="flex flex-col gap-2" aria-label="Friends">
-            {FRIEND_GROUPS.map(({ label, statuses }) => {
-              const list = friends.filter((f) => statuses.includes(f.status));
-              if (!list.length) return null;
-              return (
-                <div key={label} className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span className={cx(muted, 'text-sm')}>{label}:</span>
-                  {list.map((f) => {
-                    const declined = f.status === 'declined';
-                    return (
-                      <span key={f.id} className={cx('flex items-center gap-2 text-sm', declined && 'text-white/40')}>
-                        <Avatar id={f.id} name={f.name} muted={declined} />
-                        <span className={declined ? 'line-through' : undefined}>{f.name}</span>
-                        {f.status === 'maybe' && <span className="-ml-1 text-white/50">(maybe)</span>}
-                      </span>
-                    );
-                  })}
-                </div>
-              );
-            })}
+            {friends.length > 0 && (
+              <ul className="grid grid-cols-1 gap-x-4 gap-y-2 md:grid-cols-3">
+                {friends.map((f) => {
+                  const declined = f.status === 'declined';
+                  return (
+                    <li key={f.id} className={cx('flex min-w-0 items-center gap-2 text-sm', declined && 'text-white/40')}>
+                      <Avatar id={f.id} name={f.name} muted={declined} />
+                      <span className={cx('truncate', declined && 'line-through')}>{f.name}</span>
+                      {f.status !== 'going' && <span className="shrink-0 text-white/50">({f.status})</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
             {friends.length === 0 && <p className={cx(muted, 'text-sm')}>None of your friends are going or invited yet.</p>}
             {o.canInvite && (
               <div>

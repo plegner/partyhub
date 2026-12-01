@@ -58,11 +58,11 @@ export default function InvitePanel({
   return (
     <div className="flex flex-col gap-3">
       {!targets && !error && <p className={muted}>Loading…</p>}
-      {targets && targets.friends.length > 0 && (
+      {targets && (targets.friends.length > 0 || targets.groups.length > 0) && (
         <div className="flex max-h-64 flex-col gap-1 overflow-y-auto pr-1" aria-label="Groups and friends">
           {targets.groups.map((g) => {
             const members = g.members.map((m) => byId.get(m)).filter((f): f is Friend => !!f);
-            if (!members.length) return null;
+            // A group whose members are all invited or already going shows as ticked.
             const all = members.every((f) => f.invited);
             const toggleable = members.filter(canToggle);
             return (
@@ -77,11 +77,11 @@ export default function InvitePanel({
                   )
                 }
               >
-                <span className="font-medium">{g.name}</span> <span className={cx(muted, 'text-sm')}>({members.length})</span>
+                <span className="font-medium">{g.name}</span> <span className={cx(muted, 'text-sm')}>({g.members.length})</span>
               </Checkbox>
             );
           })}
-          {targets.groups.length > 0 && <hr className="my-1 border-line" />}
+          {targets.groups.length > 0 && targets.friends.length > 0 && <hr className="my-1 border-line" />}
           {targets.friends.map((f) => (
             <Checkbox key={f.id} isSelected={f.invited} isDisabled={!canToggle(f)} onChange={(on) => set([f.id], on)}>
               {f.name}
@@ -89,7 +89,7 @@ export default function InvitePanel({
           ))}
         </div>
       )}
-      <div className={cx('flex flex-col gap-1.5', !!targets?.friends.length && 'border-t border-line pt-3')}>
+      <div className={cx('flex flex-col gap-1.5', !!(targets?.friends.length || targets?.groups.length) && 'border-t border-line pt-3')}>
         <p className={cx(muted, 'text-sm')}>
           {isPrivate ? 'Share this link: anyone who opens it can see and join this event.' : 'Share this link, even with people not yet on PartyHub:'}
         </p>
