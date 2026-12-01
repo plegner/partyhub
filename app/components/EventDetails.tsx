@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { clearResponse, deleteEvent, respond } from '@/app/actions/events';
 import { getEventFriends, type EventFriend } from '@/app/actions/social';
 import { formatDateTime, formatTime, dayKey } from '@/lib/time';
 import { formatPrice, type Occurrence, type RsvpStatus } from '@/lib/types';
 import InvitePanel from './InvitePanel';
 import SignInButton from './SignInButton';
-import { Button, Link, Modal, Segment, SegmentedGroup, TextField } from './ui';
+import { Button, Link, Modal, Segment, SegmentedGroup } from './ui';
 import { chip, chips, cx, errorText, linkButton, muted, warningText } from '@/lib/ui';
 
 const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
@@ -37,7 +37,6 @@ export default function EventDetails({
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState('');
   const [hasTicket, setHasTicket] = useState(!!o.ticket?.has);
-  const [ticketInfo, setTicketInfo] = useState(o.ticket?.info ?? '');
   const [showInvite, setShowInvite] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [friends, setFriends] = useState<EventFriend[]>([]);
@@ -60,21 +59,14 @@ export default function EventDetails({
     });
   }
 
-  // Ticket state is saved automatically: toggles at once, notes shortly after typing stops (or on blur).
-  const saved = useRef({ has: !!o.ticket?.has, info: o.ticket?.info ?? '' });
-  function saveTicket(has: boolean, info: string) {
+  // The ticket toggle saves straight away. Ticket notes aren't shown for now, but stored ones are kept.
+  function toggleTicket() {
     if (!o.status || o.status === 'not_going') return;
-    if (saved.current.has === has && saved.current.info === info) return;
-    saved.current = { has, info };
+    const has = !hasTicket;
+    setHasTicket(has);
     const status = o.status;
-    run(() => respond(o.eventId, o.occurrence, status, { has, info }));
+    run(() => respond(o.eventId, o.occurrence, status, { has, info: o.ticket?.info }));
   }
-  useEffect(() => {
-    // Read the ticket flag from the ref: the toggle may have changed it since this render.
-    const t = setTimeout(() => saveTicket(saved.current.has, ticketInfo), 800);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ticketInfo]);
   const attending = o.status === 'going' || o.status === 'maybe';
 
   return (
@@ -111,7 +103,7 @@ export default function EventDetails({
         {o.description && (
           <p className="whitespace-pre-line wrap-anywhere">{o.description}</p>
         )}
-        {/* One row: tickets link, your response, invite. */}
+        {/* One row: tickets link, your response, ticket status. */}
         {(o.link || signedIn || o.canInvite) && (
           <div className="flex flex-wrap items-center gap-3">
             {o.link && (
@@ -139,9 +131,26 @@ export default function EventDetails({
                 ))}
               </SegmentedGroup>
             )}
-            {o.canInvite && !showInvite && <Button onPress={() => setShowInvite(true)}>✉️ Invite friends</Button>}
+            {signedIn && attending && o.ticketed && (
+              <Button
+                variant="subtle"
+                size="sm"
+                aria-pressed={hasTicket}
+                className={cx('font-medium', !hasTicket && warningText)}
+                isDisabled={pending}
+                onPress={toggleTicket}
+              >
+                {hasTicket ? '✅ Ticket' : '⚠️ Ticket required'}
+              </Button>
+            )}
           </div>
         )}
+        {o.canInvite && !showInvite && (
+          <Button onPress={() => setShowInvite(true)}>
+            ✉️ Invite friends
+          </Button>
+        )}
+        {o.canInvite && showInvite && <InvitePanel eventId={o.eventId} isPrivate={o.private} />}
         {friends.length > 0 && (
           <div className={chips} aria-label="Friends">
             <span className={cx(muted, 'text-sm')}>Friends:</span>
@@ -157,40 +166,8 @@ export default function EventDetails({
             ))}
           </div>
         )}
-        {o.canInvite && showInvite && <InvitePanel eventId={o.eventId} isPrivate={o.private} />}
         {signedIn ? (
-          <>
-            {o.invited && o.status === null && <p className={cx(muted, 'text-sm')}>You were invited to this event.</p>}
-
-            {attending && o.ticketed && (
-              <div className="flex flex-wrap items-center gap-3">
-                {/* Press to toggle; saves straight away. */}
-                <Button
-                  variant="subtle"
-                  size="sm"
-                  aria-pressed={hasTicket}
-                  className={cx('font-medium', !hasTicket && warningText)}
-                  onPress={() => {
-                    setHasTicket(!hasTicket);
-                    saveTicket(!hasTicket, ticketInfo);
-                  }}
-                >
-                  {hasTicket ? '✅ Ticket' : '⚠️ Ticket required'}
-                </Button>
-                {hasTicket && (
-                  <TextField
-                    aria-label="Ticket notes"
-                    className="min-w-48 flex-1"
-                    placeholder="Ticket notes (order number, guest list, who has it…)"
-                    value={ticketInfo}
-                    maxLength={1000}
-                    onChange={setTicketInfo}
-                    onBlur={() => saveTicket(hasTicket, ticketInfo)}
-                  />
-                )}
-              </div>
-            )}
-          </>
+          o.invited && o.status === null && <p className={cx(muted, 'text-sm')}>You were invited to this event.</p>
         ) : (
           <p>
             <SignInButton className={linkButton} label="Sign in" /> to respond to this event.
