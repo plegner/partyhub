@@ -1,13 +1,18 @@
 # TODO List
 
-* [ ] Separate Sign up/ Sign in buttons
+* [x] Separate Sign up/ Sign in buttons
+
+* [ ] Clean up the "invite friends" form in event modal
+* [ ] Clean up the account modal
+* [ ] Clean up the friends and groups modal.
+
 * [ ] Write T&Cs.
-* [ ] Colour scheme, Logo and Favicon
-* [ ] Clean up modal/form styles
+* [ ] Logo and Favicon
 * [ ] Make it work on mobile
-* [ ] Use small circular avatars for friend lists
+* [ ] Invite TODO list
 * [ ] Special styling for events you've been invited to (rather than public ones)
 
 Advanced features:
+* [ ] Have a separate username from external visible name.
 * [ ] Automatic event importing
 * [ ] Pres/afters support

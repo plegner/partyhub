@@ -18,9 +18,9 @@ const PREFS_KEY = 'partyhub.calendar.prefs.v2';
 /** Which events the calendar shows: each option includes the ones before it. */
 type View = 'going' | 'declined' | 'all';
 const VIEWS: Array<{ value: View; label: string }> = [
+  { value: 'all', label: 'All events' },
   { value: 'going', label: 'My events' },
   { value: 'declined', label: 'Declined events' },
-  { value: 'all', label: 'All events' },
 ];
 
 interface Prefs {

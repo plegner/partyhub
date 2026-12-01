@@ -62,7 +62,7 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
   return (
     <Modal title={state.mode === 'create' ? 'Add an event' : 'Edit event'} onClose={onClose} wide>
       <form
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
           setError('');
@@ -118,9 +118,13 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
             onTimeChange={(v) => set('endTime', v)}
           />
         </div>
-        <Checkbox className="self-start" isSelected={values.allDay} onChange={(v) => set('allDay', v)}>
-          All day
-        </Checkbox>
+
+        <div className="flex flex-wrap justify-between align-middle">
+          <Checkbox className="self-start" isSelected={values.allDay} onChange={(v) => set('allDay', v)}>
+            All day
+          </Checkbox>
+          <p className={HINT}>Times are local to {values.city} ({CITIES[values.city as City] ?? ''})</p>
+        </div>
 
         <TextField label="Link" type="url" placeholder="https://" value={values.link} onChange={(v) => set('link', v)} />
 
@@ -146,30 +150,22 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
         <TextField
           label="Description"
           multiline
-          rows={6}
+          rows={2}
           maxLength={20000}
           value={values.description}
           onChange={(v) => set('description', v)}
         />
 
-        <div className={ROW}>
-          <NumberField
-            label="Ticket price"
-            description={`Optional, in ${cityCurrency(values.city)}. 0 means free.`}
-            currency={cityCurrency(values.city)}
-            className="max-w-56"
-            value={values.ticketPrice === '' ? NaN : Number(values.ticketPrice)}
-            onChange={(n) => set('ticketPrice', Number.isNaN(n) ? '' : String(n))}
-          />
-          <div className="flex flex-col gap-2 pb-2">
-            <Checkbox isSelected={values.ticketed} onChange={(v) => set('ticketed', v)}>
-              Needs a ticket
-            </Checkbox>
-          </div>
-        </div>
-
-        <p className={HINT}>Times are local to {values.city} ({CITIES[values.city as City] ?? ''}).</p>
-        <p className={HINT}>🔒 Only you and the people you invite can see this event.</p>
+        <NumberField
+          label={<>Ticket Price <span className={HINT}>(optional)</span></>}
+          currency={cityCurrency(values.city)}
+          className="max-w-56"
+          value={values.ticketPrice === '' ? NaN : Number(values.ticketPrice)}
+          onChange={(n) => set('ticketPrice', Number.isNaN(n) ? '' : String(n))}
+        />
+        <Checkbox isSelected={values.ticketed} onChange={(v) => set('ticketed', v)}>
+          Needs a ticket
+        </Checkbox>
 
         {error && <p className={errorText}>{error}</p>}
         <div className="flex justify-end gap-2">

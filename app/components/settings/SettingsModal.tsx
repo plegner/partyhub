@@ -28,7 +28,7 @@ export default function SettingsModal({ tab: initialTab, onClose }: { tab: Setti
     <Modal wide onClose={onClose} label="Settings">
       <Tabs selectedKey={tab} onSelectionChange={(k) => setTab(k as SettingsTab)}>
         <TabList aria-label="Settings" className="mb-3 flex-wrap pr-10">
-          <Tab id="account">Settings</Tab>
+          <Tab id="account">Account</Tab>
           <Tab id="friends">Friends &amp; Groups</Tab>
         </TabList>
         {error && <p className={errorText}>{error}</p>}
