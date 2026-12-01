@@ -96,31 +96,27 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
             onChange={(v) => set('location', v)}
           />
         </div>
-        <p className={HINT}>Times are local to {values.city} ({CITIES[values.city as City] ?? ''}).</p>
 
         <div className={ROW}>
           <DatePicker label="Date" isRequired value={values.date} onChange={(v) => set('date', v)} />
           {!values.allDay && <TimeField label="Time" isRequired value={values.time} onChange={(v) => set('time', v)} />}
-          <Checkbox className={CHECK} isSelected={values.allDay} onChange={(v) => set('allDay', v)}>
-            All day
-          </Checkbox>
-        </div>
-
-        <div className={ROW}>
           <DatePicker
-            label={<>End date <span className={HINT}>(optional)</span></>}
-            minValue={values.date}
-            value={values.endDate}
-            onChange={(v) => set('endDate', v)}
+              label={<>End date <span className={HINT}>(optional)</span></>}
+              minValue={values.date}
+              value={values.endDate}
+              onChange={(v) => set('endDate', v)}
           />
           {!values.allDay && (
-            <TimeField
-              label={<>End time <span className={HINT}>(optional)</span></>}
-              value={values.endTime}
-              onChange={(v) => set('endTime', v)}
-            />
+              <TimeField
+                  label={<>End time <span className={HINT}>(optional)</span></>}
+                  value={values.endTime}
+                  onChange={(v) => set('endTime', v)}
+              />
           )}
         </div>
+        <Checkbox className={CHECK} isSelected={values.allDay} onChange={(v) => set('allDay', v)}>
+          All day
+        </Checkbox>
 
         <TextField label="Link" type="url" placeholder="https://" value={values.link} onChange={(v) => set('link', v)} />
 
@@ -168,6 +164,7 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
           </div>
         </div>
 
+        <p className={HINT}>Times are local to {values.city} ({CITIES[values.city as City] ?? ''}).</p>
         <p className={HINT}>🔒 Only you and the people you invite can see this event.</p>
 
         {error && <p className={errorText}>{error}</p>}

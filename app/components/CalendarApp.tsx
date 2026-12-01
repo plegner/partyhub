@@ -178,7 +178,7 @@ export default function CalendarApp({
             ›
           </Link>
           {!isCurrent && (
-            <Link variant="subtle" href="/">
+            <Link variant="default" href="/">
               Today
             </Link>
           )}
