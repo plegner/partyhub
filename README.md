@@ -27,10 +27,11 @@ address, username or password is stored. New users just pick a display name.
 
 ## Accounts and passkeys
 
-There is no login page. The header's "Sign in" button asks the browser for a PartyHub passkey; the chosen one
-identifies the account. If none is used (a new user, or the prompt was dismissed), a popup offers to create an account,
-which creates a discoverable passkey. A new user then picks a display name and accepts the terms and conditions before
-they can use the app. Friends, groups and account settings open in a modal from the header.
+There is no login page. The header's "Sign in" button opens a small dialog: new users type their name, accept the
+terms and create an account, which saves a discoverable passkey. Returning users pick their passkey from the name
+field's autofill (where the browser supports it) or press "Sign in with a passkey". Once a browser has been used to sign
+in, "Sign in" skips the dialog and asks for the passkey straight away (falling back to the dialog if none is picked).
+Accounts created before this flow, without a name or accepted terms, finish sign-up in an "Almost there" step. Friends, groups and account settings open in a modal from the header.
 Synced passkeys (iCloud Keychain, Google Password Manager, 1Password…) follow the user to their other devices, and
 extra devices can be added from the Account page. With no email there is no account recovery: losing every passkey
 means losing the account.

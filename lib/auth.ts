@@ -76,6 +76,8 @@ export interface ChallengeState extends JWTPayload {
   challenge: string;
   mode: 'register' | 'login' | 'add';
   userId?: string;
+  name?: string; // sign-up: the name and terms acceptance given before creating the passkey
+  terms?: boolean;
 }
 
 export async function setChallenge(state: ChallengeState) {

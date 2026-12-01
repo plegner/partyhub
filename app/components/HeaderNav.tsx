@@ -41,7 +41,7 @@ export default function HeaderNav({ userName }: { userName: string | null }) {
         Friends
       </Button>
       <Button variant="subtle" className={NAV_LINK} onPress={() => setPanel('account')}>
-        {userName}
+        Account
       </Button>
       <Button
         variant="primary"

@@ -73,23 +73,30 @@ export async function finishLogin(response: AuthenticationResponseJSON): Promise
 }
 
 /**
- * Creates a new account with a fresh passkey. The name isn't known yet: the user picks it (and accepts the terms)
- * right afterwards, and the browser is then told to update the passkey's label (see completeSignUp).
+ * Creates a new account with a fresh passkey. With a name (and accepted terms) from the sign-in dialog the account is
+ * ready straight away; without them the user picks a name and accepts the terms right afterwards (see completeSignUp).
  */
-export async function beginRegistration(): Promise<Result<PublicKeyCredentialCreationOptionsJSON>> {
+export async function beginRegistration(rawName?: string, acceptTerms?: boolean): Promise<Result<PublicKeyCredentialCreationOptionsJSON>> {
   const userId = randomUUID();
   const rp = await getRelyingParty();
-  const label = `PartyHub account (${new Date().toISOString().slice(0, 10)})`;
+  const name = String(rawName ?? '').trim().slice(0, 60);
+  const label = name ? `${name} (PartyHub)` : `PartyHub account (${new Date().toISOString().slice(0, 10)})`;
   const options = await generateRegistrationOptions({
     rpName: rp.rpName,
     rpID: rp.rpID,
     userName: label,
-    userDisplayName: label,
+    userDisplayName: name || label,
     userID: new TextEncoder().encode(userId),
     attestationType: 'none',
     authenticatorSelection: AUTH_SELECTION,
   });
-  await setChallenge({ challenge: options.challenge, mode: 'register', userId });
+  await setChallenge({
+    challenge: options.challenge,
+    mode: 'register',
+    userId,
+    ...(name ? { name } : {}),
+    ...(name && acceptTerms === true ? { terms: true } : {}),
+  });
   return { ok: true, data: options };
 }
 
@@ -142,7 +149,8 @@ export async function finishRegistration(response: RegistrationResponseJSON): Pr
   if (state.mode === 'register') {
     await users.insertOne({
       _id: state.userId,
-      name: '',
+      name: state.name ?? '',
+      ...(state.terms ? { termsAcceptedAt: new Date() } : {}),
       calendarToken: randomBytes(24).toString('base64url'),
       createdAt: new Date(),
     });
