@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { createEventInviteLink, getInviteTargets, inviteFriends, uninviteFriends, type InviteTargets } from '@/app/actions/social';
 import CopyField from './CopyField';
-import { Checkbox, Link } from './ui';
+import { Checkbox } from './ui';
 import { cx, errorText, muted } from '@/lib/ui';
 
 type Friend = InviteTargets['friends'][number];
@@ -58,11 +58,6 @@ export default function InvitePanel({
   return (
     <div className="flex flex-col gap-3">
       {!targets && !error && <p className={muted}>Loading…</p>}
-      {targets && targets.friends.length === 0 && (
-        <p className={cx(muted, 'text-sm')}>
-          No friends left to invite. <Link href="/?panel=friends">Add friends</Link> or share the link below.
-        </p>
-      )}
       {targets && targets.friends.length > 0 && (
         <div className="flex max-h-64 flex-col gap-1 overflow-y-auto pr-1" aria-label="Groups and friends">
           {targets.groups.map((g) => {
@@ -94,9 +89,9 @@ export default function InvitePanel({
           ))}
         </div>
       )}
-      <div className="flex flex-col gap-1.5 border-t border-line pt-3">
+      <div className={cx('flex flex-col gap-1.5', !!targets?.friends.length && 'border-t border-line pt-3')}>
         <p className={cx(muted, 'text-sm')}>
-          {isPrivate ? 'Or share this link: anyone who opens it can see and join this event.' : 'Or share this link, even with people not yet on PartyHub:'}
+          {isPrivate ? 'Share this link: anyone who opens it can see and join this event.' : 'Share this link, even with people not yet on PartyHub:'}
         </p>
         {link ? <CopyField compact value={link} label="Event invite link" /> : !error && <p className={cx(muted, 'text-sm')}>Creating link…</p>}
       </div>
