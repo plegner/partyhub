@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { MIN_MONTH, addMonths, currentMonth, formatMonth, formatTime, occurrenceDays } from '@/lib/time';
 import { CITY_NAMES, VIBES, type City, type Occurrence, type Vibe } from '@/lib/types';
@@ -82,6 +83,7 @@ export default function CalendarApp({
   openEventId?: string;
   openNew?: boolean;
 }) {
+  const router = useRouter();
   const [query, setQuery] = useState('');
   const [vibes, setVibes] = useState<Vibe[]>([]);
   const [prefs, setPrefs] = useState<Prefs>({ view: 'going', cities: ['London'] });
@@ -293,7 +295,11 @@ export default function CalendarApp({
         <EventDetails
           occurrence={selected}
           signedIn={signedIn}
-          onClose={() => setSelectedKey(null)}
+          onClose={() => {
+            setSelectedKey(null);
+            // An event opened from a link (?event=…, e.g. after accepting an invite) goes back to the home page.
+            if (openEventId) router.replace('/');
+          }}
           onEdit={() => {
             setSelectedKey(null);
             setForm({ mode: 'edit', occurrence: selected });
