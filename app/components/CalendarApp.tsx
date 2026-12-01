@@ -280,7 +280,6 @@ export default function CalendarApp({
                       <span className="flex shrink-0 gap-0.5">
                         {o.featured && <span className={ICON} title="Featured">★</span>}
                         {o.private && <span className={ICON} title="Private">🔒</span>}
-                        {o.status === 'maybe' && <span className={ICON} title="Maybe">?</span>}
                         {signedIn && <TicketIcon o={o} />}
                       </span>
                     </AriaButton>
