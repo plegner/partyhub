@@ -7,7 +7,7 @@
  */
 
 import { parseDate, parseTime, type CalendarDate, type Time } from '@internationalized/date';
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 import {
   Button as AriaButton,
   Calendar,
@@ -57,6 +57,86 @@ import {
   type ToggleButtonGroupProps,
 } from 'react-aria-components';
 import { button, cx, type ButtonSize, type ButtonVariant } from '@/lib/ui';
+
+/**
+ * A date and a time joined into one control with one label and one error line: the date takes two thirds, the time
+ * one third. With `showTime` off (e.g. all-day events) only the date is shown.
+ */
+export function DateTimeField({
+  label,
+  date,
+  time,
+  onDateChange,
+  onTimeChange,
+  minDate,
+  isRequired,
+  showTime = true,
+  className,
+}: {
+  label: React.ReactNode;
+  date: string;
+  time: string;
+  onDateChange: (value: string) => void;
+  onTimeChange: (value: string) => void;
+  minDate?: string;
+  isRequired?: boolean;
+  showTime?: boolean;
+  className?: string;
+}) {
+  const id = useId();
+  const parsed = toDate(date);
+  const min = toDate(minDate ?? '');
+  const focus = 'relative data-focus-within:z-10 data-focus-within:outline-2 data-focus-within:outline-offset-1 data-focus-within:outline-accent';
+  return (
+    <div role="group" aria-labelledby={id} className={cx(fieldClass, className)}>
+      <span id={id} className={labelClass}>
+        {label}
+      </span>
+      {/* The fields use `contents`, so their inputs and error messages sit directly in this grid. */}
+      <div className="grid grid-cols-3 gap-y-1 [&>.field-error~.field-error]:hidden">
+        <AriaDatePicker
+          aria-label="Date"
+          value={parsed}
+          onChange={(d: CalendarDate | null) => onDateChange(d ? d.toString() : '')}
+          minValue={min ?? undefined}
+          isRequired={isRequired}
+          className="contents"
+        >
+          <Group
+            className={cx(
+              inputClass,
+              focus,
+              'flex items-center gap-1 py-1.5',
+              showTime ? 'col-span-2 rounded-r-none' : 'col-span-3',
+            )}
+          >
+            <DateInput className="flex flex-1">{(segment) => <DateSegment segment={segment} className={segmentClass} />}</DateInput>
+            <AriaButton aria-label="Open calendar" className="cursor-pointer rounded px-1 outline-none data-focus-visible:outline-2 data-focus-visible:outline-accent data-hovered:bg-surface-hover">
+              📅
+            </AriaButton>
+          </Group>
+          <FieldError className={cx(errorClass, 'field-error order-last col-span-3')} />
+          <CalendarPopover />
+        </AriaDatePicker>
+        {showTime && (
+          <AriaTimeField
+            aria-label="Time"
+            value={toTime(time)}
+            onChange={(t: Time | null) => onTimeChange(t ? t.toString().slice(0, 5) : '')}
+            hourCycle={24}
+            isRequired={isRequired}
+            className="contents"
+          >
+            <DateInput className={cx(inputClass, focus, '-ml-px flex rounded-l-none py-1.5')}>
+              {(segment) => <DateSegment segment={segment} className={segmentClass} />}
+            </DateInput>
+            <FieldError className={cx(errorClass, 'field-error order-last col-span-3')} />
+          </AriaTimeField>
+        )}
+      </div>
+    </div>
+  );
+}
 
 /* ---------- Shared class strings ---------- */
 
@@ -541,30 +621,37 @@ export function DatePicker({
         </AriaButton>
       </Group>
       <FieldError className={errorClass} />
-      <Popover className={cx(popoverClass, 'p-3')}>
-        <Dialog className="outline-none">
-          <Calendar>
-            <header className="mb-2 flex items-center justify-between gap-2">
-              <AriaButton slot="previous" className={button('subtle', 'sm')}>
-                ‹
-              </AriaButton>
-              <Heading className="text-base font-bold" />
-              <AriaButton slot="next" className={button('subtle', 'sm')}>
-                ›
-              </AriaButton>
-            </header>
-            <CalendarGrid className="border-separate border-spacing-0.5 [&_th]:text-xs [&_th]:font-medium [&_th]:text-white/65">
-              {(date) => (
-                <CalendarCell
-                  date={date}
-                  className="flex size-9 cursor-pointer items-center justify-center rounded-md text-sm outline-none data-disabled:opacity-30 data-focus-visible:outline-2 data-focus-visible:outline-accent data-hovered:bg-surface-hover data-outside-month:hidden data-selected:bg-accent data-selected:text-ink"
-                />
-              )}
-            </CalendarGrid>
-          </Calendar>
-        </Dialog>
-      </Popover>
+      <CalendarPopover />
     </AriaDatePicker>
+  );
+}
+
+/** The month calendar shown from a date field's 📅 button. */
+function CalendarPopover() {
+  return (
+    <Popover className={cx(popoverClass, 'p-3')}>
+      <Dialog className="outline-none">
+        <Calendar>
+          <header className="mb-2 flex items-center justify-between gap-2">
+            <AriaButton slot="previous" className={button('subtle', 'sm')}>
+              ‹
+            </AriaButton>
+            <Heading className="text-base font-bold" />
+            <AriaButton slot="next" className={button('subtle', 'sm')}>
+              ›
+            </AriaButton>
+          </header>
+          <CalendarGrid className="border-separate border-spacing-0.5 [&_th]:text-xs [&_th]:font-medium [&_th]:text-white/65">
+            {(date) => (
+              <CalendarCell
+                date={date}
+                className="flex size-9 cursor-pointer items-center justify-center rounded-md text-sm outline-none data-disabled:opacity-30 data-focus-visible:outline-2 data-focus-visible:outline-accent data-hovered:bg-surface-hover data-outside-month:hidden data-selected:bg-accent data-selected:text-ink"
+              />
+            )}
+          </CalendarGrid>
+        </Calendar>
+      </Dialog>
+    </Popover>
   );
 }
 

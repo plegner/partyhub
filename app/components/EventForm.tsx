@@ -5,11 +5,10 @@ import { useState, useTransition } from 'react';
 import { createEvent, updateEvent, type EventInput } from '@/app/actions/events';
 import { dayKey, timeKey } from '@/lib/time';
 import { CITIES, CITY_NAMES, VIBES, cityCurrency, type City, type Occurrence } from '@/lib/types';
-import { Button, Checkbox, Chip, ChipGroup, DatePicker, Modal, NumberField, Select, TextField, TimeField } from './ui';
+import { Button, Checkbox, Chip, ChipGroup, DateTimeField, Modal, NumberField, Select, TextField } from './ui';
 import { chip, cx, errorText, muted } from '@/lib/ui';
 
 const ROW = 'flex flex-wrap items-start gap-3 [&>*]:min-w-36 [&>*]:flex-1';
-const CHECK = 'flex-none! self-end pb-2.5';
 const HINT = cx(muted, 'text-sm');
 
 export type EventFormState = { mode: 'create'; date: string } | { mode: 'edit'; occurrence: Occurrence };
@@ -98,23 +97,28 @@ export default function EventForm({ state, onClose }: { state: EventFormState; o
         </div>
 
         <div className={ROW}>
-          <DatePicker label="Date" isRequired value={values.date} onChange={(v) => set('date', v)} />
-          {!values.allDay && <TimeField label="Time" isRequired value={values.time} onChange={(v) => set('time', v)} />}
-          <DatePicker
-              label={<>End date <span className={HINT}>(optional)</span></>}
-              minValue={values.date}
-              value={values.endDate}
-              onChange={(v) => set('endDate', v)}
+          <DateTimeField
+            label="Start"
+            isRequired
+            className="min-w-72!"
+            showTime={!values.allDay}
+            date={values.date}
+            time={values.time}
+            onDateChange={(v) => set('date', v)}
+            onTimeChange={(v) => set('time', v)}
           />
-          {!values.allDay && (
-              <TimeField
-                  label={<>End time <span className={HINT}>(optional)</span></>}
-                  value={values.endTime}
-                  onChange={(v) => set('endTime', v)}
-              />
-          )}
+          <DateTimeField
+            label={<>End <span className={HINT}>(optional)</span></>}
+            className="min-w-72!"
+            showTime={!values.allDay}
+            minDate={values.date}
+            date={values.endDate}
+            time={values.endTime}
+            onDateChange={(v) => set('endDate', v)}
+            onTimeChange={(v) => set('endTime', v)}
+          />
         </div>
-        <Checkbox className={CHECK} isSelected={values.allDay} onChange={(v) => set('allDay', v)}>
+        <Checkbox className="self-start" isSelected={values.allDay} onChange={(v) => set('allDay', v)}>
           All day
         </Checkbox>
 
