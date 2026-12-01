@@ -122,27 +122,37 @@ export async function leaveGroup(groupId: string): Promise<Result> {
 // ---------- event invites ----------
 
 export interface InviteTargets {
-  friends: Array<PublicUser & { invited: boolean }>;
+  /** Friends you could invite, leaving out those already going to this date. */
+  friends: Array<PublicUser & { invited: boolean; canUninvite: boolean }>;
   groups: Array<{ id: string; name: string; members: string[] }>;
 }
 
-/** Friends and groups to show in an event's invite panel, with who is already invited. */
-export async function getInviteTargets(eventId: string): Promise<Result<InviteTargets>> {
+/** Friends and groups to show in an event's invite popover, with who is already invited. */
+export async function getInviteTargets(eventId: string, occurrence: string): Promise<Result<InviteTargets>> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: 'Please sign in first.' };
   const event = await getVisibleEvent(eventId, user._id);
   if (!event || !canInviteTo(event, user._id)) return { ok: false, error: 'You cannot invite people to this event.' };
-  const { groups, eventInvites } = await getDb();
-  const [friends, myGroups, invited] = await Promise.all([
+  const { eventInvites, rsvps } = await getDb();
+  const [friends, myGroups, invited, going] = await Promise.all([
     friendsOf(user._id),
     groupsOf(user._id),
-    eventInvites.find({ eventId: event._id }).project<{ userId: string }>({ userId: 1 }).toArray(),
+    eventInvites.find({ eventId: event._id }).project<{ userId: string; invitedBy: string }>({ userId: 1, invitedBy: 1 }).toArray(),
+    rsvps.find({ eventId: event._id, occurrence: String(occurrence ?? ''), status: 'going' }).project<{ userId: string }>({ userId: 1 }).toArray(),
   ]);
-  const invitedSet = new Set(invited.map((i) => i.userId));
+  const inviter = new Map(invited.map((i) => [i.userId, i.invitedBy]));
+  const goingSet = new Set(going.map((r) => r.userId));
+  const isOwner = event.creator === user._id;
   return {
     ok: true,
     data: {
-      friends: friends.map((f) => ({ ...f, invited: invitedSet.has(f.id) || f.id === event.creator })),
+      friends: friends
+        .filter((f) => !goingSet.has(f.id))
+        .map((f) => ({
+          ...f,
+          invited: inviter.has(f.id) || f.id === event.creator,
+          canUninvite: inviter.has(f.id) && (isOwner || inviter.get(f.id) === user._id),
+        })),
       groups: myGroups.map((g) => ({
         id: g.id,
         name: g.name,
@@ -206,6 +216,23 @@ export async function inviteFriends(eventId: string, userIds: string[]): Promise
   );
   revalidatePath('/');
   return { ok: true, data: { count: res.upsertedCount } };
+}
+
+/** Takes back invites you sent (the event's owner can take back anyone's). */
+export async function uninviteFriends(eventId: string, userIds: string[]): Promise<Result<null>> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, error: 'Please sign in first.' };
+  const event = await getVisibleEvent(eventId, user._id);
+  if (!event || !canInviteTo(event, user._id)) return { ok: false, error: 'You cannot change invites for this event.' };
+  const ids = [...new Set((userIds ?? []).map(String))];
+  const { eventInvites } = await getDb();
+  await eventInvites.deleteMany({
+    eventId: event._id,
+    userId: { $in: ids },
+    ...(event.creator === user._id ? {} : { invitedBy: user._id }),
+  });
+  revalidatePath('/');
+  return { ok: true, data: null };
 }
 
 /** Your shareable link for an event: anyone who opens it gets access (needed for private events). One per person and event. */

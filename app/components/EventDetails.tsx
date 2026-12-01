@@ -171,7 +171,7 @@ export default function EventDetails({
             {o.canInvite && (
               <div>
                 <PopoverButton trigger="✉️ Invite more" label="Invite friends">
-                  <InvitePanel eventId={o.eventId} isPrivate={o.private} onInvited={loadFriends} />
+                  <InvitePanel eventId={o.eventId} occurrence={o.occurrence} isPrivate={o.private} onChange={loadFriends} />
                 </PopoverButton>
               </div>
             )}

@@ -1,90 +1,102 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
-import { createEventInviteLink, getInviteTargets, inviteFriends, type InviteTargets } from '@/app/actions/social';
+import { useEffect, useState } from 'react';
+import { createEventInviteLink, getInviteTargets, inviteFriends, uninviteFriends, type InviteTargets } from '@/app/actions/social';
 import CopyField from './CopyField';
-import { Button, Checkbox, Link } from './ui';
-import { cx, errorText, muted, successText } from '@/lib/ui';
+import { Checkbox, Link } from './ui';
+import { cx, errorText, muted } from '@/lib/ui';
 
-/** Contents of the "Invite more" popover: groups and friends to tick, then a shareable invite link. */
-export default function InvitePanel({ eventId, isPrivate, onInvited }: { eventId: string; isPrivate: boolean; onInvited: () => void }) {
+type Friend = InviteTargets['friends'][number];
+
+/**
+ * Contents of the "Invite more" popover: ticking a group or friend invites them straight away, unticking takes the
+ * invite back (only invites you sent, or any on your own event). Friends already going aren't listed.
+ * A shareable invite link sits at the bottom.
+ */
+export default function InvitePanel({
+  eventId,
+  occurrence,
+  isPrivate,
+  onChange,
+}: {
+  eventId: string;
+  occurrence: string;
+  isPrivate: boolean;
+  onChange: () => void;
+}) {
   const [targets, setTargets] = useState<InviteTargets | null>(null);
-  const [selected, setSelected] = useState<string[]>([]);
   const [link, setLink] = useState('');
-  const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [pending, startTransition] = useTransition();
 
-  function load() {
-    getInviteTargets(eventId).then((res) => (res.ok ? setTargets(res.data) : setError(res.error)));
-  }
   useEffect(() => {
-    load();
+    getInviteTargets(eventId, occurrence).then((res) => (res.ok ? setTargets(res.data) : setError(res.error)));
     createEventInviteLink(eventId).then((res) => (res.ok ? setLink(res.data.url) : setError(res.error)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventId]);
+  }, [eventId, occurrence]);
 
-  const invitable = new Set(targets?.friends.filter((f) => !f.invited).map((f) => f.id));
-  const isSelected = (id: string) => selected.includes(id);
-  function toggle(ids: string[], on: boolean) {
-    const pick = ids.filter((id) => invitable.has(id));
-    setSelected(on ? [...new Set([...selected, ...pick])] : selected.filter((id) => !pick.includes(id)));
+  const byId = new Map(targets?.friends.map((f) => [f.id, f]));
+
+  /** Updates the ticks at once, then saves; on failure the ticks go back. */
+  async function set(ids: string[], invite: boolean) {
+    if (!targets || !ids.length) return;
+    const before = targets;
+    const changed = new Set(ids);
+    setTargets({
+      ...targets,
+      friends: targets.friends.map((f) => (changed.has(f.id) ? { ...f, invited: invite, canUninvite: invite } : f)),
+    });
+    setError('');
+    const res = invite ? await inviteFriends(eventId, ids) : await uninviteFriends(eventId, ids);
+    if (!res.ok) {
+      setTargets(before);
+      setError(res.error);
+    }
+    onChange();
   }
+
+  const canToggle = (f: Friend) => !f.invited || f.canUninvite;
 
   return (
     <div className="flex flex-col gap-3">
       {!targets && !error && <p className={muted}>Loading…</p>}
       {targets && targets.friends.length === 0 && (
         <p className={cx(muted, 'text-sm')}>
-          You haven&apos;t added any friends yet. <Link href="/?panel=friends">Add friends</Link> or share the link below.
+          No friends left to invite. <Link href="/?panel=friends">Add friends</Link> or share the link below.
         </p>
       )}
       {targets && targets.friends.length > 0 && (
-        <>
-          <div className="flex max-h-64 flex-col gap-1 overflow-y-auto pr-1" aria-label="Groups and friends">
-            {targets.groups.map((g) => {
-              const open = g.members.filter((m) => invitable.has(m));
-              return (
-                <Checkbox
-                  key={g.id}
-                  isDisabled={open.length === 0}
-                  isSelected={open.length === 0 || open.every(isSelected)}
-                  onChange={(on) => toggle(open, on)}
-                >
-                  <span className="font-medium">{g.name}</span> <span className={cx(muted, 'text-sm')}>({g.members.length})</span>
-                </Checkbox>
-              );
-            })}
-            {targets.groups.length > 0 && <hr className="my-1 border-line" />}
-            {targets.friends.map((f) => (
-              <Checkbox key={f.id} isDisabled={f.invited} isSelected={f.invited || isSelected(f.id)} onChange={(on) => toggle([f.id], on)}>
-                {f.name} {f.invited && <span className={cx(muted, 'text-sm')}>(invited)</span>}
+        <div className="flex max-h-64 flex-col gap-1 overflow-y-auto pr-1" aria-label="Groups and friends">
+          {targets.groups.map((g) => {
+            const members = g.members.map((m) => byId.get(m)).filter((f): f is Friend => !!f);
+            if (!members.length) return null;
+            const all = members.every((f) => f.invited);
+            const toggleable = members.filter(canToggle);
+            return (
+              <Checkbox
+                key={g.id}
+                isSelected={all}
+                isDisabled={toggleable.length === 0}
+                onChange={(on) =>
+                  set(
+                    (on ? members.filter((f) => !f.invited) : members.filter((f) => f.invited && f.canUninvite)).map((f) => f.id),
+                    on,
+                  )
+                }
+              >
+                <span className="font-medium">{g.name}</span> <span className={cx(muted, 'text-sm')}>({members.length})</span>
               </Checkbox>
-            ))}
-          </div>
-          <Button
-            variant="primary"
-            isDisabled={pending || selected.length === 0}
-            onPress={() =>
-              startTransition(async () => {
-                setError('');
-                const res = await inviteFriends(eventId, selected);
-                if (!res.ok) return setError(res.error);
-                setMessage(`Invited ${selected.length} ${selected.length === 1 ? 'friend' : 'friends'}.`);
-                setSelected([]);
-                load();
-                onInvited();
-              })
-            }
-          >
-            Invite {selected.length || ''} {selected.length === 1 ? 'friend' : 'friends'}
-          </Button>
-        </>
+            );
+          })}
+          {targets.groups.length > 0 && <hr className="my-1 border-line" />}
+          {targets.friends.map((f) => (
+            <Checkbox key={f.id} isSelected={f.invited} isDisabled={!canToggle(f)} onChange={(on) => set([f.id], on)}>
+              {f.name}
+            </Checkbox>
+          ))}
+        </div>
       )}
-      {message && <p className={cx(successText, 'text-sm')}>{message}</p>}
       <div className="flex flex-col gap-1.5 border-t border-line pt-3">
         <p className={cx(muted, 'text-sm')}>
-          {isPrivate ? 'Or share this link: anyone who opens it can see and join this event.' : 'Or share this link, even with people not on PartyHub yet.'}
+          {isPrivate ? 'Or share this link: anyone who opens it can see and join this event.' : 'Or share this link, even with people not yet on PartyHub:'}
         </p>
         {link ? <CopyField compact value={link} label="Event invite link" /> : !error && <p className={cx(muted, 'text-sm')}>Creating link…</p>}
       </div>
