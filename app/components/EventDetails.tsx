@@ -8,7 +8,7 @@ import { formatPrice, type Occurrence, type RsvpStatus } from '@/lib/types';
 import InvitePanel from './InvitePanel';
 import SignInButton from './SignInButton';
 import { Button, Link, Modal, PopoverButton, Segment, SegmentedGroup } from './ui';
-import { chip, chips, cx, errorText, linkButton, muted, warningText } from '@/lib/ui';
+import { VIBE_FILL, chip, chips, cx, errorText, linkButton, muted, warningText } from '@/lib/ui';
 
 const STATUS_LABELS: Record<RsvpStatus, string> = { going: 'Going', maybe: 'Maybe', not_going: 'Not going' };
 
@@ -156,14 +156,18 @@ export default function EventDetails({
               const list = friends.filter((f) => statuses.includes(f.status));
               if (!list.length) return null;
               return (
-                <div key={label} className={chips}>
+                <div key={label} className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <span className={cx(muted, 'text-sm')}>{label}:</span>
-                  {list.map((f) => (
-                    <span key={f.id} className={cx(chip({ interactive: false }), f.status === 'declined' && 'text-white/40')}>
-                      <span className={f.status === 'declined' ? 'line-through' : undefined}>{f.name}</span>
-                      {f.status === 'maybe' && <span className="text-white/50"> (maybe)</span>}
-                    </span>
-                  ))}
+                  {list.map((f) => {
+                    const declined = f.status === 'declined';
+                    return (
+                      <span key={f.id} className={cx('flex items-center gap-2 text-sm', declined && 'text-white/40')}>
+                        <Avatar id={f.id} name={f.name} muted={declined} />
+                        <span className={declined ? 'line-through' : undefined}>{f.name}</span>
+                        {f.status === 'maybe' && <span className="-ml-1 text-white/50">(maybe)</span>}
+                      </span>
+                    );
+                  })}
                 </div>
               );
             })}
@@ -211,5 +215,24 @@ export default function EventDetails({
         {error && <p className={errorText}>{error}</p>}
       </div>
     </Modal>
+  );
+}
+
+/** Background colours for avatars, picked from the user's id so each person keeps the same one. */
+const AVATAR_COLOURS = Object.values(VIBE_FILL).filter((c) => !c.includes('vibe-none'));
+
+function Avatar({ id, name, muted: dim }: { id: string; name: string; muted?: boolean }) {
+  let hash = 0;
+  for (const ch of id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return (
+    <span
+      aria-hidden
+      className={cx(
+        'flex size-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold',
+        dim ? 'border-line bg-white/10 text-white/50' : cx('text-white', AVATAR_COLOURS[hash % AVATAR_COLOURS.length]),
+      )}
+    >
+      {name.trim().charAt(0).toUpperCase() || '?'}
+    </span>
   );
 }
